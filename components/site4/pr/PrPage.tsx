@@ -39,7 +39,7 @@ export default function PrPage() {
   const { open, checkout, pending } = usePr();
   const pro = open('pro');
   const buy: BuyCta = pro
-    ? { href: checkout('pro'), label: t('pr.cta.pro'), big: t('s.buy'), small: PR.earlyPrice, pending: pending('pro') }
+    ? { href: checkout('pro'), label: t('pr.cta.pro'), big: t('s.buy'), small: PR.price, pending: pending('pro') }
     : { href: checkout('free'), label: t('pr.cta.free'), big: '', small: '', line: true, pending: pending('free') };
   return (
     <Page4 page="pr" plateTotal={7} links={LINKS} cta={{ href: buy.href, k: pro ? 'pr.cta.pro' : 'pr.cta.free', pending: buy.pending }} buy={buy} rail={pro}>
