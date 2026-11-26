@@ -29,7 +29,7 @@ const PR_COPY: Dict = {
   en: {
     /* ── Hero ─────────────────────────────────────────────── */
     'pr.hero.plugin': 'PR PLUGIN',
-    'pr.hero.promise': 'Hand off the cutting, captions and cleanup.|The editing calls stay yours.',
+    'pr.hero.promise': 'Focus on the idea.|The plugin takes the repetitive work.',
     'pr.hero.sub': 'Premiere Pro {minPremiere}+ · Windows and macOS · v{version}',
     'pr.hero.pro.note': 'Pro · key right away',
     'pr.hero.pro.soon': 'Available {checkoutOpensShort}',
@@ -81,7 +81,7 @@ const PR_COPY: Dict = {
     'pr.role.hint': 'hover → what you do',
 
     /* ── 02 What it is ───────────────────────────────────────── */
-    'pr.posi.myth': 'It takes the chores that come back<br>in every video. Only those.',
+    'pr.posi.myth': 'It takes the chores that come back<br>in every video.',
     'pr.posi.plain': 'A Premiere Pro panel for the work every video repeats: {names}. It <b>shows the plan first</b>, works on a copy of the sequence or new tracks once you approve, and reports <b>what it did, what it skipped and why, and how to undo it</b>. Everything it makes is ordinary Premiere clips and tracks you can edit.',
     'pr.posi.plain2': 'It doesn’t edit the video for you, and it doesn’t decide what stays.',
     'pr.diff1.h': 'Not a subscription',
