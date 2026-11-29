@@ -13,6 +13,21 @@ export type PrRelease = { version: string; date: string; sha256: string; items: 
 
 export const PR_RELEASES: readonly PrRelease[] = [
   {
+    version: '1.0.3',
+    date: '2026-11-29',
+    sha256: '6a0839616c9fee234af502e9011027d275a3e2b2998b5c4c2f66aef8ad0fdc0a',
+    items: {
+      en: [
+        'On Windows, API keys were being saved without encryption, and that is fixed. The PowerShell command that encrypts a key always failed, and when it failed the key was saved as plain text. From 1.0.0 to 1.0.2, the panel and the website saying keys are stored encrypted on Windows was wrong. This covers the ElevenLabs key, the asset search keys (GIPHY, Pexels, Freesound) and the Chat API keys (Claude, OpenAI). Keys are now encrypted with your Windows account, and a key saved as plain text earlier is encrypted in place the next time it is read. If encryption fails, the key is not saved as plain text and you are told why (the stored key stays as it was). macOS still uses the Keychain.',
+        'Because those keys were stored as plain text, old copies may remain in backups or in unused space on the disk. If that concerns you, we recommend issuing a new key at each service and saving it again.',
+      ],
+      ko: [
+        'Windows에서 API 키가 암호화되지 않은 채 저장되던 것을 고쳤어요. 키를 암호화하는 PowerShell 명령이 늘 실패했고, 실패하면 평문으로 저장했어요. 1.0.0부터 1.0.2까지 패널과 웹사이트의 \'Windows에서는 암호화해서 저장해요\'는 사실과 달랐어요. ElevenLabs 키, 에셋 검색 키(GIPHY, Pexels, Freesound), Chat의 API 키(Claude, OpenAI)가 해당돼요. 이제 Windows 사용자 계정으로 암호화해서 저장하고, 예전에 평문으로 저장된 키는 다음에 읽을 때 그 자리에서 암호화해요. 암호화에 실패하면 평문으로 저장하지 않고 이유를 알려요(저장돼 있던 키는 그대로예요). macOS는 그대로 키체인을 써요.',
+        '평문으로 저장돼 있던 키는 예전 내용이 백업이나 디스크의 빈 공간에 남아 있을 수 있어요. 걱정되면 각 서비스에서 키를 새로 발급받아 다시 저장하는 것을 권해요.',
+      ],
+    },
+  },
+  {
     version: '1.0.2',
     date: '2026-11-18',
     sha256: 'c51705ac410e2b57c1e03210b83049db3c3f9712bda1263187f91376d7eae6c9',

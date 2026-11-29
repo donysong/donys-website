@@ -377,8 +377,10 @@ export default function PrivacyKo() {
               </li>
               <li>키 자동화가 읽는 Premiere Pro 단축키 설정 파일.</li>
               <li>
-                입력하신 API 키(ElevenLabs, GIPHY, Pexels, Freesound) — 고객 컴퓨터에만 저장합니다. Windows 에서는 그 사용자
-                계정에서만 풀 수 있게 운영체제의 암호화(DPAPI)로 저장하고, macOS 에서는 macOS 키체인에 저장합니다.
+                입력하신 API 키(ElevenLabs, GIPHY, Pexels, Freesound, Chat 의 Claude · OpenAI API 키) — 고객 컴퓨터에만 저장합니다.
+                Windows 에서는 그 사용자 계정에서만 풀 수 있게 운영체제의 암호화(DPAPI)로 저장하고, macOS 에서는 macOS 키체인에
+                저장합니다. 정정: Windows 의 1.0.0 – 1.0.2 는 이 암호화가 늘 실패해 키를 암호화하지 않은 채 저장했습니다. 1.0.3 부터
+                암호화하며, 예전에 그렇게 저장된 키는 1.0.3 이 처음 읽을 때 그 자리에서 암호화합니다.
               </li>
               <li>Watch folder 가 지켜보는 폴더와 그 안의 파일.</li>
             </ul>
