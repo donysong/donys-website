@@ -29,7 +29,7 @@ const PR_COPY: Dict = {
   en: {
     /* ── Hero ─────────────────────────────────────────────── */
     'pr.hero.plugin': 'PR PLUGIN',
-    'pr.hero.promise': 'Hand off the cutting, captions and cleanup.|The editing calls stay yours.',
+    'pr.hero.promise': 'Focus on the idea.|The plugin takes the repetitive work.',
     'pr.hero.sub': 'Premiere Pro {minPremiere}+ · Windows and macOS · v{version}',
     'pr.hero.pro.note': 'Pro · key right away',
     'pr.hero.pro.soon': 'Available {checkoutOpensShort}',
@@ -81,7 +81,7 @@ const PR_COPY: Dict = {
     'pr.role.hint': 'hover → what you do',
 
     /* ── 02 What it is ───────────────────────────────────────── */
-    'pr.posi.myth': 'It takes the chores that come back<br>in every video. Only those.',
+    'pr.posi.myth': 'It takes the chores that come back<br>in every video.',
     'pr.posi.plain': 'A Premiere Pro panel for the work every video repeats: {names}. It <b>shows the plan first</b>, works on a copy of the sequence or new tracks once you approve, and reports <b>what it did, what it skipped and why, and how to undo it</b>. Everything it makes is ordinary Premiere clips and tracks you can edit.',
     'pr.posi.plain2': 'It doesn’t edit the video for you, and it doesn’t decide what stays.',
     'pr.diff1.h': 'Not a subscription',
@@ -530,7 +530,7 @@ const PR_COPY: Dict = {
   ko: {
     /* ── 히어로 ─────────────────────────────────────────────── */
     'pr.hero.plugin': 'PR PLUGIN',
-    'pr.hero.promise': '컷·자막·정리 같은 손일은 맡기고,|편집 판단은 당신이.',
+    'pr.hero.promise': '아이디어에 집중하세요.|반복 작업은 플러그인이 맡을게요.',
     'pr.hero.sub': 'Premiere Pro {minPremiere} 이상 · Windows · macOS · v{version}',
     'pr.hero.pro.note': 'Pro · 키는 바로',
     'pr.hero.pro.soon': '{checkoutOpensShort}부터',
@@ -582,7 +582,7 @@ const PR_COPY: Dict = {
     'pr.role.hint': '올려 보면 → 이렇게 해요',
 
     /* ── 02 무엇인가 ─────────────────────────────────────────── */
-    'pr.posi.myth': '영상마다 되풀이되는 손일만<br>덜어 내요.',
+    'pr.posi.myth': '매번 되풀이되는<br>반복작업을 덜어내요.',
     'pr.posi.plain': '{names}처럼 영상마다 되풀이되는 일을 맡는 Premiere Pro 패널이에요. <b>계획부터 보여 드리고</b>, 승인하시면 복제한 시퀀스나 새 트랙에 적용하고 <b>한 일, 건너뛴 일과 이유, 되돌리는 방법</b>을 알려 드려요. 결과는 평범한 Premiere 클립과 트랙이라 고칠 수 있어요.',
     'pr.posi.plain2': '편집을 대신 해 주지 않고, 무엇을 남길지도 대신 정하지 않아요.',
     'pr.diff1.h': '구독이 아니에요',
