@@ -182,12 +182,21 @@ const BANNED = [
   /\b20\d\d\b/, /\$\d/,
   /pre-?order/i, /사전 ?예약/,   // Pro is a regular purchase (owner 2026-11-10): no pre-order wording on the page
 ];
+/* Owner-kept lines that break one rule on purpose: `lang key` → [the rule it may break, the exact text]. Only that text is excused, so a changed line
+   is checked again. The KO hero "-세요" is the owner's own headline (b21b04e, owner 2026-11-26; kept on purpose 2026-11-30). */
+const OWNER_EXEMPT = {
+  'ko pr.hero.promise': [/(?<!안녕)[가-힣]세요/, '아이디어에 집중하세요.|반복 작업은 플러그인이 맡을게요.'],
+};
 test('copy rules: banned phrases, no typed prices or years', () => {
   for (const lang of ['en', 'ko']) {
     for (const [k, v] of Object.entries(COPY[lang])) {
       if (k === 'pr.price.free.amount') continue;   // the "$0" plate, like `/ae`
+      const ex = OWNER_EXEMPT[`${lang} ${k}`];
       for (const s of Array.isArray(v) ? v : [v]) {
-        for (const re of BANNED) assert.ok(!re.test(s), `${lang} ${k}: ${re} in "${s}"`);
+        for (const re of BANNED) {
+          if (ex && s === ex[1] && re.source === ex[0].source) continue;
+          assert.ok(!re.test(s), `${lang} ${k}: ${re} in "${s}"`);
+        }
       }
     }
   }
