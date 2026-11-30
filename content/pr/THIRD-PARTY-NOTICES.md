@@ -5,39 +5,147 @@ notices their licenses require. License texts are copied verbatim from their sou
 
 ## Contents
 
-1. Bundled font - Pretendard (SIL OFL 1.1)
+1. Bundled fonts - Pretendard (panel UI) and Paperlogy (captions), SIL OFL 1.1
 2. Ported or adapted source code - MCP server (`src/mcp/**`)
 3. npm packages bundled into the build
 4. Downloaded at first use, not redistributed - FFmpeg / ffprobe, RNNoise model, whisper.cpp and the Whisper model
 5. Third-party marks shown in the UI - GIPHY
 6. Bundled model weights - face-api tiny face detector (MIT), Silero VAD (MIT)
 
-## 1. Bundled font - Pretendard (SIL OFL 1.1)
+## 1. Bundled fonts - Pretendard (panel UI) and Paperlogy (captions), SIL OFL 1.1
+
+### Pretendard (panel UI)
 
 `src/styles/fonts/PretendardVariable.woff2` -> `dist/assets/PretendardVariable-*.woff2`; its license
 ships next to it as `dist/licenses/Pretendard-OFL.txt` (OFL-1.1 condition 2).
 Source: <https://github.com/orioncactus/pretendard>.
 
-Also bundled, for the short-form caption renderer (libass `fontsdir`):
-two static weights of the same font, unmodified, `assets/captions/fonts/*.otf` ->
-`dist/assets/captions/fonts/` (`scripts/captions-assets.mjs`), under the same license. Pretendard
-1.3.9 (font version 1.309), taken from the upstream release archive
-<https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip>
-(47304526 bytes, sha256 `04be351a74d6bf7d60c480a3087e51d185485d35a52023142af1df19eb8c428a`),
-entries `public/static/Pretendard-Regular.otf` and `public/static/Pretendard-Bold.otf`. The archive's
-`LICENSE.txt` is the text below (`src/styles/fonts/OFL.txt`, same bytes apart from line endings).
-`src/features/captions/fonts.test.ts` checks these hashes against the files:
-
-| File | Bytes | sha256 |
-|---|---|---|
-| `Pretendard-Regular.otf` | 1574352 | `3ffbacde6ab8411f1d2db54bb9b1f0b3ee2a738932033722cf0388c06aed1c93` |
-| `Pretendard-Bold.otf` | 1576660 | `2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7` |
-
-Full license (from `src/styles/fonts/OFL.txt`):
+Full license of Pretendard (from `src/styles/fonts/OFL.txt`):
 
 ```text
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
 with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```
+
+### Paperlogy (short-form caption overlay, the caption styles)
+
+Two weights of Paperlogy (페이퍼로지) 1.000, unmodified TrueType files, `assets/captions/fonts/*.ttf` ->
+`dist/assets/captions/fonts/` (`scripts/captions-assets.mjs`). The short-form overlay renderer hands
+them to libass as `fontsdir`. The After Effects caption template and the long-form caption style name
+the same two fonts, so these files are also what a user installs on their computer for those. Their
+license ships next to them as `dist/licenses/Paperlogy-OFL.txt` (OFL-1.1 condition 2; source file
+`assets/captions/fonts/OFL.txt`).
+Copyright 2024 The PAPERLOGY Authors. The font files' name table also says "Paperlogy font is a trademark of
+Lee Juim": the files are shipped as they are, under their own name, and are not sold by themselves.
+Source: <https://freesentation.blog/paperlogyfont>, the official repository
+<https://github.com/Freesentation/paperlogy>, archive
+<https://github.com/Freesentation/paperlogy/raw/refs/heads/main/Paperlogy-1.000.zip>
+(2285337 bytes, sha256 `bd30c2161cf8e05769240a9d42e820e12f381e2d83a8f31b886d91acaa1c73be`),
+entries `Paperlogy-5Medium.ttf` and `Paperlogy-8ExtraBold.ttf`. The license text below is the repository's
+`OFL license.txt` (4380 bytes, sha256 `603b2e7ef9effb9037b0b67f0530cacdc05e71a4e569032d7e4d98c2e6763135`).
+`src/features/captions/fonts.test.ts` checks these hashes against the files:
+
+| File | Bytes | sha256 |
+|---|---|---|
+| `Paperlogy-5Medium.ttf` | 678560 | `82850732d41ab446f807eddde46349a7ad5f3525970d7196e061f945db9731d3` |
+| `Paperlogy-8ExtraBold.ttf` | 673912 | `4978d68ea7a6dcba7d00e17cd346a460e24652133b0658f57a68e1e35a603dc4` |
+
+Full license of Paperlogy (from `assets/captions/fonts/OFL.txt`):
+
+```text
+Copyright 2024 The PAPERLOGY Authors (https://freesentation.blog/paperlogy)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -185,8 +293,7 @@ SOFTWARE.
 Design followed, re-implemented over this repo's contracts (no code copied): result
 classification `verified` / `committed_unverified` / `failed`; preview → approval → apply for
 every write; never resend a command; sequence checkpoint (duplicate) + snapshot diff with
-EDL-like lines (`src/mcp/plan/diff.ts`, `checkpoint_sequence`); capability profiles (core tools
-listed, the rest found with `search_tools`). Its file-based IPC bridge is NOT used (this repo's
+EDL-like lines (`src/mcp/plan/diff.ts`, `checkpoint_sequence`). Its file-based IPC bridge is NOT used (this repo's
 bridge is HTTP + long-poll, `src/bridge/protocol.ts`).
 
 ```
