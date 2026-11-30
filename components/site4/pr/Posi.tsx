@@ -6,7 +6,7 @@
      pr.diff2.free   the other free tools                                   — `pr.f.<id>.name`, line drops when none
      pr.safe.li1     work done on a copy / new tracks (silence cuts · captions · speed ramps · noise removal · skin smoothing) — `pr.f.<id>.ex`
      pr.safe.li2     tools on the selected clips with plugin undo (Offset · Anchor point · Wiggle · Ease curve · Face Track)
-     pr.safe.fx      FX Search: the one selected-clip tool with no plugin undo (Ctrl+Z in Premiere, PRD §14 2026-11-15) — only while `fxconsole` is on */
+     pr.safe.fx      FX Search: adds effects or presets, plugin undo takes off only what it added (PRD §14 2026-11-19) — only while `fxconsole` is on */
 import { Html, useT } from '@/components/site3p/lang';
 import type { PrFeature } from '@/lib/product';
 import { prClaimable } from '@/lib/pr';
