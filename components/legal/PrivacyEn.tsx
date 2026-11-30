@@ -252,8 +252,10 @@ export default function PrivacyEn() {
               companion plugin and the Chat MCP server (only on 127.0.0.1, with a token); Face Track&apos;s face positions (it uses a
               face-finding model that ships with the Product, finds <strong>where</strong> a face is, never <strong>who</strong> it is,
               and keeps only keyframe values); the Premiere Pro shortcut file that key automation reads; the API keys you enter
-              (ElevenLabs, GIPHY, Pexels, Freesound — on Windows encrypted with the operating system&apos;s per-user encryption, DPAPI;
-              on macOS in a file only your user account can read); and the folder Watch folder watches.
+              (ElevenLabs, GIPHY, Pexels, Freesound, and the Chat API keys for Claude and OpenAI — on Windows encrypted with the
+              operating system&apos;s per-user encryption, DPAPI; on macOS in the macOS Keychain. Correction: on Windows, versions
+              1.0.0 to 1.0.2 always failed to encrypt and saved the keys unencrypted. From 1.0.3 they are encrypted, and a key saved
+              that way earlier is encrypted in place the first time 1.0.3 reads it); and the folder Watch folder watches.
             </p>
             <p className="mt-2">
               The PR Plugin <strong>sends no analytics, usage statistics or crash reports.</strong> A support bundle reaches us only if

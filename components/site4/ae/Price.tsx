@@ -1,6 +1,6 @@
 'use client';
 /* 04 Free · Pro — 두 칸 장부. 왼쪽 = Free(무료 다운로드 폼), 오른쪽 = Pro(구매 버튼 하나). 2026-10-15 오너: v2.10.0 부터 Free/Pro.
-   Free = Library · Curves · Expressions · Support + Toolbox 툴 26개 · Pro = 거기에 Chat · Custom + Toolbox 툴 13개(`lib/proTools.ts`).
+   Free = Library · Curves · Expressions · Support + Toolbox 툴 26개 · Pro = 거기에 Chat · Custom + Toolbox 툴 14개(`lib/proTools.ts`).
    Pro 한 줄 = *"말로 AE 에게 시킨다(Chat) + 다른 데선 보기 힘든 툴"*.
 
    🔴 **결제 버튼은 하나**(2026-09-30 오너 *"buy it once 여기에 구매 버튼 하나 달아"*)이고 그대로다. 그 버튼이 화면에 있는 동안 스티키 레일은 숨는다
@@ -50,7 +50,7 @@ export default function Price() {
               {list('ae.price.pro.list').map((s, i) => (
                 <li key={s}>
                   <span dangerouslySetInnerHTML={{ __html: s }} />
-                  {/* 마지막 줄(Toolbox 툴 13개) 밑에 이름 목록 — 이름은 패널 버튼 문자열이라 로케일 무관(영문) */}
+                  {/* 마지막 줄(Toolbox 툴 14개) 밑에 이름 목록 — 이름은 패널 버튼 문자열이라 로케일 무관(영문) */}
                   {i === 2 ? <span className="plan-tools">{PRO_TOOLS.map((p) => p.name).join(' · ')}</span> : null}
                 </li>
               ))}

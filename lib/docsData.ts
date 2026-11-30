@@ -1,6 +1,6 @@
 /* 🔴 **생성물이다. 손으로 고치지 마라.**
    고칠 곳은 `tools/build-docs-data.mjs` 이고, 고친 뒤에는  npm run build:docs  를 돌려라.
-   내용의 정본은 플러그인 repo 의 **출고 태그 v2.10.1** 다 — 툴은 `src/data/builtinScripts.ts`,
+   내용의 정본은 플러그인 repo 의 **출고 태그 v2.11.0** 다 — 툴은 `src/data/builtinScripts.ts`,
    설명은 `src/i18n/{ko,en}.ts`, 패널은 `CSXS/manifest.xml`, 이펙트는 `seed-presets/effects/`.
    (워킹트리가 아니다 — 사이트가 파는 건 구매자가 받는 zxp 다.)
    여기 숫자를 손으로 올리면 그 순간 사이트가 없는 걸 광고하기 시작한다(전례 둘 — 생성기 머리말).
@@ -8,7 +8,7 @@
    🔴 릴리스 노트는 여기 없다 — `lib/releases.ts` 가 정본이고 페이지가 직접 읽는다. */
 
 /** 이 파일을 찍은 플러그인 태그. `lib/product.ts` VERSION 과 같아야 한다. */
-export const DOCS_TAG = "v2.10.1";
+export const DOCS_TAG = "v2.11.0";
 
 export type DocsCat = "motion" | "layer" | "comp" | "shape" | "stylize" | "export";
 export type DocsPreview = 'sheet' | 'none';
@@ -64,6 +64,7 @@ export const DOCS_TOOLS: readonly DocsTool[] = [
   { id: "roundCorners", name: "Round Corners", cat: "shape", preview: "sheet", ko: "모서리를 둥글게 — 모서리별 개별 반경, 크기가 변해도 반경 유지 (Alt+클릭 = 제거)", en: "Round the corners — per-corner radius that stays constant as the layer scales (Alt+click = remove)" },
   { id: "patternLab", name: "Pattern Lab", cat: "shape", preview: "sheet", ko: "배경 패턴 — 새 레이어로 만들거나 선택 레이어에 입히기", en: "Background patterns — as a new layer, or applied to the selected layer" },
   { id: "vertexGrid", name: "Vertex Grid", cat: "shape", preview: "sheet", ko: "레이어 꼭지점에서 컴프 끝까지 뻗는 그리드 — 모서리 십자 마크 포함, 가이드가 아니라 렌더됩니다", en: "Grid lines that run from the layer's vertices to the comp edges — with corner cross marks; these render, they are not guides" },
+  { id: "brushStroke", name: "Brush Stroke", cat: "shape", preview: "none", ko: "셰이프 경로를 붓으로 굽기 — 목탄·연필·마커 선 + 수채·해칭, 셰이프의 이동·회전·크기를 따라갑니다", en: "Bake a shape's path with a brush — charcoal, pencil or marker lines plus watercolor and hatching; it follows the shape's move, rotation and scale" },
   { id: "shadowCaster", name: "Master Shadow", cat: "stylize", preview: "sheet", ko: "겹겹이 쌓는 그림자 — 광원 널 하나로 레이어마다 방향 조절", en: "Stacked shadows — one light null aims each layer" },
   { id: "rgbSplit", name: "RGB Split", cat: "stylize", preview: "sheet", ko: "R/G/B 채널 3개로 분리 (글리치)", en: "Split into R/G/B layers (glitch)" },
   { id: "edgeBoil", name: "Edge Boil", cat: "stylize", preview: "sheet", ko: "손그림 선 흔들림(boil) 효과", en: "Hand-drawn line boil" },

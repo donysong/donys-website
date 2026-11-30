@@ -609,6 +609,29 @@ for (const f of ['shared', 'home', 'ae', 'docs', 'v33', 'pr']) {
   ok.push(`[anchors] 앵커 링크 ${n}개 확인`);
 }
 
+/* ── [livesource] 라이브 프로덕션 배포의 소스 커밋이 이 HEAD 의 조상인가 (`--release` 만) ─────────
+   AE 와 PR 두 레인이 같은 Pages 프로젝트 `younameit` 에 배포한다. 한쪽이 origin/main 에 없는 커밋으로 배포한 뒤 다른 쪽이
+   origin/main 에서 배포하면 앞 레인의 라이브 변경이 조용히 되돌아간다 — 11-24 롤백, 2026-11-29 AE v2.11.0 배포가 PR 레인의
+   c608b0e(사업자 전화번호) · b21b04e · 8843af9 를 지워 개인 휴대폰 번호가 다시 떴다. 그래서 배포 전에 라이브 소스를 품고 있는지 본다.
+   못 읽으면(wrangler 로그인 · 네트워크) 실패로 멈춘다 — 확인 못 한 채 배포하는 것이 바로 그 사고다. */
+if (process.argv.includes('--release')) {
+  const { execFileSync } = await import('node:child_process');
+  const sh = (cmd, args) => execFileSync(cmd, args, { cwd: process.cwd(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32' });
+  let src = '';
+  try {
+    const list = JSON.parse(sh('npx', ['wrangler', 'pages', 'deployment', 'list', '--project-name=younameit', '--environment=production', '--json']));
+    src = String(list[0]?.Source || '').trim();
+  } catch (e) {
+    fail.push(`[livesource] 라이브 프로덕션 배포 목록을 못 읽었다(${String(e.message || e).split('\n')[0]}) — wrangler 로그인 확인 뒤 다시`);
+  }
+  if (src) {
+    let ancestor = false;
+    try { sh('git', ['merge-base', '--is-ancestor', src, 'HEAD']); ancestor = true; } catch { /* exit 1 = 조상 아님 · 128 = 커밋 없음 */ }
+    if (ancestor) ok.push(`[livesource] 라이브 소스 ${src} 가 HEAD 의 조상이다`);
+    else fail.push(`[livesource] 라이브 프로덕션 소스 ${src} 가 이 HEAD 에 없다 — 다른 레인이 이 브랜치 밖의 커밋으로 배포했다. 그 커밋을 먼저 합쳐라(git fetch 후 merge). 그대로 배포하면 그 변경이 라이브에서 사라진다`);
+  }
+}
+
 /* ── 보고 ───────────────────────────────────────────────────────── */
 const uniq = (a) => [...new Set(a)];
 for (const l of uniq(ok)) console.log('  ok   ' + l);

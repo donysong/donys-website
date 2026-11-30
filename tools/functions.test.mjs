@@ -22,29 +22,29 @@ const nlConfirm = await import('../functions/api/newsletter/confirm.ts');
 /* ═══ /go/pro ═══ */
 
 const OWNER_LIST = ['clickReact', 'carouselRig', 'effectorRig', 'cursorClick', 'autoMarker', 'startMarker', 'faceTrack',
-  'depthPass', 'distributeValues', 'writeOn', 'roundCorners', 'patternLab', 'vertexGrid'];
+  'depthPass', 'distributeValues', 'writeOn', 'roundCorners', 'patternLab', 'vertexGrid', 'brushStroke'];
 
-test('Pro 툴 id 는 13개 — 오너 목록과 같고 Docs 카탈로그의 id·이름과 같다', () => {
+test('Pro 툴 id 는 14개 — 오너 목록과 같고 Docs 카탈로그의 id·이름과 같다', () => {
   assert.deepEqual([...PRO_TOOL_IDS], OWNER_LIST);
   const docs = new Map(DOCS_TOOLS.map((t) => [t.id, t.name]));
   for (const { id, name } of PRO_TOOLS) assert.equal(docs.get(id), name, `${id}: lib/docsData.ts 와 다르다 — 툴 이름·id 가 바뀌었나?`);
 });
 
-test('Pro 패널 id 둘(chat · custom1)은 툴 목록과 따로 — 툴 13개·가격 판 이름 목록·TIERS 를 안 건드린다', () => {
+test('Pro 패널 id 둘(chat · custom1)은 툴 목록과 따로 — 툴 14개·가격 판 이름 목록·TIERS 를 안 건드린다', () => {
   assert.deepEqual([...PRO_PANEL_IDS], ['chat', 'custom1']);
   assert.deepEqual([...PRO_CLICK_IDS], [...OWNER_LIST, 'chat', 'custom1']);
   assert.equal(new Set(PRO_CLICK_IDS).size, PRO_CLICK_IDS.length, 'id 가 겹친다');
-  assert.equal(PRO_TOOLS.length, 13, '패널은 PRO_TOOLS 에 들어가면 안 된다 — 가격 판이 "Toolbox 툴 15개" 로 거짓이 된다');
-  assert.equal(TIERS.proTools, 13);
+  assert.equal(PRO_TOOLS.length, 14, '패널은 PRO_TOOLS 에 들어가면 안 된다 — 가격 판이 "Toolbox 툴 16개" 로 거짓이 된다');
+  assert.equal(TIERS.proTools, 14);
 });
 
-test('Free 26 + Pro 13 = 카탈로그 툴 수(COUNTS.scripts)', () => {
-  assert.equal(TIERS.proTools, 13);
+test('Free 26 + Pro 14 = 카탈로그 툴 수(COUNTS.scripts)', () => {
+  assert.equal(TIERS.proTools, 14);
   assert.equal(TIERS.freeTools, 26);
   assert.equal(TIERS.freeTools + TIERS.proTools, COUNTS.scripts, '툴 수가 바뀌었다 — 새 툴이 Free 인지 Pro 인지 정하고 TIERS 를 고쳐라');
 });
 
-test('proTool: 툴 13개 + 패널 chat·custom1 은 그대로, 나머지는 전부 other', () => {
+test('proTool: 툴 14개 + 패널 chat·custom1 은 그대로, 나머지는 전부 other', () => {
   for (const id of [...OWNER_LIST, 'chat', 'custom1']) assert.equal(gp.proTool(id), id);
   for (const bad of [null, undefined, '', 'other', 'ClickReact', 'clickReact ', ' clickReact', '__proto__', 'toString', 'constructor', '<script>', 'x'.repeat(500),
     'Chat', 'CHAT', 'custom-1', 'custom', 'custom2', 'custom 1', 'chat ', 'chat,custom1']) {
