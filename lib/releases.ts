@@ -19,6 +19,23 @@
 export type Release = { version: string; date: string; card?: { ko: string; en: string }; items: { ko: string[]; en: string[] } };
 
 export const RELEASES: Release[] = [
+  /* 날짜 = 출고일 2026-12-01(핫픽스 · 오너 판정 *"핫픽스로 내자"*). 근거 = 플러그인 태그 `v2.11.1` = `v2.11.0` + `a30e5985`(제품 수리 하나) · `ce42277b`(시험만 — 노트 대상 아님).
+     ⑴ 오너 보고 2026-12-01: dreamina mp4(24.2246 fps) 컴프에서 리그 → 토스트 `common.errAEGeneric`. 원인 = AE 가 그 컴프의 frameRate(24.2246246)와 frameDuration(1/24.2250)을
+     다르게 읽어 주는데 프레임 수를 frameRate 로 세어 격리 컴프 work area 가 컴프보다 7e-5 s 길어졌다("Value 4.5 out of range"). 렌더(획득) 단계라 리그 · 뎁스 맵만 · 트랜지션 (Scan) 셋 다 같은 함수
+     (`depthPassRender`)를 탄다. 라이브 = 같은 mp4 로 수리판 렌더 109장 성공(플러그인 WORK_LOG 2026-12-01). 토스트 문구 = 플러그인 `src/i18n/{ko,en}.ts` `common.errAEGeneric` 그대로. */
+  {
+    version: '2.11.1',
+    date: '2026-12-01',
+    card: { ko: '프레임레이트가 표준 값이 아닌 영상에서 Depth Pass가 멈추던 것을 고쳤어요.', en: 'Fixes Depth Pass stopping on footage with a non-standard frame rate.' },
+    items: {
+      ko: [
+        'Depth Pass: 프레임레이트가 24fps·30fps 같은 표준 값이 아닌 영상(예: AI로 만든 mp4)에서 리그·뎁스 맵만·트랜지션 (Scan) 모드가 프레임을 굽는 단계에서 "After Effects 가 오류를 냈습니다 — 실행 취소한 뒤 다시 시도하세요"로 멈추던 것을 고쳤어요. 이제 After Effects가 실제로 쓰는 프레임 길이로 프레임 수를 세요.',
+      ],
+      en: [
+        'Depth Pass: On footage whose frame rate is not a standard value like 24 or 30 fps (for example, an AI-generated mp4), the Rig, Depth map only, and Transition (Scan) modes stopped while baking frames with "After Effects reported an error — undo, then try again". Frames are now counted with the frame duration After Effects actually uses.',
+      ],
+    },
+  },
   /* 날짜 = 출고 예정일 2026-11-29(오너 지정 · 🔴 배포 전 — 이 항목은 아직 나가지 않았다). 근거 = 플러그인 태그 `v2.11.0`(`9bfbb27f`) 의 `git log v2.10.1..v2.11.0`(`65d6af65..9bfbb27f` · 689커밋 중 feat·fix·perf 224) 중 유저가 체감하는 것 + `donys/WORK_LOG.md`(origin/main) 2026-11-02 이후 절.
      화면 이름 · 한계 · 확인한 환경은 태그의 `donys/usage/{ko,en}` · `src/i18n/{ko,en}.ts` · `DEPTH_DOF_BUILD_PLAN` §0 · §12 · `AE_CONTROL_PLAN` §10.5 · `AE_TRAPS` "속성 트리 순회 상한" 으로 대조했다. 2.10.1 뒤 한 달치(11-02 ~ 11-26)가 한 번에 나가서 항목이 많다.
      근거 커밋(항목 순서 = 배열 순서):
