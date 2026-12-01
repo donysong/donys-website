@@ -157,23 +157,20 @@ export const IG_REELS = [
    then, so nothing can be bought before 18:00 even though a browser clock would already open the buttons at 00:00. Until the deploy, the site in production
    is the one without `/pr`. (An empty date = "date to be announced": every checkout closed, the `*.tbd` strings in `lib/copy/pr.ts`, and `deployCheck --release` blocks.) */
 export const PR = {
-  price: '$49.99',                // list price — what Pro costs after the launch price ends (the Terms §6 price)
-  earlyPrice: '$34.99',           // the launch price, from the checkout-open day through `PR_EARLY_UNTIL` (`lib/pr.ts`). The unused Terms 14-2 calls it "early-bird" and reads this name
-  earlyPriceUsd: '34.99',
+  price: '$49.99',                // what Pro costs (the Terms §6 price); every price line on the page says this
+  priceUsd: '49.99',              // the same number for the JSON-LD offer (`lib/pr.ts`); `tools/pr.test.mjs` checks the two agree
+  earlyPrice: '$34.99',           // 🔴 not used by the page: the launch price (Polar D1) ended 2026-11-30 23:59:59 KST. Only the unused Terms 14-2 (pre-order) reads this name — delete it together with that article
   /* 🔴 THE launch date: the two dates the owner may move (they are the same day: owner, 2026-11-10 — free and Pro open together). **Empty = date to
      be announced** (owner, 2026-11-11): nothing opens and the copy says so. To launch, set BOTH to the same KST day (YYYY-MM-DD). Each one is a gate
      the browser re-checks against its own clock (`lib/pr.ts` `prOpenAt`), so a page built before the date opens by itself on the day.
-     The real gate is Polar: keep a product unpublished until its day, and move the Pro launch-price discount (D1) dates with the launch day.
+     The real gate is Polar: keep a product unpublished until its day.
      (`as string`: the object is `as const`, and an empty literal type would make the dated branches unreachable for the type checker.) */
   launchOn: '2026-11-16' as string, // /pr goes public · the free version can be downloaded (free checkout link opens) — the same day as checkoutOpensOn
   /* Pro + bundle checkout opens. 🔴 Never before `PR_EFFECTIVE` in `lib/policy.ts` (the day the terms · privacy · refund revision with PR takes
      effect — 2026-11-14, owner decides separately whether it moves): nobody may buy under terms that do not cover the product.
      `deployCheck [pr]` and `npm run test:pr` fail when it is earlier. (Not imported: policy → analytics → product is a cycle.) */
   checkoutOpensOn: '2026-11-16' as string,   // same day as launchOn (18:00 KST deploy; Polar P2 · P3 are published at the same moment)
-  /* The launch price keeps running through the day that is this many days after the checkout-open day (KST, inclusive; owner 2026-11-10, 14 days).
-     `PR_EARLY_UNTIL` in `lib/pr.ts` does the sum and the page shows that date; while the date is empty the page says "the first {earlyDays} days".
-     The Terms 14-2 (unused) reads this number too. */
-  openEarlyDays: 14,
+  openEarlyDays: 14,              // 🔴 not used by the page (the launch price ended). Only the unused Terms 14-2 (pre-order) reads it — delete it together with `earlyPrice` and that article
   bundlePrice: '$79.99',          // AE + PR Pro bundle — one key opens both (4 activations)
   preorderDeadline: '2026-12-15', // 🔴 not used by the page (regular purchase). Only the pre-order articles of the Terms 14-2 and Refund 1-3 read it, and they stay unused — delete it together with them
   aeCouponPct: 30,                // PR Pro discount code for AE buyers

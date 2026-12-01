@@ -28,10 +28,6 @@ export const prOpensOn = (k: CheckoutKind) => (k === 'free' ? PR.launchOn : PR.c
 export const PR_DATED = Boolean(PR.launchOn && PR.checkoutOpensOn);
 export const prOpenAt = (now: number, k: CheckoutKind) => PR_DATED && now >= kstDayStart(prOpensOn(k));
 
-/** The last KST day of the Pro launch price: the checkout-open day + `PR.openEarlyDays` (14 days; owner, 2026-11-10). Empty while the launch day is not set.
- *  The page shows this date. Polar is the real gate — the price there has to change after this day (nothing in this site does that). */
-export const PR_EARLY_UNTIL = PR_DATED ? new Date(kstDayStart(PR.checkoutOpensOn) + PR.openEarlyDays * DAY + KST).toISOString().slice(0, 10) : '';
-
 /* The files of one release on R2, `https://dl.younameit.works/pr/`. 🔴 The names are the PR repo's: `scripts/release/version-json.mjs` (`.zxp`, the `download` the panel installs)
    and `bundle-installer.mjs` (`-win.zip` · `-mac.zip`, the per-OS download), and the panel's own `version.json` sits next to them. Nothing else spells them: `/pr/update` and
    the `{winFile}` `{macFile}` `{zxpFile}` placeholders of the copy (`lib/copy.ts` `prNums`) both read this one function, and `tools/pr.test.mjs` compares it with the install steps on `/pr`. */
@@ -72,12 +68,12 @@ export const prProTools = () => PR_FEATURES.filter((f) => f.tier === 'pro' && !f
 export const prLater = () => PR_FEATURES.filter((f) => f.tier === 'pro' && !f.launch && f.state === 'off').map((f) => f.id);
 
 /** JSON-LD (`SoftwareApplication`) for `/pr` · `/ko/pr` — same skeleton, description in the page language.
- *  Offers = Free ($0, in stock from launch day) · Pro (launch price through `PR_EARLY_UNTIL`, in stock from the checkout-open day).
+ *  Offers = Free ($0, in stock from launch day) · Pro (the list price, in stock from the checkout-open day).
  *  No offers while the launch day is not set: nothing can be bought, so the markup must not say it is in stock. */
 export function prJsonLd(site: string, path: string, description: string) {
-  const offer = (name: string, price: string, url: string, from: string, until?: string) => ({
+  const offer = (name: string, price: string, url: string, from: string) => ({
     '@type': 'Offer', name, price, priceCurrency: 'USD', availability: 'https://schema.org/InStock', availabilityStarts: `${from}T00:00:00+09:00`,
-    ...(until ? { priceValidUntil: until } : {}), ...(url ? { url } : {}),
+    ...(url ? { url } : {}),
   });
   return {
     '@context': 'https://schema.org',
@@ -90,7 +86,7 @@ export function prJsonLd(site: string, path: string, description: string) {
     description,
     ...(PR_DATED ? { offers: [
       offer('Free', '0', PR.checkoutFree, PR.launchOn),
-      offer('Pro', PR.earlyPriceUsd, PR.checkoutPro, PR.checkoutOpensOn, PR_EARLY_UNTIL),
+      offer('Pro', PR.priceUsd, PR.checkoutPro, PR.checkoutOpensOn),
     ] } : {}),
     publisher: { '@type': 'Organization', name: 'You Name It', url: site },
   };

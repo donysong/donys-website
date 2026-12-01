@@ -5,7 +5,8 @@
    emptied again (`PR.launchOn` · `PR.checkoutOpensOn`) the page says the date is not set — see `.tbd` below. The Pro key works at once (no pre-order wording, no
    opening-date promise, no automatic refund), Windows and macOS (this is variant `launch/pr-v5e`: macOS tested on {testedMac} only, four limits in `pr.mac.*`
    and `pr.faq.mac`; the Windows-only variant is `launch/pr-v5d`), no video,
-   the UXP companion is not mentioned (`PR.companion`), the launch price holds through {earlyUntil} (`PR_EARLY_UNTIL` in `lib/pr.ts`).
+   the UXP companion is not mentioned (`PR.companion`), and since the launch price ended (Polar D1, 2026-11-30 23:59:59 KST) every price line says the list price `{price}` only:
+   no early price, no end date, no "launch price" wording (the 12/1 deploy took them out; `tools/pr.test.mjs` keeps them out).
    KO = v5 site voice: 해요체, first person 우리, `-시-` where the reader acts, no `~세요` (PR repo `gtm/README.md` copy rules).
 
    Rules:
@@ -13,11 +14,10 @@
        `lib/product.ts` — components never decide it. Every feature that is `on` carries a claim, free or Pro (owner 2026-11-10: Pro ships in the
        same download), and a note where an honesty label has to travel with it (approximations, what needs the buyer's own key, what is skipped);
        the text is `feature-claims.json` in the PR repo. Unbuilt ids have no keys (`tools/pr.test.mjs`).
-     · 🔴 No numbers or dates typed in: `{price}` `{earlyPrice}` `{checkoutOpens}` … are filled by `lib/copy.ts` `prNums`
+     · 🔴 No numbers or dates typed in: `{price}` `{checkoutOpens}` … are filled by `lib/copy.ts` `prNums`
        from the `PR` block. `{names}` is filled by the component (claimable feature names).
      · 🔴 `<key>.tbd` = the same string for a launch day that is not set yet (`PR_DATED` false in `lib/pr.ts`); `lib/copy.ts` swaps it in and drops it
-       once the dates are set. Every string with a date placeholder (`{launch}` `{launchShort}` `{checkoutOpens}` `{checkoutOpensShort}`
-       `{earlyUntil}`) needs a `.tbd` twin, or the build fails on the unfilled placeholder.
+       once the dates are set. Every string with a date placeholder (`{launch}` `{launchShort}` `{checkoutOpens}` `{checkoutOpensShort}`) needs a `.tbd` twin, or the build fails on the unfilled placeholder.
      · 🔴 No `<a` inside strings that render in `#price` (deployCheck `[pr]` counts the links there).
      · Install steps may instruct (VOICE_AND_TERMS §1). Banned copy = PR repo `gtm/README.md` (checked by `tools/pr.test.mjs`).
    Keys the site added (not in the source, owner review pending): `pr.nav.*` `pr.plate.*` `pr.cta.*` `pr.hero.*.soon` `pr.price.free.*`
@@ -54,7 +54,7 @@ const PR_COPY: Dict = {
     'pr.plate.how': 'Pro key',
     'pr.plate.faq': 'Common questions',
     'pr.plate.install': 'Install',
-    'pr.cta.pro': 'Buy Pro — {earlyPrice}',
+    'pr.cta.pro': 'Buy Pro — {price}',
     'pr.cta.free': 'Get the free version',
 
     /* ── 01 Who ─────────────────────────────────────────────── */
@@ -222,12 +222,11 @@ const PR_COPY: Dict = {
     'pr.price.free.soon': 'Available {launch}',
     'pr.price.free.soon.tbd': 'Opening date to be posted here',
     'pr.price.pro.l': 'Pro',
-    'pr.price.amount': '{earlyPrice}',
+    'pr.price.amount': '{price}',
     'pr.price.pro.btn': 'Buy Pro',
     'pr.price.closed': 'Available {checkoutOpens}',
     'pr.price.closed.tbd': 'Opening date to be posted here',
-    'pr.price.pro.keep': 'Launch price through {earlyUntil}, then {price}. The key comes right away, and the Pro features in this version work as soon as you enter it.',
-    'pr.price.pro.keep.tbd': 'Launch price for the first {earlyDays} days after opening, then {price}. The key comes right away, and the Pro features in this version work as soon as you enter it.',
+    'pr.price.pro.keep': 'The key comes right away, and the Pro features in this version work as soon as you enter it.',
     'pr.price.pro.lead': 'Everything in Free, plus, unlocked by your key',
     'pr.price.pro.tools': 'Pro toolkit:',
     'pr.price.pro.later': 'Later, one by one:',
@@ -247,8 +246,7 @@ const PR_COPY: Dict = {
     /* ── 05 How Pro works ───────────────────────────────────── */
     'pr.how.h': 'How Pro works',
     'pr.how.p': 'The free version is yours to use. Pro features are in the same download, locked until you enter the Pro key you get right after buying.',
-    'pr.how.price': 'The launch price ({earlyPrice}) holds through {earlyUntil}. After that, the price is {price}.',
-    'pr.how.price.tbd': 'The launch price ({earlyPrice}) holds for the first {earlyDays} days after opening. After that, the price is {price}.',
+    'pr.how.price': 'Pro costs {price}, paid once. There is no subscription.',
     'pr.how.refund': 'Refunds: within {refundDays} days of purchase, in full, no reason needed. The details are in the <a href="/refund">refund policy</a>.',
     'pr.how.now.h': 'What you get',
     'pr.how.now.p': 'The whole free version and a Pro license key that unlocks the Pro features in this version.',
@@ -265,9 +263,8 @@ const PR_COPY: Dict = {
     /* ── Specs (9 fields) ───────────────────────────────────── */
     'pr.spec.h': 'Specs',
     'pr.sp1.k': 'Price',
-    'pr.sp1.v': 'Free · Pro {earlyPrice} USD',
-    'pr.sp1.n': 'Paid once · launch price through {earlyUntil}, then {price} · tax depends on your country, shown at checkout · Polar',
-    'pr.sp1.n.tbd': 'Paid once · launch price for the first {earlyDays} days after opening, then {price} · tax depends on your country, shown at checkout · Polar',
+    'pr.sp1.v': 'Free · Pro {price} USD',
+    'pr.sp1.n': 'Paid once · tax depends on your country, shown at checkout · Polar',
     'pr.sp2.k': 'Host app',
     'pr.sp2.v': 'Premiere Pro {minPremiere} or newer',
     'pr.sp2.n': 'Tested on Windows {testedWin}, and on macOS {testedMac} only (Apple silicon)',
@@ -361,7 +358,7 @@ const PR_COPY: Dict = {
     'pr.faq.q19.a': '{computers} active at a time. When you change computers, deactivate one yourself in the customer portal or inside the panel, then activate the new one. To <a href="{portal}" target="_blank" rel="noopener">manage your computers</a>, sign in with the email you paid with. The free version has no key, so no computer limit.',
     'pr.faq.q21.q': 'Is there a discount if I own the AE plugin?',
     'pr.faq.q21.v': '{aeCoupon}',
-    'pr.faq.q21.a': 'Buyers of the You Name It AE Plugin get a PR Pro discount code. Email <a href="mailto:support@younameit.works">support@younameit.works</a> with the address you bought AE with or your order number and we reply with the code; if you bought it on aescripts, forward your aescripts order email. AE buyers who agreed to our newsletter get the code by email without asking. Each code works once per AE order, until {aeCouponEnd}, and not on the bundle. Only one discount applies per checkout, so while the launch price applies, the code can’t take the price below it.',
+    'pr.faq.q21.a': 'Buyers of the You Name It AE Plugin get a PR Pro discount code. Email <a href="mailto:support@younameit.works">support@younameit.works</a> with the address you bought AE with or your order number and we reply with the code; if you bought it on aescripts, forward your aescripts order email. AE buyers who agreed to our newsletter get the code by email without asking. Each code works once per AE order, until {aeCouponEnd}, and not on the bundle.',
     'pr.faq.q22.q': 'Does my AE key unlock PR Pro?',
     'pr.faq.q22.v': 'No',
     'pr.faq.q22.a': 'The two plugins are separate products with separate keys. To use both, buy PR Pro on its own or pick the bundle ({bundlePrice}), whose one key opens both plugins.',
@@ -411,9 +408,8 @@ const PR_COPY: Dict = {
     'pr.faq.buy3.v': '{refundDays} days',
     'pr.faq.buy3.a': 'Yes, within {refundDays} days of purchase, in full and with no reason needed, even if you have already installed or used it. Email <a href="mailto:support@younameit.works">support@younameit.works</a> with your order number or the email you paid with. A bundle is refunded only as a whole. The details are in the <a href="/refund">refund policy</a>.',
     'pr.faq.buy4.q': 'What does Pro cost?',
-    'pr.faq.buy4.v': '{earlyPrice}',
-    'pr.faq.buy4.a': 'That’s the launch price, and it holds through {earlyUntil}. After that the price is {price}.',
-    'pr.faq.buy4.a.tbd': 'That’s the launch price. It holds for the first {earlyDays} days after opening, then the price is {price}.',
+    'pr.faq.buy4.v': '{price}',
+    'pr.faq.buy4.a': 'Paid once, with no subscription. Tax depends on your country and is shown at checkout.',
 
     /* ── 07 Install (`pr-install.md`) — mechanical steps may instruct ── */
     'pr.inst.h': 'Install',
@@ -557,7 +553,7 @@ const PR_COPY: Dict = {
     'pr.plate.how': 'Pro 키',
     'pr.plate.faq': '자주 묻는 것',
     'pr.plate.install': '설치',
-    'pr.cta.pro': 'Pro 구매 — {earlyPrice}',
+    'pr.cta.pro': 'Pro 구매 — {price}',
     'pr.cta.free': '무료판 받기',
 
     /* ── 01 누구를 ───────────────────────────────────────────── */
@@ -725,12 +721,11 @@ const PR_COPY: Dict = {
     'pr.price.free.soon': '{launch}부터 받을 수 있어요',
     'pr.price.free.soon.tbd': '열리는 날짜가 정해지면 이 페이지에 적어요',
     'pr.price.pro.l': 'Pro',
-    'pr.price.amount': '{earlyPrice}',
+    'pr.price.amount': '{price}',
     'pr.price.pro.btn': 'Pro 구매',
     'pr.price.closed': '{checkoutOpens}부터 구매할 수 있어요',
     'pr.price.closed.tbd': '열리는 날짜가 정해지면 이 페이지에 적어요',
-    'pr.price.pro.keep': '{earlyUntil}까지 출시 가격이고, 그 뒤에는 {price}예요. 키는 바로 받고, 이 버전에 들어 있는 Pro 기능은 키를 넣으면 바로 쓸 수 있어요.',
-    'pr.price.pro.keep.tbd': '열리는 날부터 {earlyDays}일 동안은 출시 가격이고, 그 뒤에는 {price}예요. 키는 바로 받고, 이 버전에 들어 있는 Pro 기능은 키를 넣으면 바로 쓸 수 있어요.',
+    'pr.price.pro.keep': '키는 바로 받고, 이 버전에 들어 있는 Pro 기능은 키를 넣으면 바로 쓸 수 있어요.',
     'pr.price.pro.lead': '무료 기능 전부에 더해, 키로 열리는 것',
     'pr.price.pro.tools': 'Pro 툴킷:',
     'pr.price.pro.later': '나중에 하나씩:',
@@ -750,8 +745,7 @@ const PR_COPY: Dict = {
     /* ── 05 Pro 키 ───────────────────────────────────────────── */
     'pr.how.h': 'Pro는 이렇게 열려요',
     'pr.how.p': '무료판은 받아서 쓸 수 있어요. Pro 기능도 같은 설치 파일에 들어 있고 Pro 키를 넣을 때까지 잠겨 있어요. 키는 구매하시면 바로 드려요.',
-    'pr.how.price': '출시 가격({earlyPrice})은 {earlyUntil}까지예요. 그 뒤 가격은 {price}예요.',
-    'pr.how.price.tbd': '출시 가격({earlyPrice})은 열리는 날부터 {earlyDays}일 동안이에요. 그 뒤 가격은 {price}예요.',
+    'pr.how.price': 'Pro는 {price}예요. 한 번 결제하면 되고, 구독은 없어요.',
     'pr.how.refund': '환불: 구매 후 {refundDays}일 안에, 이유를 묻지 않고 전액 돌려드려요. 자세한 조건은 <a href="/ko/refund">환불 정책</a>에 있어요.',
     'pr.how.now.h': '받는 것',
     'pr.how.now.p': '무료판 전부와 Pro 라이선스 키예요. 키를 넣으면 이 버전의 Pro 기능이 열려요.',
@@ -768,9 +762,8 @@ const PR_COPY: Dict = {
     /* ── 사양 9필드 ─────────────────────────────────────────── */
     'pr.spec.h': '사양',
     'pr.sp1.k': '가격',
-    'pr.sp1.v': '무료 · Pro {earlyPrice} USD',
-    'pr.sp1.n': '일회 구매 · {earlyUntil}까지 출시 가격, 그 뒤에는 {price} · 세금은 나라마다 달라서 결제 화면에 나와요 · 결제는 Polar',
-    'pr.sp1.n.tbd': '일회 구매 · 열리는 날부터 {earlyDays}일 동안 출시 가격, 그 뒤에는 {price} · 세금은 나라마다 달라서 결제 화면에 나와요 · 결제는 Polar',
+    'pr.sp1.v': '무료 · Pro {price} USD',
+    'pr.sp1.n': '일회 구매 · 세금은 나라마다 달라서 결제 화면에 나와요 · 결제는 Polar',
     'pr.sp2.k': '호스트 앱',
     'pr.sp2.v': 'Premiere Pro {minPremiere} 이상',
     'pr.sp2.n': '테스트한 버전: Windows {testedWin}, macOS는 {testedMac}뿐(Apple silicon)',
@@ -864,7 +857,7 @@ const PR_COPY: Dict = {
     'pr.faq.q19.a': '동시에 {computers}대까지 활성화할 수 있어요. 컴퓨터를 바꿀 땐 고객 포털이나 패널에서 직접 활성화를 해제하고, 새 컴퓨터에서 다시 활성화하면 돼요. <a href="{portal}" target="_blank" rel="noopener">컴퓨터 관리</a> 페이지에는 구매한 메일로 로그인해요. 무료판은 키가 없어서 대수 제한도 없어요.',
     'pr.faq.q21.q': 'AE 플러그인이 있으면 할인되나요?',
     'pr.faq.q21.v': '{aeCoupon}',
-    'pr.faq.q21.a': 'You Name It AE 플러그인을 사신 분께 PR Pro 할인 코드를 드려요. AE를 산 메일 주소나 주문 번호를 <a href="mailto:support@younameit.works">support@younameit.works</a>로 보내 주시면 답장으로 드리고, aescripts에서 사셨다면 aescripts 주문 메일을 보내 주시면 돼요. 소식 받기에 동의하신 AE 구매자께는 메일로 먼저 보내 드려요. 코드는 AE 주문 하나에 한 번, {aeCouponEnd}까지 쓸 수 있고 번들에는 못 써요. 할인은 결제 한 번에 하나만 붙어서, 출시 가격이 적용되는 동안에는 코드를 써도 그 가격보다 내려가지 않아요.',
+    'pr.faq.q21.a': 'You Name It AE 플러그인을 사신 분께 PR Pro 할인 코드를 드려요. AE를 산 메일 주소나 주문 번호를 <a href="mailto:support@younameit.works">support@younameit.works</a>로 보내 주시면 답장으로 드리고, aescripts에서 사셨다면 aescripts 주문 메일을 보내 주시면 돼요. 소식 받기에 동의하신 AE 구매자께는 메일로 먼저 보내 드려요. 코드는 AE 주문 하나에 한 번, {aeCouponEnd}까지 쓸 수 있고 번들에는 못 써요.',
     'pr.faq.q22.q': 'AE 키로 PR Pro를 쓸 수 있나요?',
     'pr.faq.q22.v': '아니요',
     'pr.faq.q22.a': '두 플러그인은 따로 파는 제품이라 키도 따로예요. 둘 다 쓰시려면 PR Pro를 따로 구매하거나 번들({bundlePrice})을 고르면 되고, 번들은 키 하나로 두 플러그인을 모두 열어요.',
@@ -914,9 +907,8 @@ const PR_COPY: Dict = {
     'pr.faq.buy3.v': '{refundDays}일',
     'pr.faq.buy3.a': '구매 후 {refundDays}일 안에는 이유를 묻지 않고 전액 돌려드려요. 이미 설치하거나 써 보셨어도 마찬가지예요. 주문 번호나 결제한 메일 주소를 적어 <a href="mailto:support@younameit.works">support@younameit.works</a>로 보내 주시면 돼요. 번들은 전체로만 환불돼요. 자세한 조건은 <a href="/ko/refund">환불 정책</a>에 있어요.',
     'pr.faq.buy4.q': 'Pro는 얼마인가요?',
-    'pr.faq.buy4.v': '{earlyPrice}',
-    'pr.faq.buy4.a': '출시 가격이고, {earlyUntil}까지 그대로예요. 그 뒤 가격은 {price}예요.',
-    'pr.faq.buy4.a.tbd': '출시 가격이고, 열리는 날부터 {earlyDays}일 동안 그대로예요. 그 뒤 가격은 {price}예요.',
+    'pr.faq.buy4.v': '{price}',
+    'pr.faq.buy4.a': '한 번 결제하면 되고, 구독은 없어요. 세금은 나라마다 달라서 결제 화면에 나와요.',
 
     /* ── 07 설치 — 절차라 지시형이 허용된다(VOICE_AND_TERMS §1). 해요체 ── */
     'pr.inst.h': '설치',

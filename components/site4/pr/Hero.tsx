@@ -21,8 +21,8 @@ export default function Hero() {
 
       <div className="pstage pr-nodemo">
         <div className="side">
-          <Checkout kind="pro" className="circ fill" closed={<span><b>{PR.earlyPrice}</b><small>{t('pr.hero.pro.soon')}</small></span>}>
-            <span><b>{PR.earlyPrice}</b><small>{t('pr.hero.pro.note')}</small></span>
+          <Checkout kind="pro" className="circ fill" closed={<span><b>{PR.price}</b><small>{t('pr.hero.pro.soon')}</small></span>}>
+            <span><b>{PR.price}</b><small>{t('pr.hero.pro.note')}</small></span>
           </Checkout>
           <a className="undercirc" href="#specs" data-cur>{t('pr.hero.specs')}</a>
         </div>

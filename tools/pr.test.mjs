@@ -117,7 +117,7 @@ test('the launch day is all or nothing, never before the terms revision, and the
 
 /* Every string that names a launch date has a `.tbd` twin without one, so the page never shows a date, or an unfilled placeholder, while the day is not set. */
 test('date copy has a `.tbd` twin that carries no date', () => {
-  const DATE = /\{(launch|launchShort|checkoutOpens|checkoutOpensShort|earlyUntil)\}/;
+  const DATE = /\{(launch|launchShort|checkoutOpens|checkoutOpensShort)\}/;
   for (const lang of ['en', 'ko']) {
     const dict = COPY[lang];
     for (const [k, v] of Object.entries(dict)) {
@@ -131,25 +131,23 @@ test('date copy has a `.tbd` twin that carries no date', () => {
   for (const lang of ['en', 'ko']) for (const k of Object.keys(T[lang])) assert.ok(!k.endsWith('.tbd'), `${lang} ${k}: .tbd keys are swapped in or dropped by lib/copy.ts`);
 });
 
-/* Owner 2026-11-10: Pro is a regular purchase, the launch price holds for `openEarlyDays` (14) days from the checkout-open day, KST, inclusive.
-   Owner 2026-11-11: until the day is set the copy says "the first {earlyDays} days" and the markup offers nothing for sale. */
-test('the launch price period is openEarlyDays long, and the copy says it', () => {
-  assert.equal(PR.openEarlyDays, 14);
-  const KEYS = ['pr.how.price', 'pr.price.pro.keep', 'pr.faq.buy4.a', 'pr.sp1.n'];
+/* The launch price (Polar discount D1) ended 2026-11-30 23:59:59 KST and the 12/1 deploy took it off the page (owner 2026-11-16): the page states the list price
+   only. The site is a static export, so nothing flips by itself — this test keeps the early price, its end date and the "launch price" wording from coming back. */
+test('the page states the list price only: no early price, no end date, no "launch price" wording', () => {
+  assert.equal(PR.price, `$${PR.priceUsd}`, 'PR.priceUsd (JSON-LD) is the number in PR.price');
+  assert.ok(!('PR_EARLY_UNTIL' in pr), 'the end-of-launch-price date is gone');
+  const EARLY = /launch price|launch pricing|early.?bird|출시 ?가격|얼리버드|\{early\w*\}/i;
+  const text = (v) => (Array.isArray(v) ? v : [v]).join('\n');
+  for (const lang of ['en', 'ko']) {
+    for (const [k, v] of Object.entries(COPY[lang])) if (k.startsWith('pr.')) assert.ok(!EARLY.test(text(v)), `${lang} ${k} (source) mentions an early price`);
+    for (const [k, v] of Object.entries(T[lang])) if (k.startsWith('pr.')) assert.ok(!text(v).includes(PR.earlyPrice), `${lang} ${k} shows the early price ${PR.earlyPrice}`);
+  }
   const ld = pr.prJsonLd('https://x.test', '/pr', 'd');
   if (pr.PR_DATED) {
-    const end = new Date(pr.kstDayStart(PR.checkoutOpensOn) + PR.openEarlyDays * 86_400_000 + 9 * 3_600_000).toISOString().slice(0, 10);
-    assert.equal(pr.PR_EARLY_UNTIL, end);
-    const [y, m, d] = end.split('-').map(Number);
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const shows = { en: `${months[m - 1]} ${d}, ${y}`, ko: `${y}년 ${m}월 ${d}일` };
-    for (const lang of ['en', 'ko']) for (const k of KEYS) assert.ok(T[lang][k].includes(shows[lang]), `${lang} ${k} shows the end of the launch price`);
     assert.deepEqual(ld.offers.map((o) => o.name), ['Free', 'Pro']);
-    assert.ok(ld.offers.every((o) => o.availability === 'https://schema.org/InStock'));
-    assert.equal(ld.offers[1].priceValidUntil, pr.PR_EARLY_UNTIL);
+    assert.ok(ld.offers.every((o) => o.availability === 'https://schema.org/InStock' && !('priceValidUntil' in o)), 'no offer has an end date');
+    assert.equal(ld.offers[1].price, PR.priceUsd, 'the Pro offer is the list price');
   } else {
-    assert.equal(pr.PR_EARLY_UNTIL, '');
-    for (const lang of ['en', 'ko']) for (const k of KEYS) assert.ok(T[lang][k].includes(String(PR.openEarlyDays)), `${lang} ${k} says the length of the launch price`);
     assert.equal(ld.offers, undefined, 'nothing is for sale while the day is not set');
   }
 });
