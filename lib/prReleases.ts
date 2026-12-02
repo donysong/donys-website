@@ -11,6 +11,25 @@ import { PR } from './product';
 
 export type PrRelease = { version: string; date: string; sha256: string; items: { en: string[]; ko: string[] } };
 
+/* 🔴 DRAFT, not on the page: the 1.0.5 notes written ahead of the release (1.0.5 = 1.0.4 + the panel link fix + in-app update over an all-users install).
+   It sits outside `PR_RELEASES` because the first entry there must be `PR.version` (the check at the bottom of this file and `npm run test:pr`), and that is still 1.0.4.
+   To cut 1.0.5: fill `date` and `sha256` (the `TODO-AT-RELEASE` values), move this object to the top of `PR_RELEASES`, delete this constant, and bump `PR.version` in `lib/product.ts`. */
+export const PR_RELEASE_DRAFT: PrRelease = {
+  version: '1.0.5',
+  date: 'TODO-AT-RELEASE',
+  sha256: 'TODO-AT-RELEASE',
+  items: {
+    en: [
+      'Settings ▸ Updates can now install a new version from inside the panel when the plugin was installed with our install script. The script puts the plugin in a folder for all users, which the panel cannot write to, so until now this row only offered the download page. The panel now downloads the new version, checks it against the published checksum and passes it to Adobe\'s plugin installer, the same one the install script uses. Restart Premiere Pro to use it. If Adobe\'s installer is missing or fails, the panel says so and offers the download page. This version itself still has to be installed from the download page once; later versions can then be installed from the panel. Measured on Windows; not tested on a Mac yet.',
+      'On some Windows PCs, links in the panels still did not open in 1.0.4 (the download page, Get Pro, the pages where you get API keys, Help). The 1.0.4 notes said links now open, which was not true on those computers. Links now open through Windows itself (on a Mac, through its own open command), and if that fails the panel tries Premiere\'s own way.',
+    ],
+    ko: [
+      '설치 스크립트로 설치했다면 이제 설정 ▸ 업데이트에서 새 버전을 패널 안에서 바로 설치할 수 있어요. 설치 스크립트는 플러그인을 모든 사용자용 폴더에 넣는데, 패널은 이 폴더에 쓸 수 없어서 지금까지는 다운로드 페이지만 안내했어요. 이제 패널이 새 버전을 받고 공개된 체크섬과 맞는지 확인한 뒤, 설치 스크립트가 쓰는 것과 같은 Adobe 플러그인 설치 도구에 넘겨요. Premiere Pro를 다시 시작하면 적용돼요. Adobe 설치 도구가 없거나 실패하면 그렇다고 알리고 다운로드 페이지를 안내해요. 이번 버전은 다운로드 페이지에서 한 번 직접 설치해야 하고, 다음 버전부터 패널에서 설치할 수 있어요. Windows에서 측정했고, Mac에서는 아직 확인하지 않았어요.',
+      '일부 Windows PC에서는 1.0.4에서도 패널의 링크(다운로드 페이지, Pro 구매 안내, API 키를 받는 페이지, 사용 안내)가 열리지 않았어요. 1.0.4 업데이트 노트에 링크가 이제 열린다고 적었는데, 그 컴퓨터들에서는 사실과 달랐어요. 이제 링크를 Windows를 통해 직접 열고(Mac은 자체 열기 명령), 그게 안 되면 Premiere의 방식으로 다시 시도해요.',
+    ],
+  },
+};
+
 export const PR_RELEASES: readonly PrRelease[] = [
   {
     version: '1.0.4',
