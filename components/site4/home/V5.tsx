@@ -13,6 +13,7 @@ import { DOCS_TOOLS } from '@/lib/docsData';
 import { rePress, StoneCard } from './Hero';
 import { IG_REELS, SOCIAL } from '@/lib/product';
 import { asset } from '@/lib/asset';
+import Stones from './Stones';
 
 /* 화면에 들어오면 `.in` — 한 번만. CSS 가 팝·지연을 쥔다(site4.css `.v5-*`). */
 export function useReveal<T extends HTMLElement>() {
@@ -132,7 +133,8 @@ export function Tiles() {
   );
 }
 
-/* 콜아웃 — 무료로 시작. 레퍼런스 *"Ready when you are!"* 자리. 증거 셋 = 기존 약속(`ae.price.vow` · FAQ q11). */
+/* 콜아웃 — 무료로 시작. 레퍼런스 *"Ready when you are!"* 자리. 증거 셋 = 기존 약속(`ae.price.vow` · FAQ q11).
+   판 아랫단 = 돌 일곱 스크롤 모션(`Stones.tsx` · 이슈 #55) — 레퍼런스에서 콜아웃 뒤에 오는 3층 패럴랙스 블록 자리(§17.10). */
 export function FreeCallout() {
   const { t, list } = useT();
   const href = useHref();
@@ -148,6 +150,7 @@ export function FreeCallout() {
         <a className="btn-fill v5-free-cta" href={href('/download')} data-cur>{t('home.v5.cta.free')} <span aria-hidden="true">↓</span></a>
         <ul className="v5-proof">{list('home.v5.free.proof').map((s) => <li key={s}>{s}</li>)}</ul>
       </div>
+      <Stones />
     </section>
   );
 }
