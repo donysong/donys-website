@@ -5,7 +5,8 @@
      pr.posi.plain   chores it takes (silence cuts · captions · bin cleanup) — `pr.f.<id>.ex`
      pr.diff2.free   the other free tools                                   — `pr.f.<id>.name`, line drops when none
      pr.safe.li1     work done on a copy / new tracks (silence cuts · captions · speed ramps · noise removal · skin smoothing) — `pr.f.<id>.ex`
-     pr.safe.li2     tools on the selected clips with plugin undo (Offset · Anchor point · Wiggle · Ease curve · Face Track)
+     pr.safe.li2     tools on the selected clips with plugin undo (Offset · Anchor point · Wiggle · Ease curve; Face Track is written out in the
+                     string, because only its zoom and following text or stickers change the picked clips: 9:16 and the mosaic go to a new sequence / new tracks)
      pr.safe.fx      FX Search: adds effects or presets, plugin undo takes off only what it added (PRD §14 2026-11-19) — only while `fxconsole` is on */
 import { Html, useT } from '@/components/site3p/lang';
 import type { PrFeature } from '@/lib/product';
@@ -16,7 +17,7 @@ import { joinNames } from './state';
 const CHORES: PrFeature[] = ['autocut.basic', 'captions.longform', 'bins'];
 const FREE_TOOLS: PrFeature[] = ['offset', 'anchor', 'bins', 'watchfolder', 'assets'];
 const ON_COPY: PrFeature[] = ['autocut.basic', 'captions.longform', 'speedramp', 'denoise', 'beauty'];
-const DIRECT: PrFeature[] = ['offset', 'anchor', 'wiggle', 'easecurve', 'facetrack'];
+const DIRECT: PrFeature[] = ['offset', 'anchor', 'wiggle', 'easecurve'];
 
 export default function Posi() {
   const { t, lang } = useT();
