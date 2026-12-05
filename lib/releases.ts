@@ -19,6 +19,35 @@
 export type Release = { version: string; date: string; card?: { ko: string; en: string }; items: { ko: string[]; en: string[] } };
 
 export const RELEASES: Release[] = [
+  /* 날짜 = 출고일 2026-12-05. 근거 = 플러그인 `git log v2.11.1..v2.11.2` 중 유저가 체감하는 것 + `donys/WORK_LOG.md` 2026-12-05 · `donys/usage/{ko,en}/depthPass.md`.
+     ⑴⑵⑶ Depth Pass 컨트롤을 대상 레이어로 `1d237446` · 초점 노브 이름 `0a0fc10e` (윈도 라이브 42/0 · 부모 있는 대상의 Auto Focus 0 = 라이브 L3b · 이슈 #106) ⑷ 뎁스 실행 파일 반쪽 설치 `80ce381d` `022e8930`(#102 · 오프라인 시험)
+     ⑸ 오류 알림 `5f915262` `5cce5e9f`(#105 · 윈도 라이브) ⑹ Chat 식 점검 `27f92ff3` `5cce5e9f`(#101 · 윈도 라이브 253 레이어) ⑺ 툴 설명 40개 `6141f850`.
+     뺀 것: `9772886b`(2.11.1 로 이미 나감) · 개발 빌드 전용 뎁스 맵 생성기(출고본에 없음) · bench · 하네스 · 문서. */
+  {
+    version: '2.11.2',
+    date: '2026-12-05',
+    card: { ko: 'Depth Pass 조절 노브가 레이어에 바로 붙어요. 이전 버전으로 만든 리그는 컨트롤 널을 지우고 다시 적용해야 해요.', en: 'Depth Pass controls now sit on the layer itself. Rigs from earlier versions need their control null deleted before you run it again.' },
+    items: {
+      ko: [
+        'Depth Pass: 조절 노브를 컨트롤 널 대신 대상 레이어에 이펙트 하나(Depth · Controls)로 달아요. 레이어를 나누거나(Split Layer) 복제하면 조각마다 노브가 따라가서 블러 양, 초점, 시차를 따로 맞출 수 있어요. Near Clip, Far Clip은 조각들이 맵 하나를 같이 써서 나누기 전 레이어 쪽 값만 적용돼요. 레이어를 나누는 것은 스크립트로 확인했고 단축키(Ctrl+Shift+D)로는 확인하지 않았어요. 윈도에서 확인했고 맥에서는 확인하지 않았어요.',
+        'Depth Pass: 이전 버전으로 만든 리그는 화면과 렌더가 그대로예요. 그 레이어에 다시 실행하려면 컨트롤 널(Depth · Control (레이어 이름))을 통째로 지운 뒤 실행하세요. 노브 값은 기본값으로 돌아가고 맵도 다시 구워요. 쓰던 값이 있으면 지우기 전에 적어 두세요.',
+        'Depth Pass: 초점 노브 이름이 Focus Distance (manual), Focus Point (Auto Focus)로 바뀌었어요. Auto Focus가 꺼져 있으면 Focus Distance가, 켜져 있으면 Focus Point가 초점을 정해요. Focus Point의 기본 위치는 레이어 가운데이고, 레이어를 옮기거나 크기, 회전을 바꿔도 영상의 같은 자리를 가리켜요. 부모가 있는 레이어에서는 Auto Focus가 제대로 동작하지 않고 가장 먼 곳에 초점이 맞아요.',
+        'Depth Pass: 처음 쓸 때 받는 실행 파일 설치가 중간에 끊긴 채 남으면 매번 실패하던 것을 고쳤어요. 이제 빠진 파일이 있으면 다시 받아요.',
+        'After Effects가 낸 오류는 알림에 After Effects의 원래 오류 문장을 괄호로 함께 보여 줘요. 긴 문장은 잘라서 보여 줘요.',
+        'Chat: 레이어가 많은 컴프에서 Chat이 편집한 뒤 익스프레션이 깨졌는지 확인하지 못하던 것을 고쳤어요. 시간 안에 다 보지 못하면 어디까지 확인했는지 알려요. 윈도에서 레이어 253개 컴프로 확인했어요.',
+        'Toolbox: 툴에 마우스를 올리면 뜨는 설명 40개를 짧게 다듬었어요.',
+      ],
+      en: [
+        'Depth Pass: The controls now sit on the target layer itself, as a single effect (Depth · Controls), instead of on a control null. When you split a layer (Split Layer) or duplicate it, each piece keeps its own controls, so you can set blur amount, focus, and parallax separately. Near Clip and Far Clip follow only the original layer, because the pieces share one map. Splitting was checked by script, not with the Ctrl+Shift+D shortcut. Checked on Windows; not checked on macOS.',
+        'Depth Pass: Rigs made with earlier versions look and render the same. To run Depth Pass on that layer again, first delete the whole control null (Depth · Control (layer name)). The controls go back to their defaults and the map is baked again, so note any values you want to keep before deleting it.',
+        'Depth Pass: The focus controls are now named Focus Distance (manual) and Focus Point (Auto Focus). With Auto Focus off, Focus Distance sets the focus; with it on, Focus Point does. Focus Point starts at the center of the layer and keeps pointing at the same spot in the footage when you move, scale, or rotate the layer. On a layer that has a parent, Auto Focus does not work properly and focuses on the farthest depth.',
+        'Depth Pass: If the first-use runtime download was left half installed, Depth Pass kept failing. It now downloads the missing files again.',
+        'When After Effects reports an error, the message now includes the original After Effects text in parentheses. Long text is shortened.',
+        'Chat: In comps with many layers, Chat could not check whether its edits had broken expressions. It now does, and if it runs out of time it says how far it checked. Checked on Windows with a 253-layer comp.',
+        'Toolbox: Shortened the hover descriptions of 40 tools.',
+      ],
+    },
+  },
   /* 날짜 = 출고일 2026-12-01(핫픽스 · 오너 판정 *"핫픽스로 내자"*). 근거 = 플러그인 태그 `v2.11.1` = `v2.11.0` + `a30e5985`(제품 수리 하나) · `ce42277b`(시험만 — 노트 대상 아님).
      ⑴ 오너 보고 2026-12-01: dreamina mp4(24.2246 fps) 컴프에서 리그 → 토스트 `common.errAEGeneric`. 원인 = AE 가 그 컴프의 frameRate(24.2246246)와 frameDuration(1/24.2250)을
      다르게 읽어 주는데 프레임 수를 frameRate 로 세어 격리 컴프 work area 가 컴프보다 7e-5 s 길어졌다("Value 4.5 out of range"). 렌더(획득) 단계라 리그 · 뎁스 맵만 · 트랜지션 (Scan) 셋 다 같은 함수
