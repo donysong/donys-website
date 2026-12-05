@@ -19,7 +19,7 @@ const TAGS: Record<string, PrFeature[]> = {
   q4: ['captions.longform'],
   q5: ['chat'],
   q6: ['chat'],
-  q8: ['autocut.advanced', 'captions.longform', 'chat'],
+  q8: ['autocut.advanced', 'captions.longform', 'unnest', 'watchfolder'],
   q15: ['keyauto'],
   q28: ['autocut.filler', 'autocut.ngTakes'],
   q29: ['beauty'],

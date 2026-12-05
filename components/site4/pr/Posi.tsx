@@ -1,10 +1,10 @@
 'use client';
 /* 02 What it is — myth line, then the plain line that pays it back (v5 `/ae` 02 `.posi`), then three cells (`.howto`, the
-   Docs vocabulary): not a subscription · silence cuts free · originals stay.
+   Docs vocabulary): silence cuts free · not a subscription · originals stay (positioning, owner 2026-12-05: the free silence cut is the way in).
    Every `{names}` slot is filled from claimable features only (`lib/pr.ts`) — the source says "rewrite it from the features that are on".
-     pr.posi.plain   chores it takes (silence cuts · captions · bin cleanup) — `pr.f.<id>.ex`
+     pr.posi.plain   the toolbox's jobs still done by hand (Unnest · project collect · FX Search · Face Track · take candidates) — `pr.f.<id>.ex`
      pr.diff2.free   the other free tools                                   — `pr.f.<id>.name`, line drops when none
-     pr.safe.li1     work done on a copy / new tracks (silence cuts · captions · speed ramps · noise removal · skin smoothing) — `pr.f.<id>.ex`
+     pr.safe.li1     work done on a copy / a new sequence / new tracks (silence cuts · captions · speed ramps · noise removal · skin smoothing · Unnest) — `pr.f.<id>.ex`
      pr.safe.li2     tools on the selected clips with plugin undo (Offset · Anchor point · Wiggle · Ease curve; Face Track is written out in the
                      string, because only its zoom and following text or stickers change the picked clips: 9:16 and the mosaic go to a new sequence / new tracks)
      pr.safe.fx      FX Search: adds effects or presets, plugin undo takes off only what it added (PRD §14 2026-11-19) — only while `fxconsole` is on */
@@ -14,9 +14,9 @@ import { prClaimable } from '@/lib/pr';
 import Head from './Head';
 import { joinNames } from './state';
 
-const CHORES: PrFeature[] = ['autocut.basic', 'captions.longform', 'bins'];
+const CHORES: PrFeature[] = ['unnest', 'collect', 'fxconsole', 'facetrack', 'autocut.ngTakes'];
 const FREE_TOOLS: PrFeature[] = ['offset', 'anchor', 'bins', 'watchfolder', 'assets'];
-const ON_COPY: PrFeature[] = ['autocut.basic', 'captions.longform', 'speedramp', 'denoise', 'beauty'];
+const ON_COPY: PrFeature[] = ['autocut.basic', 'captions.longform', 'speedramp', 'denoise', 'beauty', 'unnest'];
 const DIRECT: PrFeature[] = ['offset', 'anchor', 'wiggle', 'easecurve'];
 
 export default function Posi() {
@@ -40,10 +40,6 @@ export default function Posi() {
         </div>
 
         <div className="howto pr-diff">
-          <div>
-            <h3>{t('pr.diff1.h')}</h3>
-            <Html k="pr.diff1.p" as="p" />
-          </div>
           {prClaimable('autocut.basic') ? (
             <div>
               <h3>{t('pr.diff2.h')}</h3>
@@ -51,6 +47,10 @@ export default function Posi() {
               {tools ? <p className="pr-more">{fill('pr.diff2.free', tools)}</p> : null}
             </div>
           ) : null}
+          <div>
+            <h3>{t('pr.diff1.h')}</h3>
+            <Html k="pr.diff1.p" as="p" />
+          </div>
           <div>
             <h3>{t('pr.safe.h')}</h3>
             <Html k="pr.safe.p" as="p" />

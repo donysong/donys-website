@@ -5,7 +5,8 @@
    limits, what is not in this release) now lives on `/pr/docs` (`pr/Docs.tsx`); the blocks link there.
    Pictures = `public/pr/feat-<silence|captions|chat|tools>-<en|ko>.webp`: the product's own panels rendered in a browser on a sample sequence
    (Mock Premiere), composed on a 16:9 paper. Not Premiere windows. Re-shoot = PR repo `node scripts/preview/serve.mjs`.
-   Blocks (each drops when its feature is not claimable, `lib/pr.ts`): silence cut · captions · Chat · the toolbox. */
+   Blocks (each drops when its feature is not claimable, `lib/pr.ts`): silence cut · the toolbox · captions · Chat (positioning, owner 2026-12-05:
+   Chat is one tool, not the lead). */
 import { useT } from '@/components/site3p/lang';
 import { useHref } from '@/components/site4/Shell';
 import type { PrFeature } from '@/lib/product';
@@ -18,9 +19,9 @@ import { joinNames } from './state';
 
 const BLOCKS: { k: string; img: string; gate: PrFeature | null; pro: boolean; more: string }[] = [
   { k: 'pr.v5.f1', img: 'silence', gate: 'autocut.basic', pro: false, more: '#silence' },
+  { k: 'pr.v5.f4', img: 'tools', gate: null, pro: false, more: '#toolkit' },
   { k: 'pr.v5.f2', img: 'captions', gate: 'captions.longform', pro: true, more: '#pro' },
   { k: 'pr.v5.f3', img: 'chat', gate: 'chat', pro: true, more: '#pro' },
-  { k: 'pr.v5.f4', img: 'tools', gate: null, pro: false, more: '#toolkit' },
 ];
 
 export default function Features() {
