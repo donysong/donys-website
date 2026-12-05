@@ -1437,6 +1437,10 @@
 .p3.p4 .feat .fig .spot-fig > img {display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-card);box-shadow:var(--shot-edge)}
 /* 2026-11-16: the free callout headline is two lines on purpose ("Free to start." / "No card."); in Korean the two plates ran together on one line */
 .p3.p4 .v5-free-h .pl {display:block;width:max-content;max-width:100%;margin-inline:auto}
+/* The English plate "Free to start." cannot wrap and is about 7.25em wide: below ~560px it widened the grid column and the whole panel
+   (title, text, proof line) was cut on the right (390px: right edge 454, measured 2026-12-05). Scale the title down there and pin the column. */
+.p3.p4 .v5-free .sec {grid-template-columns:minmax(0,1fr)}
+.p3.p4[data-lang="en"] .v5-free-h {font-size:min(var(--fs-xl),calc((100vw - 48px) / 7.4))}
 
 /* the Adobe trademark line under the home lineup */
 .p3.p4 .v5-tm {margin:0;padding:18px 0 4px;font-size:12px;line-height:1.5;font-weight:600;opacity:.72}
