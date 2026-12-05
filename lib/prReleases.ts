@@ -13,6 +13,23 @@ export type PrRelease = { version: string; date: string; sha256: string; items: 
 
 export const PR_RELEASES: readonly PrRelease[] = [
   {
+    version: '1.0.6',
+    date: '2026-12-05',
+    sha256: '1a30f8cc92b83d75c78acb88efb8802c68ba550acc3479e0e8a97d37a75a63bb',
+    items: {
+      en: [
+        'Silence cut can now make J-cuts and L-cuts (Pro). A positive J/L value gives a J-cut (sound first), a negative one an L-cut (picture first), from −1 to +1 second. As with every silence cut, the work happens on a duplicate and your sequence stays as it is. Where the picture has no spare frames, or a cut is too close to another cut or to either end of the sequence, it is cut straight, and the report says how many. With many cuts the J/L step can add minutes, so the panel shows an estimate before you run. AI Chat cannot make J/L cuts yet. J-cuts and L-cuts were checked on Windows and macOS.',
+        'Claude Code in AI Chat no longer writes or edits existing project and media files (told apart by extension); before, allowing it on the approval card could change them. It also cannot write its own settings and skill files from the chat: add skills yourself (Chat settings ▸ Skills ▸ Open folder). Captions, text files and new files still ask on the card.',
+        'Add Marker is no longer one of the Premiere menu commands AI Chat can run: with a timeline clip selected, Premiere could write the marker into the original media file. Chat still adds sequence markers through an edit plan.',
+      ],
+      ko: [
+        '무음 컷에서 J컷·L컷을 만들 수 있어요(Pro). J/L 값을 +로 두면 J컷(소리가 먼저), −로 두면 L컷(화면이 먼저)이에요(−1초 ~ +1초). 평소 무음 컷처럼 복제한 시퀀스에서 작업하고 원본 시퀀스는 그대로예요. 화면을 늘릴 프레임이 없거나 다른 컷·시퀀스 처음과 끝에 너무 가까운 곳은 바로 자르고, 몇 곳인지 알려 드려요. 컷이 많으면 J/L 단계에 몇 분이 더 걸릴 수 있어서 실행 전에 어림 시간을 보여 줘요. AI Chat에서는 아직 만들 수 없어요. J컷·L컷은 Windows와 macOS에서 확인했어요.',
+        'AI Chat의 Claude Code는 이제 이미 있는 프로젝트 파일과 미디어 파일(확장자로 구분)을 쓰거나 고치지 않아요. 전에는 승인 카드에서 허용하면 바꿀 수 있었어요. Claude Code 자신의 설정·스킬 파일도 대화로는 쓸 수 없어요. 스킬은 Chat 설정 ▸ 스킬 ▸ 폴더 열기로 직접 넣어요. 자막·글 파일과 새 파일은 전처럼 카드로 물어봐요.',
+        'AI Chat이 실행하는 Premiere 메뉴 명령에서 "Add Marker(마커 추가)"를 뺐어요. 타임라인 클립이 선택돼 있으면 Premiere가 마커를 원본 미디어 파일에 기록할 수 있었어요. 시퀀스 마커는 Chat이 편집 계획으로 계속 넣어요.',
+      ],
+    },
+  },
+  {
     version: '1.0.5',
     date: '2026-12-02',
     sha256: 'f8973b74d50e70283cd3df2239ec4380d956a37c49ee550cd3e9b6b907be1505',
