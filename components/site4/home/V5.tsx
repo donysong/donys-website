@@ -134,7 +134,7 @@ export function Tiles() {
 }
 
 /* 콜아웃 — 무료로 시작. 레퍼런스 *"Ready when you are!"* 자리. 증거 셋 = 기존 약속(`ae.price.vow` · FAQ q11).
-   판 아랫단 = 돌 일곱 스크롤 모션(`Stones.tsx` · 이슈 #55) — 레퍼런스에서 콜아웃 뒤에 오는 3층 패럴랙스 블록 자리(§17.10). */
+   판 아랫단 = 돌 일곱 스크롤 모션(`Stones.tsx` · 이슈 #55). §17.10 은 이 판 *뒤*의 돌 3장 블록이었다 — 다른 점은 Stones.tsx 머리. */
 export function FreeCallout() {
   const { t, list } = useT();
   const href = useHref();

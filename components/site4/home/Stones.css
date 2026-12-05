@@ -1,16 +1,23 @@
 /* 돌 일곱 — 스크롤 모션 (Stones.tsx · 이슈 #55). 무료 콜아웃 판(파란 종이)의 아랫단에 앉는다.
-   진행도 `--p`(0→1)는 motion.ts `useScrub` 이 민다. 기본값 .5 = 가운데 구도 — 1000px 미만 · 줄인 모션에선 이 구도에 그대로 선다.
+   진행도 `--p`(0→1)와 영점 `--p0` 는 Stones.tsx 가 넓은 화면 · 마우스 · 모션 허용일 때만 민다. 그 밖엔 기본값(.5 · .5) = 가운데 구도에 그대로 선다.
+   🔴 다음 판에 안 잘리는 규칙 셋 — ① 상자는 다음 판(둥근 윗모서리 + 위로 밀린 흰 판 `--ry`)이 시작하는 선 위에서 끝난다(`margin-bottom`)
+      ② 돌의 제자리(세로 이동 0)는 상자 안이다 ③ 그 선이 화면에 있는 동안(`--p` ≥ `--p0`) 세로 이동은 위로만이다.
+      자리 · 크기 · 회전을 바꾸면 ② 를 다시 재라(390 · 768 · 999 · 1024×1366 · 1440×900).
    돌 하나 = 자리(`--cx --cy`, 판 상자의 %) + 층(`.f .m .b` = 크기·시차 속도·쌓임) + 이동 `--x0→--x1` · 회전 `--r0→--r1` + 빛 순서(`--gd`).
    🔴 움직이는 건 transform 과 opacity 뿐이다(합성 단계). 빛은 미리 구운 층이라 필터·블렌드를 쓰지 않는다(`mix-blend-mode:screen` 금지 — 사이트 CLAUDE.md). */
 
-.p3.p4 .v5-stones {--p:.5;position:relative;height:clamp(360px,40vw,680px);margin-top:calc(var(--sheet-pad) * -1);overflow-x:clip;pointer-events:none;user-select:none}
+.p3.p4 .v5-free {display:flow-root}   /* 상자의 아래 여백이 판 밖으로 접히지 않게 */
+.p3.p4 .v5-stones {--p:.5;--p0:.5;position:relative;height:clamp(360px,40vw,680px);overflow-x:clip;pointer-events:none;user-select:none;
+  margin-top:calc(var(--sheet-pad) * -1);margin-bottom:calc(var(--r-panel) - var(--ry));
+  /* 시차 폭의 기준 길이 = 화면 높이. 세로로 긴 창은 16:10 몫까지만 — 안 묶으면 앞 돌이 콜아웃 글자 위까지 올라간다 */
+  --travel:min(100vh,62.5vw)}
 .p3.p4 .v5-stones .st {position:absolute;left:var(--cx);top:var(--cy);width:var(--w);aspect-ratio:720/704;translate:-50% -50%;z-index:var(--z);
-  transform:translate3d(calc(var(--x0) + (var(--x1) - var(--x0)) * var(--p)), calc((1 - 2 * var(--p)) * var(--s) * 100vh), 0)
+  transform:translate3d(calc(var(--x0) + (var(--x1) - var(--x0)) * var(--p)), calc((var(--p0) - var(--p)) * 2 * var(--s) * var(--travel)), 0)
             rotate(calc(var(--r0) + (var(--r1) - var(--r0)) * var(--p)))}
 .p3.p4 .v5-stones img {position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none}
 .p3.p4 .v5-stones .glow {opacity:0}
 
-/* 층 — 앞일수록 크고 빠르다(레퍼런스 시차 속도 .05 · .1 · .15~.2 대) */
+/* 층 — 앞일수록 크고 빠르다(크기 순 · 속도 `--s` 는 §17.10 의 −.1 / −.1 / −.05 와 부호·값이 다르다 — Stones.tsx 머리) */
 .p3.p4 .v5-stones .f {--w:clamp(150px,19vw,320px);--s:.2;--z:3}
 .p3.p4 .v5-stones .m {--w:clamp(110px,12.5vw,210px);--s:.11;--z:2}
 .p3.p4 .v5-stones .b {--w:clamp(76px,8vw,135px);--s:.04;--z:1}
@@ -24,18 +31,19 @@
 .p3.p4 .v5-stones .s6 {--cx:75%;--cy:38%;--x0:2vw;  --x1:-2vw;  --r0:12deg; --r1:-10deg;--gd:3s}
 .p3.p4 .v5-stones .s7 {--cx:87%;--cy:62%;--x0:-3vw; --x1:2vw;   --r0:14deg; --r1:-6deg; --gd:3.6s}
 
-@media (min-width:1000px) and (prefers-reduced-motion:no-preference){
+@media (min-width:1000px) and (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
   .p3.p4 .v5-stones .st {will-change:transform}
 }
-/* 1000px 미만 — 스크롤 이동을 끈다(돌마다 `--p` 를 가운데로 덮어 판의 값이 안 내려온다) · 구도를 세 줄로. 빛 펄스는 남는다.
-   한계: 폰은 돌이 스크롤로 안 움직인다(네이티브 스크롤 위의 메인 스레드 transform 은 한 프레임 늦어 떨린다 — 레퍼런스도 터치에선 끈다),
+/* 1000px 미만 — 스크롤 이동 없음 · 구도를 세 줄로. 빛 펄스는 남는다.
+   상자 높이와 돌 크기가 같은 단위 `--u` 를 쓴다 — 어느 폭에서나 같은 구도라 아랫줄이 상자를 안 넘고 윗돌을 안 덮는다.
+   600px 부터는 커지지 않는다(1000px 의 넓은 화면 돌 크기와 비슷한 데서 멈춘다).
+   한계: 폰 · 태블릿은 돌이 스크롤로 안 움직인다(네이티브 스크롤 위의 메인 스레드 transform 은 한 프레임 늦어 떨린다 — 레퍼런스도 터치에선 끈다),
    언제 업그레이드: 폰에서도 움직이자는 판정이 나면 그 폭만 CSS scroll-driven(`animation-timeline:view()`)으로 — 합성 스레드에서 돈다. */
 @media (max-width:999px){
-  .p3.p4 .v5-stones {height:clamp(340px,104vw,620px);margin-top:calc(var(--sheet-pad) * -.6)}
-  .p3.p4 .v5-stones .st {--p:.5}
-  .p3.p4 .v5-stones .f {--w:34vw}
-  .p3.p4 .v5-stones .m {--w:24vw}
-  .p3.p4 .v5-stones .b {--w:16vw}
+  .p3.p4 .v5-stones {--u:min(1vw,6px);height:calc(var(--u) * 104);margin-top:calc(var(--sheet-pad) * -.6)}
+  .p3.p4 .v5-stones .f {--w:calc(var(--u) * 34)}
+  .p3.p4 .v5-stones .m {--w:calc(var(--u) * 24)}
+  .p3.p4 .v5-stones .b {--w:calc(var(--u) * 16)}
   .p3.p4 .v5-stones .s1 {--cx:20%;--cy:22%}
   .p3.p4 .v5-stones .s2 {--cx:52%;--cy:11%}
   .p3.p4 .v5-stones .s3 {--cx:80%;--cy:22%}
