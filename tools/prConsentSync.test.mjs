@@ -141,6 +141,33 @@ test('send: new / renewed / kept / declined, contact writes and notices', async 
   assert.deepEqual(h.state, { cursor: '2026-11-01T03:00:00Z', seen: [orders[3].id], done: [] });
 });
 
+test('a free-download contact (no consent_at) is not a subscriber: all three → new + newsletter segment, receive only → declined', async () => {
+  /* What the free-download confirm (functions/_lib/download.ts → upsertContact) creates without the optional newsletter boxes:
+     `unsubscribed: false` is Resend's broadcast flag, not ad consent; there is no consent_at and no newsletter segment. */
+  const free = (email) => ({ email, unsubscribed: false, properties: { free_at: '2026-10-20T00:00:00.000Z', free_ver: '2026-10-15', lang: 'ko' } });
+  const orders = [order('free@x.com', '2026-11-01T00:00:00Z', ALL), order('free2@x.com', '2026-11-01T01:00:00Z', RECEIVE_ONLY)];
+  const f = fakes(orders, { 'free@x.com': free('free@x.com'), 'free2@x.com': free('free2@x.com') });
+  const h = harness(f);
+  const preview = await h.go(['--since', '2026-10-31']);
+  assert.deepEqual(preview.map((r) => [r.email, r.kind]), [['free@x.com', 'new'], ['free2@x.com', 'declined']]);
+
+  const res = await h.go(['--since', '2026-10-31', '--send']);
+  assert.deepEqual(res.map((r) => [r.email, r.kind]), [['free@x.com', 'new'], ['free2@x.com', 'declined']]);
+  const writes = f.calls.filter(([who, m, p]) => who === 'resend' && m !== 'GET' && p !== '/emails');
+  assert.deepEqual(writes.map(([, m, p, body]) => [m, p, body]), [
+    ['PATCH', '/contacts/free%40x.com', { unsubscribed: false, properties: { consent_at: '2026-11-01T00:00:00Z', consent_ver: 'pr-checkout-v1', source: 'pr-checkout' } }],
+    ['POST', '/contacts/free%40x.com/segments/seg1', undefined],
+  ]);
+  assert.equal(f.box.get('free@x.com').properties.free_at, '2026-10-20T00:00:00.000Z', 'the free-download record stays');
+  assert.equal(f.box.get('free2@x.com').properties.consent_at, undefined);
+
+  const [a, c] = f.sent.map((m) => m.text);
+  assert.match(a, /처리 결과: 2026-11-03 에 수신 동의 처리를 마쳤습니다/);
+  assert.doesNotMatch(a, /이미 수신 동의 상태/);
+  assert.match(c, /수신 동의를 처리하지 않았습니다/);
+  assert.doesNotMatch(c, /unsubscribe=/);
+});
+
 test('a withdrawn person is not re-added: the next run starts after the cursor', async () => {
   const orders = [order('gone@x.com', '2026-11-01T00:00:00Z', ALL)];
   const f = fakes(orders);

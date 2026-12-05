@@ -5,11 +5,12 @@
    **체크 안 한 칸은 값이 아니라 키 자체가 없다**(sandbox 실측 2026-10-13). `true` 만 동의다.
 
    한 사람(이메일) 당 통지 1통, 날짜 = 가장 최근 동의:
-     new      3개 다 · 명단에 없음(또는 수신거부 상태)  → 연락처 추가 + 통지 A
+     new      3개 다 · 구독 중 아님                    → 연락처 추가(있으면 갱신) + 세그먼트 newsletter + 통지 A
      renewed  3개 다 · 이미 구독 중                    → consent_at · consent_ver · source 갱신 + 통지 B (2년 재확인이 새로 센다)
      kept     수신만(일부) · 이미 구독 중              → 아무것도 안 바꿈 + 통지 "구독은 그대로"
-     declined 수신만(일부) · 명단에 없음               → 아무것도 안 바꿈 + 통지 C "처리하지 않음"
+     declined 수신만(일부) · 구독 중 아님              → 아무것도 안 바꿈 + 통지 C "처리하지 않음"
      (수신을 체크하지 않았으면 수신 의사가 없다 → 아무것도 안 한다)
+     구독 중 = 연락처가 있고 · 수신거부가 아니고 · `consent_at` 이 있다. 명단에 없음 · 수신거부 · 무료 다운로드만(`free_at`) = 구독 중 아님(`applyRow`).
 
    🔴 철회한 사람을 되살리지 마라 — 철회하면 연락처가 **삭제**된다. 옛 주문을 다시 훑으면 철회자가 다시 들어간다.
       그래서 커서(마지막으로 처리한 주문 시각)를 `~/.config/younameit/pr-consent-sync.json` 에 둔다(이메일은 안 둔다,
@@ -158,7 +159,9 @@ export async function applyRow(row, { resend, send, secret, site, segmentId, biz
   const got = await resend('GET', `/contacts/${encodeURIComponent(row.email)}`);
   if (!got.ok && got.status !== 404) throw new Error(`Resend GET contact → ${got.status}`);
   const exists = got.ok && got.data && got.data.email;
-  const subscribed = exists && !got.data.unsubscribed;
+  /* 구독 중 = 수신거부가 아니고 **광고 동의 기록(`consent_at`)이 있다**. `unsubscribed: false` 만으론 아니다 — Resend 의 브로드캐스트 플래그일 뿐이라
+     무료 다운로드만 한 연락처(`free_at`, `functions/_lib/download.ts`)도 그 상태다. 2년 재확인(`newsletterRecheck.mjs`) · PR repo AE 코드 메일과 같은 기준. */
+  const subscribed = exists && !got.data.unsubscribed && !!val(got.data.properties?.consent_at);
   /* 연락처엔 이 주문이 이미 반영됐는데 done 에 없다 = 지난 실행이 통지 전에 멈췄다 → 쓰기는 건너뛰고 통지만 보낸다. */
   const resumed = subscribed && row.consent === 'full' && val(got.data.properties?.consent_at) === row.at && val(got.data.properties?.source) === SOURCE;
   const kind = resumed ? 'new' : row.consent === 'full' ? (subscribed ? 'renewed' : 'new') : subscribed ? 'kept' : 'declined';

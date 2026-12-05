@@ -110,7 +110,9 @@ export function sendMail(env: Env, to: string, mail: { subject: string; html: st
 
 /* 연락처 만들기 또는 갱신 — 소식 메일 확인(`api/newsletter/confirm`)과 무료 다운로드 확인(`api/download/confirm`)이 같이 쓴다.
    없으면 만들고(세그먼트까지), 있으면 속성을 덮고 세그먼트에 넣는다. `subscribe` 일 때만 수신 상태(`unsubscribed`)를 건드린다 — 무료 다운로드만 한 사람이
-   예전 철회 상태를 되살리거나 뒤집지 않게. `segmentIds` 의 빈 값(환경 변수 미설정)은 건너뛴다. */
+   예전 철회 상태를 되살리거나 뒤집지 않게. `segmentIds` 의 빈 값(환경 변수 미설정)은 건너뛴다.
+   🔴 새 연락처의 `unsubscribed: false` 는 Resend 의 브로드캐스트 플래그(기본값)일 뿐 광고 수신 동의가 아니다 — 무료 다운로드만 한 연락처도 그렇다.
+      구독 중인지는 `consent_at`(+ 세그먼트 `newsletter`)으로 본다(`tools/prConsentSync.mjs` applyRow · `tools/newsletterRecheck.mjs`). */
 export async function upsertContact(
   env: Env,
   email: string,
