@@ -36,18 +36,26 @@ export default function Stones() {
   const ref = useRef<HTMLDivElement>(null);
   /* `--p` 0 = 상자 윗변이 화면 바닥에 닿을 때 · 1 = 상자 밑변이 화면 위를 지날 때.
      `--p0` = 상자 밑변(바로 아래가 다음 판 윗변)이 화면 바닥에 닿는 진행도. 돌은 거기서 제자리(세로 이동 0)이고 그 뒤로는 위로만 간다
-     → 다음 판 윗변이 화면에 있는 동안 돌이 그 밑으로 안 들어간다(화면 크기와 무관). 창이 `MOVES` 경계를 넘으면 matchMedia 가 걸고 걷는다. */
+     → 다음 판 윗변이 화면에 있는 동안 돌이 그 밑으로 안 들어간다(화면 크기와 무관). 창이 `MOVES` 경계를 넘으면 트리거를 걸고 걷는다.
+     🔴 `gsap.matchMedia` 를 쓰지 마라 — 경계를 넘을 때 ScrollTrigger 전부를 되돌렸다 다시 재서, 마우스 화면에서 창을 1000px 위로 넓히면
+     스크롤이 맨 위로 튀었다(실측 2026-12-05). */
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const mm = gsap.matchMedia();
-    mm.add(MOVES, () => {
-      const put = (name: string, v: number) => el.style.setProperty(name, v.toFixed(4));
-      const measure = (s: ScrollTrigger) => { put('--p0', el.offsetHeight / (s.end - s.start)); put('--p', s.progress); };
-      measure(ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onUpdate: (s) => put('--p', s.progress), onRefresh: measure }));
-      return () => { el.style.removeProperty('--p'); el.style.removeProperty('--p0'); };
-    });
-    return () => mm.revert();
+    const mq = matchMedia(MOVES);
+    const put = (name: string, v: number) => el.style.setProperty(name, v.toFixed(4));
+    const measure = (s: ScrollTrigger) => { put('--p0', el.offsetHeight / (s.end - s.start)); put('--p', s.progress); };
+    let st: ScrollTrigger | undefined;
+    const stop = () => { st?.kill(); st = undefined; el.style.removeProperty('--p'); el.style.removeProperty('--p0'); };
+    const sync = () => {
+      stop();
+      if (!mq.matches) return;
+      st = ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onUpdate: (s) => put('--p', s.progress), onRefresh: measure });
+      measure(st);
+    };
+    sync();
+    mq.addEventListener('change', sync);
+    return () => { mq.removeEventListener('change', sync); stop(); };
   }, []);
   /* 화면 밖이면 빛을 멈춘다(레퍼런스 물결 밑줄과 같은 규칙 — 안 보이는 애니메이션이 프레임을 잡지 않게) */
   useEffect(() => {
