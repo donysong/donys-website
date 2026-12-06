@@ -2,7 +2,8 @@ import ReadingShell, { InkTitle } from '@/components/ReadingShell';
 import { ANALYTICS_ON } from '@/lib/analytics';
 import { BUSINESS } from '@/lib/product';
 import { GA_ITEMS, ROWS } from '@/lib/googleTransfer';
-import { analyticsDate, policyDate, prDate, prPostedDate } from '@/lib/policy';
+import RevisionNotice from '@/components/RevisionNotice';
+import { analyticsDate, policyDate, prDate, prPostedDate, pr2Date, pr2PostedDate, pr2Text, type PolicyView } from '@/lib/policy';
 
 /* 방침 본문 — `/ko/privacy`. You Name It PR Plugin 조항은 2026-11-14 시행(`lib/policy.ts` 의 `PR_EFFECTIVE`) — 그 전 판은 git 이력(162faa2)에 있다.
    PR 조항 초안 = PR 플러그인 repo `gtm/legal/privacy-additions.md`(⚖️ 전문가 검토 전).
@@ -104,20 +105,23 @@ function TransferTable({ caption, rows }: { caption: string; rows: [string, Reac
 
 const REFUSE_BUY = '결제 화면에서 결제하지 않으시면 이전되지 않습니다. 이 경우 제품을 구매하실 수 없습니다.';
 
-export default function PrivacyKo() {
+export default function PrivacyKo({ view = 'current' }: { view?: PolicyView }) {
   const rev = ANALYTICS_ON;
+  /* 🔴 네 번째 개정(`lib/policy.ts` PR2_*): n = 이 판이 개정 문장을 보여야 하는가. 시행일에 옛 갈래(`: 옛`)와 이 변수를 지운다. */
+  const n = pr2Text(view);
   return (
     <ReadingShell lang="ko" plate="s.ft.privacy">
       <header className="max-w-3xl">
         <p className="lab">You Name It</p>
         <InkTitle>개인정보 처리방침</InkTitle>
         <p className="text-sm">
-          시행일: {prDate('ko')}
+          시행일: {n ? pr2Date('ko') : prDate('ko')}
           {rev ? <> · 동의 기반 방문 통계 조항: {analyticsDate('ko')}</> : null}
         </p>
       </header>
       {/* T3 — 긴 읽는 면은 파란 대지가 아니라 종이 위다. `.p3 a` 가 밑줄을 지우므로 important 로 되살린다. */}
       <div className="sheet mt-10 max-w-3xl [--m:1] [&_a]:underline!">
+        <RevisionNotice lang="ko" doc="privacy" view={view} />
         <div className="space-y-8 text-[15px] leading-relaxed text-[var(--text-secondary)]">
           <section>
             <p>
@@ -317,7 +321,8 @@ export default function PrivacyKo() {
             <h3 className={H3}>③-2 PR Plugin 이 네트워크와 통신하는 경우 — 전부</h3>
             <p>
               PR Plugin 은 무음 찾기, 잡음 제거, 얼굴 위치 계산, 자막 줄 나누기 같은 실제 작업을 전부 고객 컴퓨터에서 하며,{' '}
-              <strong>미디어와 프로젝트 파일을 업로드하지 않습니다.</strong> PR Plugin 이 네트워크와 통신하는 경우는 다음 여덟
+              <strong>미디어와 프로젝트 파일을 업로드하지 않습니다.</strong>
+              {n ? <> 다만 Chat 의 AI 도구가 읽은 파일의 내용은 아래 6번처럼 해당 회사로 갑니다.</> : null} PR Plugin 이 네트워크와 통신하는 경우는 다음 여덟
               가지이며, 이것이 전부입니다.
             </p>
             <ol className="mt-2 list-decimal space-y-2 pl-6">
@@ -343,18 +348,44 @@ export default function PrivacyKo() {
                 또는 ffmpeg.martin-riedl.de). 잡음 제거 모델(RNNoise)도 같은 방식으로 GitHub 에서 받습니다. 이때 IP 주소와 요청
                 시각이 그 호스트에 전달되며, 라이선스 키·계정·프로젝트 데이터는 담기지 않습니다. 받은 파일은 정해 둔 체크섬과 맞을
                 때만 씁니다.
+                {n ? <> Windows 에서 키 없는 받아쓰기를 고르시면, 동의하신 뒤에 받아쓰기 프로그램(whisper.cpp, GitHub)과 음성 모델(Hugging Face)을 내려받습니다. 이 받아쓰기의 오디오는 고객 컴퓨터 밖으로 나가지 않습니다.</> : null}
               </li>
               <li>
-                <strong>자막 음성 인식 — 직접 설정하신 경우에만.</strong> ElevenLabs API 키를 직접 입력하시고 음성 인식을
-                실행하시면, 고르신 구간의 오디오가 고객 컴퓨터에서 <strong>본인 계정으로 ElevenLabs 에 바로</strong> 전송됩니다.
-                자막 글을 고친 뒤 타이밍을 다시 맞추실 때는 그 글과 해당 오디오가 함께 전송됩니다. 키를 비워 두시면 요청은 전혀
-                일어나지 않습니다.
+                {n ? (
+                  <>
+                    <strong>ElevenLabs 음성 인식·음성 생성 — 직접 설정하신 경우에만.</strong> ElevenLabs API 키를 직접 입력하시고 자막
+                    음성 인식, 필러·NG 테이크 후보 찾기, Chat 의 받아쓰기를 실행하시면 해당 구간의 오디오가, Chat 의 나레이션 생성을
+                    승인하시면 그 글이 고객 컴퓨터에서 <strong>본인 계정으로 ElevenLabs 에 바로</strong> 전송됩니다. 자막 글을 고친 뒤
+                    타이밍을 다시 맞추실 때는 그 글과 해당 오디오가 함께 전송됩니다. 키를 비워 두시면 요청은 전혀 일어나지 않습니다.
+                  </>
+                ) : (
+                  <>
+                    <strong>자막 음성 인식 — 직접 설정하신 경우에만.</strong> ElevenLabs API 키를 직접 입력하시고 음성 인식을
+                    실행하시면, 고르신 구간의 오디오가 고객 컴퓨터에서 <strong>본인 계정으로 ElevenLabs 에 바로</strong> 전송됩니다.
+                    자막 글을 고친 뒤 타이밍을 다시 맞추실 때는 그 글과 해당 오디오가 함께 전송됩니다. 키를 비워 두시면 요청은 전혀
+                    일어나지 않습니다.
+                  </>
+                )}
               </li>
               <li>
                 <strong>Chat 패널.</strong> Chat 을 쓰시면 제품은 고르신 AI 툴 — Anthropic 의 Claude Code 또는 OpenAI 의 Codex — 을{' '}
-                <strong>고객 본인의 계정으로</strong> 실행하고, 답하는 데 필요한 것을 보냅니다. 입력하신 메시지, 작업 중인 시퀀스의
-                구조(시퀀스·트랙·클립 이름, 타임코드, 이펙트와 속성 값, 마커 같은 메타데이터), 요청하신 경우 자막 글, 그리고 작업
-                결과를 확인하려고 시퀀스에서 가져온 정지 프레임입니다. <strong>저희는 이 가운데 어떤 것도 받거나 저장하지 않습니다.</strong>{' '}
+                <strong>고객 본인의 계정으로</strong> 실행하고, 답하는 데 필요한 것을 보냅니다. {n ? (
+                  <>
+                    입력하신 메시지와 첨부하신 이미지, 작업 중인 시퀀스의 구조(시퀀스·트랙·클립 이름, 타임코드, 이펙트와 속성 값, 마커
+                    같은 메타데이터), 요청하신 경우 자막 글, 작업 결과를 확인하려고 시퀀스에서 가져온 정지 프레임, 그리고{' '}
+                    <strong>AI 도구가 답하면서 읽은 컴퓨터의 파일 내용</strong>입니다.{' '}
+                    <strong>Claude Code 는 패널에서 따로 묻지 않고 파일을 읽고 웹을 검색할 수 있으며, Codex 도 읽기 전용으로 컴퓨터의 파일을 읽을 수 있습니다.</strong>{' '}
+                    파일 이름·경로와 내용에는 고객이나 다른 사람의 정보가 들어 있을 수 있습니다. &quot;스크립트 직접 실행&quot;을 켜면 스크립트의 실행
+                    결과도 전달됩니다.
+                  </>
+                ) : (
+                  <>
+                    입력하신 메시지, 작업 중인 시퀀스의 구조(시퀀스·트랙·클립 이름, 타임코드, 이펙트와 속성 값, 마커 같은 메타데이터),
+                    요청하신 경우 자막 글, 그리고 작업 결과를 확인하려고 시퀀스에서 가져온 정지 프레임입니다.
+                  </>
+                )}{' '}
+                <strong>저희는 이 가운데 어떤 것도 받거나 저장하지 않습니다.</strong>{' '}
+                {n ? <>고객의 파일에 다른 사람의 개인정보가 있으면, AI 도구가 그 파일을 읽게 할지는 고객이 정하며 필요한 동의 등 법적 근거는 고객이 갖춥니다. </> : null}
                 Chat 패널에서 Claude Code 나 Codex 설치를 고르시면, 실행할 공식 설치 명령을 먼저 화면에 보여 드리고 확인하신 뒤에만
                 실행하며, 그 명령은 해당 회사의 공식 배포처(claude.ai, chatgpt.com)에서 프로그램을 내려받습니다.
               </li>
@@ -383,6 +414,8 @@ export default function PrivacyKo() {
                 암호화하며, 예전에 그렇게 저장된 키는 1.0.3 이 처음 읽을 때 그 자리에서 암호화합니다.
               </li>
               <li>Watch folder 가 지켜보는 폴더와 그 안의 파일.</li>
+              {n ? <li>Windows 의 키 없는 받아쓰기에 쓰는 오디오.</li> : null}
+              {n ? <li>&quot;외부 에이전트 연결&quot;의 통신(127.0.0.1). 그렇게 받은 요청은 위 6번처럼 처리됩니다.</li> : null}
             </ul>
             <p className="mt-2">
               PR Plugin 은 <strong>분석 데이터, 이용 통계, 오류(크래시) 보고를 보내지 않습니다.</strong> 지원 묶음은 고객이 직접
@@ -568,7 +601,7 @@ export default function PrivacyKo() {
               요청하게 하지 않습니다.
             </p>
             <p className="mt-2">
-              ③ 제2조 ③의 4·5·6·7번(Anthropic, OpenAI, GitHub·evermeet.cx·gyan.dev, Pexels·Giphy·Freesound, ElevenLabs)과 제2조 ③-2 의 4·5·6·7번(GitHub·evermeet.cx·ffmpeg.martin-riedl.de, ElevenLabs, Anthropic·OpenAI, GIPHY·Pexels·Freesound)은
+              ③ 제2조 ③의 4·5·6·7번(Anthropic, OpenAI, GitHub·evermeet.cx·gyan.dev, Pexels·Giphy·Freesound, ElevenLabs)과 제2조 ③-2 의 4·5·6·7번(GitHub·evermeet.cx·ffmpeg.martin-riedl.de{n ? '·Hugging Face' : ''}, ElevenLabs, Anthropic·OpenAI, GIPHY·Pexels·Freesound)은
               {' '}고객의 컴퓨터가 <strong>고객 본인의 계정이나 공개 주소로 직접</strong> 연결하는 것이며 저희를 거치지 않습니다.
               저희가 이전하는 개인정보가 아니므로 각 서비스와 고객 사이의 약관·방침을 따릅니다.{' '}
               <Out href="https://www.anthropic.com/legal/privacy">Anthropic</Out> ·{' '}
@@ -721,7 +754,11 @@ export default function PrivacyKo() {
           <section>
             <h2 className={H2}>제16조(개인정보 처리방침의 변경)</h2>
             <p>
-              <>이 방침은 {prDate('ko')}부터 적용됩니다({prPostedDate('ko')} 게시 · 이전 방침: {policyDate('ko')} 적용).</>{rev ? <> 다만 동의 기반 방문 통계에 관한 내용(제1조 ④, 제2조, 제3조, 제6조, 제7조, 제9조, 제10조의 Google Analytics 부분)은 {analyticsDate('ko')}부터 적용됩니다.</> : null} 내용이 바뀌면 시행 7일 전부터 이 페이지에 알리고, 정보주체에게
+              {n ? (
+                <>이 방침은 {pr2Date('ko')}부터 적용됩니다({pr2PostedDate('ko')} 게시 · 이전 방침: {prDate('ko')} 적용).</>
+              ) : (
+                <>이 방침은 {prDate('ko')}부터 적용됩니다({prPostedDate('ko')} 게시 · 이전 방침: {policyDate('ko')} 적용).</>
+              )}{rev ? <> 다만 동의 기반 방문 통계에 관한 내용(제1조 ④, 제2조, 제3조, 제6조, 제7조, 제9조, 제10조의 Google Analytics 부분)은 {analyticsDate('ko')}부터 적용됩니다.</> : null} 내용이 바뀌면 시행 7일 전부터 이 페이지에 알리고, 정보주체에게
               불리하게 바뀌면 30일 전부터 알리며 이메일로도 알려 드립니다. 이 방침과 저희와 맺은 계약의 내용이 다르면
               정보주체에게 유리한 것을 적용합니다.
             </p>

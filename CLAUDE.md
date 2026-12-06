@@ -135,7 +135,8 @@ public/
 - **최신 버전** = `app/update/page.tsx` 의 `RELEASES[0]`. v2.5.0 을 컷한 뒤에도
   두 자리가 v2.4.0 을 표시하고 있었다.
 - **방침·약관 시행일** = `lib/policy.ts` 하나(헤더·부칙·방침 제16조가 읽는다). 방침 제16조·약관 제4조가 *"시행 7일 전부터 알린다"* 고 약속한다 — 개정은 **현재 판 그대로 + 맨 위 "개정 예정 안내" 띠 +
-  시행 예정본 `/…/upcoming`(noindex)** 으로 먼저 고지하고, 시행일에 새 판이 현재 판 자리로 들어간다(띠·예정본은 같이 지운다). 그 구현은 지웠다 — 다음 개정 때 `git show 0226935`(feat(legal): 개정 예정 안내)를 되살려라.
+  시행 예정본 `/…/upcoming`(noindex)** 으로 먼저 고지하고, 시행일에 새 판이 현재 판 자리로 들어간다(띠·예정본은 같이 지운다). 개정이 시행되면 그 구현은 지운다 — 다음 개정 때 `git show 0226935`(feat(legal): 개정 예정 안내)를 되살려라.
+  **지금 고지 중인 개정(네 번째, 약관·방침만)**: `lib/policy.ts` `PR2_*` · `components/RevisionNotice.tsx` · `app/**/{terms,privacy}/upcoming/` · 본문의 `pr2Text(view)` 갈래(`n ? 새 : 옛`). 시행일(`PR2_EFFECTIVE`)에 `PR2_IN_FORCE = true` 로 바꾸고 같은 커밋에서 띠·예정본 넷·옛 갈래(`n`)·`PR2_NOTICE` 를 지운다 — deployCheck `[policy]` 가 남은 것과 시행일 전 배포를 잡는다.
   무료 버전 개정(방침·약관)이 그렇게 나갔다. deployCheck `[policy]` 는 남은 띠·예정본과 시행일 어긋남을 보고, `npm run deploy`(= `deployCheck --release`)는 **시행일 전 배포를 막는다**.
   🔴 새 방침이 현재 판인 이 빌드를 시행일 전에 배포하지 마라 — 이메일을 받는 폼(무료 다운로드)이 시행 전 개인정보를 받게 된다.
 - **무료 다운로드 정보의 보유 기간** = 그 주소로 **마지막 안내 메일을 보낸 날부터 3년**(방침 제3조 · 폼 고지 · 확인 메일의 국외 이전 고지가 한 문구 — `deployCheck [retention]` · `npm run test:fn`).

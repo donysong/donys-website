@@ -1,6 +1,7 @@
 import ReadingShell, { InkTitle } from '@/components/ReadingShell';
 import { BUSINESS, FTC_BIZ_URL, PORTAL_URL, PR, PRICE } from '@/lib/product';
-import { human, policyDate, prDate, prPostedDate } from '@/lib/policy';
+import RevisionNotice from '@/components/RevisionNotice';
+import { human, policyDate, prDate, prPostedDate, pr2Date, pr2PostedDate, pr2Text, type PolicyView } from '@/lib/policy';
 
 /* 약관 본문(영문) — `/terms`. You Name It PR Plugin 조항은 2026-11-14 시행(`lib/policy.ts` 의 `PR_EFFECTIVE`) — 그 전 판(10-23)은 git 이력(162faa2)에 있다.
    PR 조항 초안 = PR 플러그인 repo `gtm/legal/terms-additions.md`(⚖️ 전문가 검토 전). */
@@ -23,7 +24,9 @@ function Mail() {
   );
 }
 
-export default function TermsEn() {
+export default function TermsEn({ view = 'current' }: { view?: PolicyView }) {
+  /* 🔴 네 번째 개정(`lib/policy.ts` PR2_*): n = 이 판이 개정 문장을 보여야 하는가. 시행일에 옛 갈래(`: 옛`)와 이 변수를 지운다. */
+  const n = pr2Text(view);
   const delivery = (
     <>
       As soon as payment is complete, you receive your license key and the installer. You can download them again at
@@ -39,10 +42,11 @@ export default function TermsEn() {
       <header className="max-w-3xl">
         <p className="lab">You Name It</p>
         <InkTitle>Terms of Service</InkTitle>
-        <p className="text-sm">Effective: {prDate('en')}</p>
+        <p className="text-sm">Effective: {n ? pr2Date('en') : prDate('en')}</p>
       </header>
       {/* T3 — 긴 읽는 면은 파란 대지가 아니라 종이 위다. `.p3 a` 가 밑줄을 지우므로 important 로 되살린다. */}
       <div className="sheet mt-10 max-w-3xl [--m:1] [&_a]:underline!">
+        <RevisionNotice lang="en" doc="terms" view={view} />
         <div className="space-y-8 text-[15px] leading-relaxed text-[var(--text-secondary)]">
           <section>
             <h2 className={H2}>1. Purpose</h2>
@@ -221,32 +225,102 @@ export default function TermsEn() {
 
           <section>
             <h2 className={H2}>9-2. How Edits Are Made and Undone</h2>
-            <ol className={OL}>
-              <li>
-                The PR Plugin is built <strong>not to change or delete media files or project files</strong>. Features that reshape a
-                sequence work on a copy of the sequence or on new tracks, and features that act on clips you selected record their
-                prior state so you can undo from inside the Product.
-              </li>
-              <li>
-                Before applying an edit, the PR Plugin shows you a plan of what will change, and <strong>applies only what you approve</strong>.
-                The Chat feature works the same way.
-              </li>
-              <li>What the PR Plugin makes stays as ordinary clips, tracks, captions and keyframes in Premiere Pro, which you can freely change or delete.</li>
-              <li>Because results can differ from the plan, for example through errors in Premiere Pro itself, please save and back up your projects (Section 17.5).</li>
-            </ol>
+            {n ? (
+              <ol className={OL}>
+                <li>
+                  The PR Plugin&apos;s editing features are built <strong>not to change or delete media files or project files</strong>.
+                  Features that reshape a sequence work on a copy of the sequence, a new sequence or new tracks (original clips are never
+                  deleted; where needed they are only disabled), and features that act on clips you selected record their prior state so
+                  you can undo from inside the Product.
+                </li>
+                <li>
+                  <strong>The following are exceptions that change the open sequence or your files directly.</strong> They work only if you
+                  switch them on or approve them.
+                  <ol className="mt-1.5 list-[lower-alpha] space-y-1.5 pl-6">
+                    <li>
+                      Premiere Pro menu commands run through Chat that edit the sequence (ripple delete, cut, paste and the like). They run
+                      on Windows with key automation on, <strong>cannot be undone from inside the Product</strong>, and are undone with
+                      Premiere Pro&apos;s Undo.
+                    </li>
+                    <li>
+                      &ldquo;Run scripts directly&rdquo;, a setting that is off by default. The code to be run is shown to you. It is built
+                      to stop a script&apos;s own file operations from changing or deleting existing files, and to stop it from saving or
+                      closing the project, but{' '}
+                      <strong>Premiere Pro&apos;s export commands can overwrite an existing file at a path named in the code</strong>, and a
+                      script can change things such as the timeline directly; <strong>those changes cannot be undone from inside the Product</strong>,
+                      and the result cannot be checked automatically.
+                    </li>
+                    <li>
+                      Claude Code in Chat writing or editing files on your computer. The panel shows the file path and you must allow it;{' '}
+                      <strong>existing project files and media files (told apart by file extension) cannot be written or edited.</strong>{' '}
+                      Other existing files can be changed if you allow it.
+                    </li>
+                  </ol>
+                </li>
+                <li>
+                  Unless you switch on trust mode (item 4), changes requested by Chat are applied <strong>only after you approve them in
+                  the panel</strong>. For the panel&apos;s tools, the apply button in the dialog (Enter in FX Search) is the approval, and
+                  silence cuts, captions and bin cleanup show a plan before applying. Watch folder imports new files automatically once
+                  you switch it on.
+                </li>
+                <li>
+                  <strong>If you switch on &ldquo;trust mode&rdquo;, the panel approves Chat&apos;s requests (including direct scripts) without asking.</strong>{' '}
+                  Claude Code writing or editing files still asks. If you choose &ldquo;always allow in this chat&rdquo;, requests of the
+                  same kind in that chat are not asked again. If you switch on &ldquo;external agent connection&rdquo;, other programs on
+                  the same computer can send requests to Chat, and with trust mode also on, those are applied without asking.
+                </li>
+                <li>
+                  Cuts, captions, keyframes and markers stay as ordinary clips, tracks and captions in Premiere Pro, which you can freely
+                  change or delete. The results of noise removal and skin smoothing are newly rendered files, and on Premiere Pro 25 the
+                  short-form highlight captions are a transparent video whose text cannot be edited.
+                </li>
+                <li>Because results can differ from the plan, for example through errors in Premiere Pro itself, please save and back up your projects (Section 17.5).</li>
+              </ol>
+            ) : (
+              <ol className={OL}>
+                <li>
+                  The PR Plugin is built <strong>not to change or delete media files or project files</strong>. Features that reshape a
+                  sequence work on a copy of the sequence or on new tracks, and features that act on clips you selected record their
+                  prior state so you can undo from inside the Product.
+                </li>
+                <li>
+                  Before applying an edit, the PR Plugin shows you a plan of what will change, and <strong>applies only what you approve</strong>.
+                  The Chat feature works the same way.
+                </li>
+                <li>What the PR Plugin makes stays as ordinary clips, tracks, captions and keyframes in Premiere Pro, which you can freely change or delete.</li>
+                <li>Because results can differ from the plan, for example through errors in Premiere Pro itself, please save and back up your projects (Section 17.5).</li>
+              </ol>
+            )}
           </section>
 
           <section>
             <h2 className={H2}>9-3. Key Automation</h2>
             <ol className={OL}>
-              <li>
-                Key automation is a feature in which the PR Plugin presses Premiere Pro keyboard shortcuts for actions that Premiere
-                Pro offers no programmatic way to run. <strong>It is off by default and works only after you switch it on in Settings.</strong>
-              </li>
-              <li>
-                The PR Plugin reads your keyboard shortcut file and never changes it. Before running, it checks that Premiere Pro is in
-                front; afterwards, it checks the result; if a check fails, it stops and tells you.
-              </li>
+              {n ? (
+                <>
+                  <li>
+                    Key automation is a feature in which the PR Plugin <strong>presses Premiere Pro keyboard shortcuts, or sends menu
+                    commands to the Premiere Pro window,</strong> for actions that Premiere Pro offers no programmatic way to run.{' '}
+                    <strong>It is off by default and works only after you switch it on in Settings.</strong>
+                  </li>
+                  <li>
+                    The PR Plugin reads your keyboard shortcut file and never changes it. Before pressing keys, it checks that Premiere Pro
+                    is in front. A menu command can be sent while Premiere Pro is behind other windows; it is not sent while Premiere Pro
+                    is minimized or a dialog is open. Afterwards it checks the result; if a check fails, it stops and tells you.
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    Key automation is a feature in which the PR Plugin presses Premiere Pro keyboard shortcuts for actions that Premiere
+                    Pro offers no programmatic way to run. <strong>It is off by default and works only after you switch it on in Settings.</strong>
+                  </li>
+                  <li>
+                    The PR Plugin reads your keyboard shortcut file and never changes it. Before running, it checks that Premiere Pro is in
+                    front; afterwards, it checks the result; if a check fails, it stops and tells you.
+                  </li>
+                </>
+              )}
               <li>On macOS it needs Accessibility permission, which you grant and revoke yourself in the system settings.</li>
             </ol>
           </section>
@@ -316,6 +390,7 @@ export default function TermsEn() {
               <li>
                 The Chat panel needs your own Claude Code (with a Claude Pro or Max plan) or Codex (with a ChatGPT plan) and an
                 internet connection. Those services are <strong>not included in the price</strong>, and their own terms apply.
+                {n ? <> In the PR Plugin&apos;s Chat, your AI tool may read files on your computer when it needs them to answer, and Claude Code may also search the web. What goes to that company is described in Section 2 of the Privacy Policy.</> : null}
               </li>
               <li>Stock search (Pexels, Giphy, Freesound) and ElevenLabs voice work only if you enter your own API keys, and those services&apos; terms apply.</li>
               <li>
@@ -324,9 +399,20 @@ export default function TermsEn() {
                 loss.
               </li>
               <li>
-                Caption speech recognition in the PR Plugin works only if you enter your own ElevenLabs API key, and{' '}
-                <strong>you pay ElevenLabs directly for that use.</strong> What is sent from your computer to ElevenLabs for speech
-                recognition is described in Section 2 of the Privacy Policy.
+                {n ? (
+                  <>
+                    Speech recognition in the PR Plugin runs either with your own ElevenLabs API key (
+                    <strong>you pay ElevenLabs directly for that use</strong>) or, on Windows, on your computer without a key (the result is
+                    a draft). Finding filler and retake candidates and the voice features in Chat need an ElevenLabs key. What is sent from
+                    your computer is described in Section 2 of the Privacy Policy.
+                  </>
+                ) : (
+                  <>
+                    Caption speech recognition in the PR Plugin works only if you enter your own ElevenLabs API key, and{' '}
+                    <strong>you pay ElevenLabs directly for that use.</strong> What is sent from your computer to ElevenLabs for speech
+                    recognition is described in Section 2 of the Privacy Policy.
+                  </>
+                )}
               </li>
               <li>Helper Programs are downloaded by the Product from their official source to your computer and are governed by their own licenses. We do not redistribute Helper Programs.</li>
               <li>The installer script uses Adobe&apos;s installer (Unified Plugin Installer Agent), which is governed by Adobe&apos;s terms.</li>
@@ -485,11 +571,20 @@ export default function TermsEn() {
 
           <section>
             <h2 className={H2}>Effective Date</h2>
-            <p>
-              These Terms apply from {prDate('en')} (posted {prPostedDate('en')}). They add the You Name It PR Plugin to the Terms in
-              force since {policyDate('en')}: Sections 1, 2, 3, 6, 7, 8, 9, 12, 13, 14, 15 and 17 change, and Sections 9-2, 9-3, 12-2
-              and 14-2 are new.
-            </p>
+            {n ? (
+              <p>
+                These Terms apply from {pr2Date('en')} (posted {pr2PostedDate('en')}). They correct the description of how the You Name It
+                PR Plugin edits, asks for approval, automates keys, uses the AI tool in Chat and runs speech recognition, so that it matches
+                what the Product does, in the Terms in force since {prDate('en')}: Sections 9-2, 9-3 and 13 change. The other Sections are
+                the same as in the Terms in force since {prDate('en')}.
+              </p>
+            ) : (
+              <p>
+                These Terms apply from {prDate('en')} (posted {prPostedDate('en')}). They add the You Name It PR Plugin to the Terms in
+                force since {policyDate('en')}: Sections 1, 2, 3, 6, 7, 8, 9, 12, 13, 14, 15 and 17 change, and Sections 9-2, 9-3, 12-2
+                and 14-2 are new.
+              </p>
+            )}
           </section>
 
           <section>

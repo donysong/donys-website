@@ -293,6 +293,17 @@ for (const [r, a, b] of [['/ko/privacy.html', '마지막 안내 메일', '3년']
     if (!prPosted || !prEff || !prForce) fail.push('[policy] lib/policy.ts 에서 PR_POSTED / PR_EFFECTIVE / PR_IN_FORCE 를 못 읽었다');
     const prNotice = prForce === 'false';
     const prInForce = prForce === 'true';
+    /* 네 번째 개정(PR 편집·승인·AI 도구 설명을 제품 동작에 맞춤 — `lib/policy.ts` PR2_POSTED · PR2_EFFECTIVE · PR2_IN_FORCE): 약관·방침 둘만 건다(환불은 아니다).
+       PR2_IN_FORCE 가 false 면 *고지 단계* — 현재 판 위에 띠(시행일 + 게시일), `/…/upcoming`(noindex)이 개정본, **현재 판에는 개정 문장이 없어야** 한다(시행 전이다).
+       true 면 현재 판이 개정본이고 띠·예정본이 남으면 죽은 링크다. */
+    const pr2Posted = psrc.match(/export const PR2_POSTED\s*=\s*'(\d{4}-\d{2}-\d{2})'/)?.[1];
+    const pr2Eff = psrc.match(/export const PR2_EFFECTIVE\s*=\s*'(\d{4}-\d{2}-\d{2})'/)?.[1];
+    const pr2Force = psrc.match(/export const PR2_IN_FORCE(?::\s*boolean)?\s*=\s*(true|false)/)?.[1];
+    if (!pr2Posted || !pr2Eff || !pr2Force) fail.push('[policy] lib/policy.ts 에서 PR2_POSTED / PR2_EFFECTIVE / PR2_IN_FORCE 를 못 읽었다');
+    const pr2Notice = pr2Force === 'false';
+    const pr2InForce = pr2Force === 'true';
+    /* 개정 문장의 표지 — 예정본에는 있고 고지 단계의 현재 판에는 없다(시행 전에 새 문장이 효력을 가진 것처럼 보이면 안 된다). */
+    const PR2_MARK = { '/terms': 'Unless you switch on trust mode', '/ko/terms': '신뢰 모드를 켜지 않으면', '/privacy': 'audio used by key-free transcription on Windows', '/ko/privacy': 'Windows 의 키 없는 받아쓰기에 쓰는 오디오' };
     const f0 = fail.length;
     for (const [u, d] of [['/privacy', dateEn], ['/terms', dateEn], ['/refund', null], ['/ko/privacy', dateKo], ['/ko/terms', dateKo], ['/ko/refund', null]]) {
       const lang = u.startsWith('/ko') ? 'ko' : 'en';
@@ -300,7 +311,8 @@ for (const [r, a, b] of [['/ko/privacy.html', '마지막 안내 메일', '3년']
       const up = html(u + '/upcoming.html');
       const hasBand = cur.includes(`href="${u}/upcoming"`), hasUp = !!up;
       const analyticsHere = notice && u.endsWith('/privacy');
-      if (analyticsHere || prNotice) {
+      const pr2Here = pr2Notice && /\/(terms|privacy)$/.test(u);
+      if (analyticsHere || prNotice || pr2Here) {
         if (!hasBand) fail.push(`[policy] ${u} 에 개정 예정 띠(→ ${u}/upcoming)가 없다 — 고지 단계인데 방문자에게 개정을 알리지 않는다`);
         if (!hasUp) fail.push(`[policy] ${u}/upcoming 이 없다 — 띠가 잇는 개정 예정본`);
         else if (!/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(up)) fail.push(`[policy] ${u}/upcoming 이 noindex 가 아니다`);
@@ -311,12 +323,21 @@ for (const [r, a, b] of [['/ko/privacy.html', '마지막 안내 메일', '3년']
           if (dp && dq && !(cur.includes(dp) && cur.includes(dq))) fail.push(`[policy] ${u} 의 개정 예정 띠에 PR 시행일 "${dp}"·게시일 "${dq}"(PR_EFFECTIVE · PR_POSTED)가 없다`);
           if (dp && hasUp && !up.includes(dp)) fail.push(`[policy] ${u}/upcoming 이 PR 시행일 "${dp}" 를 말하지 않는다`);
         }
+        if (pr2Here) {
+          const dp = humanIso(pr2Eff, lang), dq = humanIso(pr2Posted, lang), mk = PR2_MARK[u];
+          if (dp && dq && !(cur.includes(dp) && cur.includes(dq))) fail.push(`[policy] ${u} 의 개정 예정 띠에 시행일 "${dp}"·게시일 "${dq}"(PR2_EFFECTIVE · PR2_POSTED)가 없다`);
+          if (dp && hasUp && !up.includes(dp)) fail.push(`[policy] ${u}/upcoming 이 시행일 "${dp}"(PR2_EFFECTIVE)를 말하지 않는다`);
+          if (mk && cur.includes(mk)) fail.push(`[policy] ${u} 현재 판에 개정 문장("${mk}")이 있다 — 시행일(${pr2Eff}) 전에는 현재 판이 옛 문장이어야 한다(pr2Text(view) 갈래)`);
+          if (mk && hasUp && !up.includes(mk)) fail.push(`[policy] ${u}/upcoming 에 개정 문장("${mk}")이 없다 — 예정본이 개정본이 아니다`);
+        }
       } else if (hasBand || hasUp) fail.push(`[policy] ${u} 에 고지 띠·시행 예정본이 남았다 — 개정이 시행되면 같이 지운다`);
       if (prInForce) {
         const dp = humanIso(prEff, lang);
         if (dp && !cur.includes(dp)) fail.push(`[policy] ${u} 에 PR 시행일 "${dp}" 가 없다 — PR_IN_FORCE 인데 현재 판이 개정본이 아니다`);
       }
-      if (d && !cur.includes(d)) fail.push(`[policy] ${u} 에 시행일 "${d}"(lib/policy.ts)가 없다`);
+      /* 약관·방침의 현재 판은 가장 늦게 시행된 개정의 날짜를 말해야 한다(상수를 올리고 문구를 안 올리는 사고). 환불은 이 개정에 안 걸려 POLICY_EFFECTIVE 그대로다. */
+      const dNow = /\/(terms|privacy)$/.test(u) && pr2Eff ? humanIso(pr2InForce ? pr2Eff : prEff, lang) : d;
+      if (dNow && !cur.includes(dNow)) fail.push(`[policy] ${u} 에 시행일 "${dNow}"(lib/policy.ts)가 없다`);
     }
     const sitemap = fs.existsSync(path.join(OUT, 'sitemap.xml')) ? read(path.join(OUT, 'sitemap.xml')) : '';
     if (/\/(terms|privacy|refund)\/upcoming/.test(sitemap)) fail.push('[policy] sitemap.xml 에 /…/upcoming 이 있다 — 시행 예정본은 색인 대상이 아니다');
@@ -327,6 +348,14 @@ for (const [r, a, b] of [['/ko/privacy.html', '마지막 안내 메일', '3년']
       if (prNotice && today >= prEff) warn.push(`[policy] 오늘(${today} KST)은 PR 시행일(${prEff}) 이후다 — PR_IN_FORCE 를 true 로 바꾸고, 걸린 개정이 없어진 문서의 /…/upcoming 을 지울 차례`);
       if (prInForce && today < prEff) (release ? fail : warn).push(`[policy] 오늘(${today} KST)은 PR 시행일(${prEff}) 전이다 — PR 조항이 현재 판인 이 빌드는 시행일 전에 배포하지 마라. 먼저 고지 판(PR_IN_FORCE = false)을 낸다`);
     }
+    if (pr2Posted && pr2Eff) {
+      const minEff2 = new Date(Date.parse(pr2Posted) + 7 * 86400e3).toISOString().slice(0, 10);
+      if (pr2Eff < minEff2) fail.push(`[policy] PR2_EFFECTIVE(${pr2Eff})가 PR2_POSTED(${pr2Posted}) + 7일(${minEff2})보다 이르다 — 약관 제4조 ②·방침 제16조의 7일 고지가 모자란다`);
+      if (pr2Notice && release && today > pr2Posted) warn.push(`[policy] 오늘(${today} KST)은 개정 고지 게시일(PR2_POSTED ${pr2Posted}) 뒤다 — 고지가 처음 뜨는 배포라면 PR2_POSTED 를 오늘로, PR2_EFFECTIVE 를 오늘 + 7일 이후로 민다(이미 떠 있으면 무시)`);
+      if (pr2Notice && today >= pr2Eff) warn.push(`[policy] 오늘(${today} KST)은 개정 시행일(PR2_EFFECTIVE ${pr2Eff}) 이후다 — PR2_IN_FORCE 를 true 로 바꾸고 띠·/…/{terms,privacy}/upcoming·옛 문장 갈래(n ? 새 : 옛)를 지울 차례`);
+      if (pr2InForce && today < pr2Eff) (release ? fail : warn).push(`[policy] 오늘(${today} KST)은 개정 시행일(PR2_EFFECTIVE ${pr2Eff}) 전이다 — 개정 문장이 현재 판인 이 빌드는 시행일 전에 배포하지 마라. 먼저 고지 판(PR2_IN_FORCE = false)을 낸다`);
+    }
+    if (fail.length === f0 && pr2Notice) ok.push(`[policy] 개정 고지 단계 — 게시 ${pr2Posted} · 시행 ${pr2Eff} · 약관·방침 현재 판(옛 문장) 위 띠 + /…/upcoming(noindex, 개정 문장)`);
     if (fail.length === f0 && prNotice) ok.push(`[policy] PR 개정 고지 단계 — 게시 ${prPosted} · 시행 ${prEff} · 약관·방침·환불 현재 판 위 띠 + /…/upcoming(noindex)`);
     if (today < iso) (release ? fail : warn).push(`[policy] 오늘(${today} KST)은 시행일(${iso}) 전이다 — 새 방침이 현재 판인 이 빌드는 시행일 전에 배포하지 마라(이메일 폼이 시행 전 개인정보를 받는다). 먼저 고지 판(policy-notice)을 낸다`);
     if (!fail.some((f) => f.startsWith('[policy]')) && today >= iso) ok.push(`[policy] 시행 ${iso} 이후 — 새 방침이 현재 판`);

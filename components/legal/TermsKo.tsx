@@ -1,6 +1,7 @@
 import ReadingShell, { InkTitle } from '@/components/ReadingShell';
 import { BUSINESS, FTC_BIZ_URL, PORTAL_URL, PR, PRICE } from '@/lib/product';
-import { human, policyDate, prDate, prPostedDate } from '@/lib/policy';
+import RevisionNotice from '@/components/RevisionNotice';
+import { human, policyDate, prDate, prPostedDate, pr2Date, pr2PostedDate, pr2Text, type PolicyView } from '@/lib/policy';
 
 /* 약관 본문 — `/ko/terms`. You Name It PR Plugin 조항은 2026-11-14 시행(`lib/policy.ts` 의 `PR_EFFECTIVE`) — 그 전 판(10-23)은 git 이력(162faa2)에 있다.
    PR 조항 초안 = PR 플러그인 repo `gtm/legal/terms-additions.md`(⚖️ 전문가 검토 전). */
@@ -26,7 +27,9 @@ function Mail() {
   );
 }
 
-export default function TermsKo() {
+export default function TermsKo({ view = 'current' }: { view?: PolicyView }) {
+  /* 🔴 네 번째 개정(`lib/policy.ts` PR2_*): n = 이 판이 개정 문장을 보여야 하는가. 시행일에 옛 갈래(`: 옛`)와 이 변수를 지운다. */
+  const n = pr2Text(view);
   const delivery = (
     <>
       결제가 끝나면 라이선스 키와 설치 파일을 바로 제공합니다. 키와 설치 파일은 구매하신 이메일로 로그인하는{' '}
@@ -41,10 +44,11 @@ export default function TermsKo() {
       <header className="max-w-3xl">
         <p className="lab">You Name It</p>
         <InkTitle>이용약관</InkTitle>
-        <p className="text-sm">시행일: {prDate('ko')}</p>
+        <p className="text-sm">시행일: {n ? pr2Date('ko') : prDate('ko')}</p>
       </header>
       {/* T3 — 긴 읽는 면은 파란 대지가 아니라 종이 위다. `.p3 a` 가 밑줄을 지우므로 important 로 되살린다. */}
       <div className="sheet mt-10 max-w-3xl [--m:1] [&_a]:underline!">
+        <RevisionNotice lang="ko" doc="terms" view={view} />
         <div className="space-y-8 text-[15px] leading-relaxed text-[var(--text-secondary)]">
           <section>
             <h2 className={H2}>제1조(목적)</h2>
@@ -223,32 +227,96 @@ export default function TermsKo() {
 
           <section>
             <h2 className={H2}>제9조의2(편집 방식과 되돌리기)</h2>
-            <ol className={OL}>
-              <li>
-                PR Plugin 은 <strong>미디어 파일과 프로젝트 파일을 수정하거나 삭제하지 않도록</strong> 만들어져 있습니다. 시퀀스를
-                크게 바꾸는 기능은 복제한 시퀀스나 새 트랙에서 작업하고, 고객이 고른 클립에 바로 적용하는 기능은 적용 전 상태를
-                기록해 제품 안에서 되돌릴 수 있게 합니다.
-              </li>
-              <li>
-                PR Plugin 은 편집을 적용하기 전에 무엇을 바꿀지 계획을 보여 드리고, <strong>고객이 승인한 것만 적용합니다.</strong>{' '}
-                Chat 기능도 같습니다.
-              </li>
-              <li>PR Plugin 이 만든 결과는 Premiere Pro 안의 일반적인 클립·트랙·자막·키프레임이며, 고객은 이를 자유롭게 고치거나 지울 수 있습니다.</li>
-              <li>Premiere Pro 자체의 오류 등으로 결과가 계획과 다를 수 있으므로, 프로젝트를 저장하고 백업해 두시기 바랍니다(제17조 제5항).</li>
-            </ol>
+            {n ? (
+              <ol className={OL}>
+                <li>
+                  PR Plugin 의 편집 기능은 <strong>미디어 파일과 프로젝트 파일을 수정하거나 삭제하지 않도록</strong> 만들어져 있습니다.
+                  시퀀스를 크게 바꾸는 기능은 복제한 시퀀스, 새 시퀀스나 새 트랙에서 작업하고(원래 클립은 지우지 않고 필요하면
+                  비활성화만 합니다), 고객이 고른 클립에 바로 적용하는 기능은 적용 전 상태를 기록해 제품 안에서 되돌릴 수 있게 합니다.
+                </li>
+                <li>
+                  <strong>다음은 열려 있는 시퀀스나 고객의 파일이 바로 바뀌는 예외</strong>이며, 고객이 켜거나 승인한 경우에만 작동합니다.
+                  <ol className="mt-1.5 list-decimal space-y-1.5 pl-6">
+                    <li>
+                      Chat 으로 실행하는 Premiere Pro 메뉴 명령 가운데 시퀀스를 고치는 것(잔물결 삭제, 잘라내기·붙여넣기 등). 키 자동화를
+                      켠 Windows 에서만 되며, <strong>제품 안에서는 되돌릴 수 없고</strong> Premiere Pro 의 실행 취소로 되돌립니다.
+                    </li>
+                    <li>
+                      설정에서 켜는 &quot;스크립트 직접 실행&quot;(기본 꺼짐). 실행할 코드를 보여 드립니다. 스크립트의 파일 조작으로 이미
+                      있는 파일을 고치거나 지우는 것과 프로젝트를 저장·닫는 것은 막도록 만들어져 있으나,{' '}
+                      <strong>Premiere Pro 의 내보내기 명령은 코드에 적힌 경로의 기존 파일을 덮어쓸 수 있고</strong> 타임라인 등도 바로
+                      바꿀 수 있으며, <strong>바뀐 것은 제품 안에서 되돌릴 수 없고</strong> 결과를 자동으로 확인할 수 없습니다.
+                    </li>
+                    <li>
+                      Chat 의 Claude Code 가 컴퓨터의 파일을 쓰거나 고치는 것. 패널이 파일 경로를 보여 드리고 허용하셔야 하며,{' '}
+                      <strong>이미 있는 프로젝트 파일과 미디어 파일(파일 확장자로 구분합니다)은 쓰거나 고칠 수 없습니다.</strong> 그 밖의
+                      이미 있는 파일은 허용하시면 바뀔 수 있습니다.
+                    </li>
+                  </ol>
+                </li>
+                <li>
+                  신뢰 모드를 켜지 않으면 Chat 이 요청하는 변경은 <strong>패널에서 승인하셔야</strong> 적용됩니다(신뢰 모드는 제4항).
+                  패널의 도구는 대화상자의 적용 버튼(FX 검색은 Enter)이 승인이며, 무음 컷·자막·빈 정리는 적용 전에 계획을 보여
+                  드립니다. Watch folder 는 켜시면 새 파일을 자동으로 가져옵니다.
+                </li>
+                <li>
+                  <strong>&quot;신뢰 모드&quot;를 켜시면 패널이 Chat 의 승인 요청(스크립트 직접 실행 포함)을 묻지 않고 승인합니다.</strong>{' '}
+                  Claude Code 의 파일 쓰기·고치기는 신뢰 모드에서도 묻습니다. &quot;이 대화에서 항상 허용&quot;을 고르시면 그 대화에서
+                  같은 종류의 요청은 다시 묻지 않습니다. &quot;외부 에이전트 연결&quot;을 켜면 같은 컴퓨터의 다른 프로그램이 Chat 에
+                  요청을 보낼 수 있으며, 신뢰 모드가 함께 켜져 있으면 그 요청도 묻지 않고 적용됩니다.
+                </li>
+                <li>
+                  컷·자막·키프레임·마커는 Premiere Pro 안의 일반적인 클립·트랙·자막으로 남아 자유롭게 고치거나 지우실 수 있습니다.
+                  잡음 제거와 피부 보정의 결과는 새로 렌더한 파일이며, Premiere Pro 25 의 숏폼 강조 자막은 투명 영상이라 글자를 고칠 수
+                  없습니다.
+                </li>
+                <li>Premiere Pro 자체의 오류 등으로 결과가 계획과 다를 수 있으므로, 프로젝트를 저장하고 백업해 두시기 바랍니다(제17조 제5항).</li>
+              </ol>
+            ) : (
+              <ol className={OL}>
+                <li>
+                  PR Plugin 은 <strong>미디어 파일과 프로젝트 파일을 수정하거나 삭제하지 않도록</strong> 만들어져 있습니다. 시퀀스를
+                  크게 바꾸는 기능은 복제한 시퀀스나 새 트랙에서 작업하고, 고객이 고른 클립에 바로 적용하는 기능은 적용 전 상태를
+                  기록해 제품 안에서 되돌릴 수 있게 합니다.
+                </li>
+                <li>
+                  PR Plugin 은 편집을 적용하기 전에 무엇을 바꿀지 계획을 보여 드리고, <strong>고객이 승인한 것만 적용합니다.</strong>{' '}
+                  Chat 기능도 같습니다.
+                </li>
+                <li>PR Plugin 이 만든 결과는 Premiere Pro 안의 일반적인 클립·트랙·자막·키프레임이며, 고객은 이를 자유롭게 고치거나 지울 수 있습니다.</li>
+                <li>Premiere Pro 자체의 오류 등으로 결과가 계획과 다를 수 있으므로, 프로젝트를 저장하고 백업해 두시기 바랍니다(제17조 제5항).</li>
+              </ol>
+            )}
           </section>
 
           <section>
             <h2 className={H2}>제9조의3(키 자동화)</h2>
             <ol className={OL}>
-              <li>
-                키 자동화는 Premiere Pro 에 프로그램으로 실행할 방법이 없는 동작을 위해 PR Plugin 이 Premiere Pro 의 단축키를 대신
-                누르는 기능입니다. <strong>기본으로 꺼져 있으며, 고객이 설정에서 직접 켰을 때만 작동합니다.</strong>
-              </li>
-              <li>
-                PR Plugin 은 고객의 단축키 설정 파일을 읽기만 하고 바꾸지 않습니다. 실행 전에 Premiere Pro 가 맨 앞에 있는지
-                확인하고, 실행 뒤에 결과를 확인하며, 확인에 실패하면 멈추고 알려 드립니다.
-              </li>
+              {n ? (
+                <>
+                  <li>
+                    키 자동화는 Premiere Pro 에 프로그램으로 실행할 방법이 없는 동작을 위해 PR Plugin 이 Premiere Pro 의{' '}
+                    <strong>단축키를 대신 누르거나 메뉴 명령을 Premiere Pro 창에 보내는</strong> 기능입니다.{' '}
+                    <strong>기본으로 꺼져 있으며, 고객이 설정에서 직접 켰을 때만 작동합니다.</strong>
+                  </li>
+                  <li>
+                    PR Plugin 은 고객의 단축키 설정 파일을 읽기만 하고 바꾸지 않습니다. 키를 누르기 전에는 Premiere Pro 가 맨 앞에
+                    있는지 확인합니다. 메뉴 명령은 Premiere Pro 가 다른 창 뒤에 있어도 보낼 수 있으며, 최소화되어 있거나 대화상자가
+                    열려 있으면 보내지 않습니다. 실행 뒤에 결과를 확인하며, 확인에 실패하면 멈추고 알려 드립니다.
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    키 자동화는 Premiere Pro 에 프로그램으로 실행할 방법이 없는 동작을 위해 PR Plugin 이 Premiere Pro 의 단축키를 대신
+                    누르는 기능입니다. <strong>기본으로 꺼져 있으며, 고객이 설정에서 직접 켰을 때만 작동합니다.</strong>
+                  </li>
+                  <li>
+                    PR Plugin 은 고객의 단축키 설정 파일을 읽기만 하고 바꾸지 않습니다. 실행 전에 Premiere Pro 가 맨 앞에 있는지
+                    확인하고, 실행 뒤에 결과를 확인하며, 확인에 실패하면 멈추고 알려 드립니다.
+                  </li>
+                </>
+              )}
               <li>macOS 에서는 손쉬운 사용 권한이 필요하며, 이 권한은 고객이 운영체제 설정에서 직접 주고 거둘 수 있습니다.</li>
             </ol>
           </section>
@@ -322,6 +390,7 @@ export default function TermsKo() {
                 Chat 패널은 고객 본인의 Claude Code(Claude Pro 또는 Max 요금제) 또는 Codex(ChatGPT 요금제)와 인터넷
                 연결이 있어야 작동합니다. 이 서비스들의 요금은 <strong>제품 가격에 포함되어 있지 않으며</strong>, 이용에는
                 각 서비스의 약관이 적용됩니다.
+                {n ? <> PR Plugin 의 Chat 에서 고객의 AI 도구는 답하는 데 필요하면 고객 컴퓨터의 파일을 읽을 수 있고, Claude Code 는 웹 검색도 할 수 있습니다. 이때 해당 회사로 가는 정보는 개인정보 처리방침 제2조에 적었습니다.</> : null}
               </li>
               <li>
                 Pexels·Giphy·Freesound 검색과 ElevenLabs 음성 기능은 고객이 본인의 API 키를 넣으신 경우에만 작동하며,
@@ -333,9 +402,20 @@ export default function TermsKo() {
                 않습니다.
               </li>
               <li>
-                PR Plugin 의 자막 음성 인식은 고객이 본인의 ElevenLabs API 키를 넣으신 경우에만 작동하며,{' '}
-                <strong>그 사용료는 고객이 ElevenLabs 에 직접 냅니다.</strong> 음성 인식을 위해 고객 컴퓨터에서 ElevenLabs 로
-                보내는 정보는 개인정보 처리방침 제2조에 적었습니다.
+                {n ? (
+                  <>
+                    PR Plugin 의 음성 인식은 고객이 본인의 ElevenLabs API 키를 넣어 이용하시거나(
+                    <strong>사용료는 고객이 ElevenLabs 에 직접 냅니다</strong>), Windows 에서는 키 없이 고객 컴퓨터에서 하실 수
+                    있습니다(결과는 초안 수준입니다). 필러·NG 테이크 후보 찾기와 Chat 의 음성 기능은 ElevenLabs 키가 있어야 합니다.
+                    고객 컴퓨터에서 보내는 정보는 개인정보 처리방침 제2조에 적었습니다.
+                  </>
+                ) : (
+                  <>
+                    PR Plugin 의 자막 음성 인식은 고객이 본인의 ElevenLabs API 키를 넣으신 경우에만 작동하며,{' '}
+                    <strong>그 사용료는 고객이 ElevenLabs 에 직접 냅니다.</strong> 음성 인식을 위해 고객 컴퓨터에서 ElevenLabs 로
+                    보내는 정보는 개인정보 처리방침 제2조에 적었습니다.
+                  </>
+                )}
               </li>
               <li>보조 프로그램은 제품이 공식 배포처에서 고객 컴퓨터로 내려받으며, 각 프로그램의 라이선스를 따릅니다. 저희는 보조 프로그램을 다시 배포하지 않습니다.</li>
               <li>설치 스크립트는 Adobe 의 설치 도구(Unified Plugin Installer Agent)를 이용하며, 그 도구에는 Adobe 의 약관이 적용됩니다.</li>
@@ -494,11 +574,19 @@ export default function TermsKo() {
 
           <section>
             <h2 className={H2}>부칙</h2>
-            <p>
-              이 약관은 {prDate('ko')}부터 시행합니다({prPostedDate('ko')} 게시). {policyDate('ko')}부터 시행한 약관에 You Name It PR
-              Plugin 에 관한 내용을 더한 것으로, 제1조·제2조·제3조·제6조·제7조·제8조·제9조·제12조·제13조·제14조·제15조·제17조를
-              고치고 제9조의2·제9조의3·제12조의2·제14조의2를 새로 두었습니다.
-            </p>
+            {n ? (
+              <p>
+                이 약관은 {pr2Date('ko')}부터 시행합니다({pr2PostedDate('ko')} 게시). {prDate('ko')}부터 시행한 약관 가운데 You Name It
+                PR Plugin 의 편집·승인·키 자동화·Chat 의 AI 도구·음성 인식에 관한 설명을 제품의 실제 동작에 맞게 고친 것으로, 제9조의2·제9조의3·제13조를
+                고쳤습니다. 그 밖의 조항은 {prDate('ko')}부터 시행한 약관과 같습니다.
+              </p>
+            ) : (
+              <p>
+                이 약관은 {prDate('ko')}부터 시행합니다({prPostedDate('ko')} 게시). {policyDate('ko')}부터 시행한 약관에 You Name It PR
+                Plugin 에 관한 내용을 더한 것으로, 제1조·제2조·제3조·제6조·제7조·제8조·제9조·제12조·제13조·제14조·제15조·제17조를
+                고치고 제9조의2·제9조의3·제12조의2·제14조의2를 새로 두었습니다.
+              </p>
+            )}
           </section>
 
           <section>

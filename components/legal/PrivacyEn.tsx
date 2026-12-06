@@ -2,7 +2,8 @@ import ReadingShell, { InkTitle } from '@/components/ReadingShell';
 import { ANALYTICS_ON } from '@/lib/analytics';
 import { BUSINESS } from '@/lib/product';
 import { GA_ITEMS } from '@/lib/googleTransfer';
-import { analyticsDate, policyDate, prDate, prPostedDate } from '@/lib/policy';
+import RevisionNotice from '@/components/RevisionNotice';
+import { analyticsDate, policyDate, prDate, prPostedDate, pr2Date, pr2PostedDate, pr2Text, type PolicyView } from '@/lib/policy';
 
 /* 방침 본문 — `/privacy`. You Name It PR Plugin 조항은 2026-11-14 시행(`lib/policy.ts` 의 `PR_EFFECTIVE`) — 그 전 판은 git 이력(162faa2)에 있다.
    PR 조항 초안 = PR 플러그인 repo `gtm/legal/privacy-additions.md`(⚖️ 전문가 검토 전). `rev`(동의 기반 방문 통계 조항을 싣는가) = `ANALYTICS_ON` — 국문판 머리 주석 참고.
@@ -13,20 +14,23 @@ import { analyticsDate, policyDate, prDate, prPostedDate } from '@/lib/policy';
      git -C ../Dony-s-AE-Plugin grep -ohE "https://[a-zA-Z0-9._-]+" v<VERSION> -- donys/src | sort -u
    호스트가 늘면 여기 항목과 §4 를 같이 고치고 개정일을 올려라(§8 이 스스로 약속한 것이다).
    조항 구조·책임 문구는 오너 사안이다 — 사실만 고친다. */
-export default function PrivacyEn() {
+export default function PrivacyEn({ view = 'current' }: { view?: PolicyView }) {
   const rev = ANALYTICS_ON;
+  /* 🔴 네 번째 개정(`lib/policy.ts` PR2_*): n = 이 판이 개정 문장을 보여야 하는가. 시행일에 옛 갈래(`: 옛`)와 이 변수를 지운다. */
+  const n = pr2Text(view);
   return (
     <ReadingShell lang="en" plate="s.ft.privacy">
       <header className="max-w-3xl">
         <p className="lab">You Name It</p>
         <InkTitle>Privacy Policy</InkTitle>
         <p className="text-sm">
-          Last updated: {prDate('en')}
+          Last updated: {n ? pr2Date('en') : prDate('en')}
           {rev ? <> · consent-based visit statistics take effect {analyticsDate('en')}</> : null}
         </p>
       </header>
       {/* T3 — 긴 읽는 면은 파란 대지가 아니라 종이 위다. `.p3 a` 가 밑줄을 지우므로 important 로 되살린다. */}
       <div className="sheet mt-10 max-w-3xl [--m:1] [&_a]:underline!">
+        <RevisionNotice lang="en" doc="privacy" view={view} />
         <div className="space-y-8 text-[15px] leading-relaxed text-[var(--text-secondary)]">
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--text-primary)]">1. Introduction</h2>
@@ -195,7 +199,8 @@ export default function PrivacyEn() {
             </h3>
             <p>
               The PR Plugin does its real work (finding silences, noise removal, face positions, splitting captions into lines) on
-              your computer and <strong>does not upload your media or project files.</strong> It talks to the network in exactly
+              your computer and <strong>does not upload your media or project files.</strong>
+              {n ? <> What the AI tool in Chat reads from files does go to that company, as described in item 6 below.</> : null} It talks to the network in exactly
               these eight cases:
             </p>
             <ol className="mt-2 list-decimal space-y-2 pl-6">
@@ -222,19 +227,49 @@ export default function PrivacyEn() {
                 build published on GitHub; on macOS, evermeet.cx or ffmpeg.martin-riedl.de), and so is the noise-removal model
                 (RNNoise, from GitHub). Your IP address and the time reach that host; no license key, account or project data is
                 included. A downloaded file is used only if it matches its pinned checksum.
+                {n ? <> If you choose key-free transcription on Windows, the transcription program (whisper.cpp, from GitHub) and the speech model (from Hugging Face) are downloaded after you agree. The audio of that transcription does not leave your computer.</> : null}
               </li>
               <li>
-                <strong>Caption speech recognition — only if you set it up.</strong> If you enter your own ElevenLabs API key and run
-                speech recognition, the audio of the range you picked goes{' '}
-                <strong>straight from your computer to ElevenLabs, through your account</strong>. When you edit caption text and
-                re-time it, that text goes with the audio. With no key entered, no request is made.
+                {n ? (
+                  <>
+                    <strong>ElevenLabs speech recognition and speech generation — only if you set it up.</strong> If you enter your own
+                    ElevenLabs API key and run caption speech recognition, filler and retake candidate search, or transcription in Chat, the
+                    audio of the parts involved goes <strong>straight from your computer to ElevenLabs, through your account</strong>; if you
+                    approve narration in Chat, its text does. When you edit caption text and re-time it, that text goes with the audio. With
+                    no key entered, no request is made.
+                  </>
+                ) : (
+                  <>
+                    <strong>Caption speech recognition — only if you set it up.</strong> If you enter your own ElevenLabs API key and run
+                    speech recognition, the audio of the range you picked goes{' '}
+                    <strong>straight from your computer to ElevenLabs, through your account</strong>. When you edit caption text and
+                    re-time it, that text goes with the audio. With no key entered, no request is made.
+                  </>
+                )}
               </li>
               <li>
                 <strong>The Chat panel.</strong> If you use Chat, the Product runs the AI tool you chose (Anthropic&apos;s Claude Code or
-                OpenAI&apos;s Codex) <strong>under your own account</strong> and sends what it needs to answer: your messages, the
-                structure of the sequence you are working on (sequence, track and clip names, timecodes, effect and property values,
-                markers and similar metadata), caption text if you ask for it, and still frames taken from the sequence to check
-                results. <strong>We receive and store none of it.</strong> If you choose to install Claude Code or Codex from the Chat
+                OpenAI&apos;s Codex) <strong>under your own account</strong> and sends what it needs to answer:{' '}
+                {n ? (
+                  <>
+                    your messages and any images you attach, the structure of the sequence you are working on (sequence, track and clip
+                    names, timecodes, effect and property values, markers and similar metadata), caption text if you ask for it, still
+                    frames taken from the sequence to check results, and{' '}
+                    <strong>the contents of files on your computer that the AI tool reads while answering</strong>.{' '}
+                    <strong>Claude Code can read files and search the web without a separate question in the panel, and Codex can also read files on your computer, read-only.</strong>{' '}
+                    File names, paths and contents may include information about you or other people. If you switch on &ldquo;run scripts
+                    directly&rdquo;, a script&apos;s result is passed on too.
+                  </>
+                ) : (
+                  <>
+                    your messages, the structure of the sequence you are working on (sequence, track and clip names, timecodes, effect
+                    and property values, markers and similar metadata), caption text if you ask for it, and still frames taken from the
+                    sequence to check results.
+                  </>
+                )}{' '}
+                <strong>We receive and store none of it.</strong>{' '}
+                {n ? <>If your files contain other people&apos;s personal information, you decide whether the AI tool may read them, and you are responsible for any consent or other legal basis that requires. </> : null}
+                If you choose to install Claude Code or Codex from the Chat
                 panel, the panel first shows you the official install command and runs it only after you confirm; that command
                 downloads the program from the vendor&apos;s official source (claude.ai, chatgpt.com).
               </li>
@@ -256,6 +291,7 @@ export default function PrivacyEn() {
               operating system&apos;s per-user encryption, DPAPI; on macOS in the macOS Keychain. Correction: on Windows, versions
               1.0.0 to 1.0.2 always failed to encrypt and saved the keys unencrypted. From 1.0.3 they are encrypted, and a key saved
               that way earlier is encrypted in place the first time 1.0.3 reads it); and the folder Watch folder watches.
+              {n ? <> Also: the audio used by key-free transcription on Windows, and the traffic of &ldquo;external agent connection&rdquo; (127.0.0.1) — requests received that way are processed as in item 6.</> : null}
             </p>
             <p className="mt-2">
               The PR Plugin <strong>sends no analytics, usage statistics or crash reports.</strong> A support bundle reaches us only if
@@ -417,7 +453,7 @@ export default function PrivacyEn() {
                 your own API keys for them.{' Your computer contacts them directly, under your own account; we receive none of that data.'}
               </li>
               <li>
-                <strong>ElevenLabs</strong> — text-to-speech and speech-to-text in Chat{' (AE Plugin) and caption speech recognition (PR Plugin)'}, and only if
+                <strong>ElevenLabs</strong> — {n ? 'text-to-speech and speech-to-text in Chat (both Plugins), and caption speech recognition and filler and retake candidates (PR Plugin)' : 'text-to-speech and speech-to-text in Chat (AE Plugin) and caption speech recognition (PR Plugin)'}, and only if
                 you supply your own API key.{' Your computer contacts it directly, under your own account; we receive none of that data.'} Their privacy policy is available at{' '}
                 <a
                   href="https://elevenlabs.io/privacy-policy"
@@ -430,8 +466,8 @@ export default function PrivacyEn() {
                 .
               </li>
               <li>
-                <strong>GitHub, evermeet.cx, gyan.dev, ffmpeg.martin-riedl.de</strong> — host the free helper programs (FFmpeg,
-                Gifsicle, and the PR Plugin&apos;s ffmpeg, ffprobe and noise-removal model) that some features download once, as
+                <strong>GitHub, evermeet.cx, gyan.dev, ffmpeg.martin-riedl.de{n ? ', Hugging Face' : ''}</strong> — host the free helper programs (FFmpeg,
+                Gifsicle, and the PR Plugin&apos;s ffmpeg, ffprobe and noise-removal model{n ? ', and for key-free transcription on Windows, whisper.cpp and the speech model (Hugging Face)' : ''}) that some features download once, as
                 described in 2.3 and 2.4.
               </li>
               <li>
@@ -527,7 +563,11 @@ export default function PrivacyEn() {
             <p>
               We may update this Privacy Policy from time to time. We post changes on this page at least 7 days before they
               take effect, or at least 30 days before if they are less favorable to you, in which case we also email you.
-              <> This policy applies from {prDate('en')} (posted {prPostedDate('en')}; previous version applied from {policyDate('en')}).</>
+              {n ? (
+                <> This policy applies from {pr2Date('en')} (posted {pr2PostedDate('en')}; previous version applied from {prDate('en')}).</>
+              ) : (
+                <> This policy applies from {prDate('en')} (posted {prPostedDate('en')}; previous version applied from {policyDate('en')}).</>
+              )}
               {rev ? <> The parts about consent-based visit statistics (Google Analytics) take effect on {analyticsDate('en')}; the rest of this policy takes effect on {prDate('en')}.</> : null}
             </p>
           </section>
