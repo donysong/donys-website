@@ -13,6 +13,29 @@ export type PrRelease = { version: string; date: string; sha256: string; items: 
 
 export const PR_RELEASES: readonly PrRelease[] = [
   {
+    version: '1.0.7',
+    date: '2026-12-07',
+    sha256: 'dfb85aba5fc4e1e5608721875156739d21736798d2dd09e39a742cb72aa5f560',
+    items: {
+      en: [
+        'Clip markers work again. In 1.0.6 every clip marker was refused, whatever the "Write clip markers to XMP" setting in Premiere said. The panel now adds a clip marker when it reads that setting as off. When it is on, Premiere would write the marker into the original media file, so the plugin does not add one and the message tells you to turn the setting off. Where Premiere has not saved the setting yet (Premiere 27 on a Mac), the message tells you to turn the box on and off once and run it again. Checked on Windows and macOS.',
+        'Razor cuts, ripple delete and frame grabs now work on sequences whose Start Time is not 0 (for example a timecode that starts at 01:00:00:00). They were refused before. Checked at 29.97 drop-frame, 23.976, 25 and 59.94 fps on Windows and macOS.',
+        'AI Chat can now run 68 Premiere menu commands, up from 29 (Windows only). Each was checked on Premiere 25.6.6, 26.5.2 and 27.0.0. Other marker commands that could write into a media file are left out, as Add Marker already was.',
+        'The Silence cut preview now shows the "cut straight, without a J/L cut" note once instead of twice.',
+        'When an update from Settings ▸ Updates fails because Creative Cloud is not running, the panel now says to open Creative Cloud and try again, and keeps "Install now" so you can retry at once.',
+        'The trust-mode confirmation in AI Chat now says that menu commands and scripts change the open sequence and are undone with Undo in Premiere.',
+      ],
+      ko: [
+        '클립 마커가 다시 들어가요. 1.0.6에서는 Premiere의 "XMP에 클립 마커 쓰기" 설정과 상관없이 클립 마커를 전부 거부했어요. 이제 패널이 그 설정이 꺼져 있는 것을 확인하면 클립 마커를 넣어요. 켜져 있으면 Premiere가 마커를 원본 미디어 파일에 기록하기 때문에 넣지 않고, 설정을 끄라고 알려 드려요. Mac의 Premiere 27처럼 설정 값이 아직 저장돼 있지 않으면, 그 칸을 한 번 켰다가 끈 뒤 다시 실행하라고 알려 드려요. Windows와 macOS에서 확인했어요.',
+        '시작 시간이 0이 아닌 시퀀스(예: 타임코드가 01:00:00:00에서 시작)에서도 자르기, 리플 삭제, 프레임 캡처가 돼요. 전에는 거부했어요. 29.97 드롭프레임, 23.976, 25, 59.94 fps에서 Windows와 macOS로 확인했어요.',
+        'AI Chat이 실행하는 Premiere 메뉴 명령이 29개에서 68개로 늘었어요(Windows만 해당). 명령마다 Premiere 25.6.6, 26.5.2, 27.0.0에서 확인했어요. 미디어 파일에 마커를 쓸 수 있는 다른 명령은 Add Marker처럼 뺐어요.',
+        '무음 컷 미리보기의 "J/L 없이 바로 잘랐어요" 안내가 두 번 나오던 것을 한 번만 나오게 했어요.',
+        'Creative Cloud가 꺼져 있어서 설정 ▸ 업데이트의 설치가 실패하면, Creative Cloud를 켠 뒤 다시 시도하라고 알려 주고 "지금 설치"를 그대로 두어 바로 다시 누를 수 있어요.',
+        'AI Chat의 신뢰 모드 확인 창이 메뉴 명령과 스크립트가 열려 있는 시퀀스를 바꾸고, Premiere의 되돌리기로 되돌린다고 알려 줘요.',
+      ],
+    },
+  },
+  {
     version: '1.0.6',
     date: '2026-12-05',
     sha256: '1a30f8cc92b83d75c78acb88efb8802c68ba550acc3479e0e8a97d37a75a63bb',
