@@ -461,7 +461,7 @@ const PR_COPY: Dict = {
     /* ── The PR rows on the main site, and the 03 feature blocks (same shape as /ae 03; the detail is on /pr/docs) ── */
     'pr.home.aria': 'See You Name It PR Plugin',
     'pr.home.name': 'PR Plugin',
-    'pr.home.one': 'A toolbox for the Premiere Pro work you still do by hand. Silence cuts are free, with no limit.',
+    'pr.home.one': 'All-in-one Premiere Pro plugin',
     'pr.home.price': 'Free · Pro {price}',
     'pr.home.chip': 'Pr',
     'pr.home.still': 'A still from the You Name It brand film, with the Premiere Pro icon',
@@ -967,7 +967,7 @@ const PR_COPY: Dict = {
     /* ── 메인 사이트의 PR 행과 03 기능 블록(/ae 03 과 같은 모양, 자세한 건 /pr/docs) ── */
     'pr.home.aria': 'You Name It PR Plugin 보기',
     'pr.home.name': 'PR Plugin',
-    'pr.home.one': 'Premiere Pro에서 아직 손으로 하는 일을 모은 도구함이에요. 무음 컷은 제한 없이 무료예요.',
+    'pr.home.one': '올인원 Premiere Pro 플러그인',
     'pr.home.price': '무료 · Pro {price}',
     'pr.home.chip': 'Pr',
     'pr.home.still': 'You Name It 브랜드 필름의 한 장면에 Premiere Pro 아이콘이 붙은 모습',
