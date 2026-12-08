@@ -19,6 +19,31 @@
 export type Release = { version: string; date: string; card?: { ko: string; en: string }; items: { ko: string[]; en: string[] } };
 
 export const RELEASES: Release[] = [
+  /* 날짜 = 출고일(공개 때 확정 · 초안은 2026-12-08). 근거 = 플러그인 `git log v2.11.2..v2.11.3` 중 유저가 체감하는 것(`donys/src` · `donys/jsx` 를 건드린 커밋).
+     ⑴ Depth Pass 맵 = 맵 소스 격자 `b534545d`(#106 · 윈도 라이브 64/0 · 부모 있는 대상 Auto Focus 0 · 이동 대상 블러 Δ23.9 → 0) ⑵ 접힌 대상 거절 `6e0b7b20`(#106 감사 MED · 레인 AE 21/0) · Scan 접힘 거절 순서 `2e8f2dca`(⑵ 의 회귀 수리 — 2.11.2 에 없던 것이라 따로 안 적는다)
+     ⑶ 맵 프리컴프를 Precompose 명령 없이 `2c063e0b`(#112 · 맥 F1 변형 35/0 ×3 · `--only=P6` 6/0 · 윈도 F1 35/0) ⑷ Chat runMenuCommand `bb8df17a` `ad5f1331` `0e2bcf25` `61615703` `23a719a0`(윈도 라이브 13/13 · AE 27.0 윈도만) + 맥 거절 문구 Cmd `8bab667c` ⑸ runJsx openTemplate 거부 `50408332`.
+     뺀 것: bench · 하네스 · 문서 · 시험 · `96a6119e`(개발 도구). */
+  {
+    version: '2.11.3',
+    date: '2026-12-08',
+    card: { ko: 'Depth Pass가 부모가 있는 레이어와 옮기거나 돌린 레이어에서도 맞게 동작해요. Chat이 After Effects 메뉴 명령 17가지를 직접 실행해요.', en: 'Depth Pass now works correctly on layers with a parent and on layers you moved or rotated. Chat can run 17 After Effects menu commands.' },
+    items: {
+      ko: [
+        'Depth Pass: 부모가 있는 레이어에서 Auto Focus가 0으로 나오던 것과, 옮기거나 돌린 레이어에서 블러가 영상과 어긋나던 것을 고쳤어요. 이제 레이어가 어디에 있든 맵이 레이어 자기 영상 자리에서 읽혀요. 윈도와 맥에서 확인했어요.',
+        'Depth Pass: 접기(Collapse Transformations)나 연속 래스터가 켜진 레이어는 블러가 영상과 어긋나서, 이제 이유와 함께 거절해요. 맵만 만들기와 Transition (Scan)의 아래 레이어는 그대로 쓸 수 있어요. 윈도에서 확인했어요.',
+        'Depth Pass: 이전 버전으로 만든 리그 위에 다시 실행할 때 맵 프리컴프를 After Effects의 Precompose 명령 없이 만들어요. 맥 테스트에서 이 명령이 After Effects를 멈추게 한 적이 있어서 바꿨고, 결과는 같아요. 맥에서 세 번 돌려 확인했어요.',
+        'Chat: After Effects 메뉴 명령 17가지를 Chat이 직접 실행하고 결과를 확인해요. 텍스트에서 셰이프나 마스크 만들기, 기준점 가운데로, 작업 영역 자르기·추출·들어내기, 키프레임 시간 반전, 셰이프 묶기·풀기, 속성 펼치기 같은 스크립트로 못 하던 것들이에요. 윈도 After Effects 27.0에서만 실행하고, 다른 버전과 맥에서는 거절하면서 메뉴 위치를 알려줘요. 윈도에서 확인했어요.',
+        'Chat: Chat이 보내는 스크립트 안의 템플릿 열기(app.openTemplate)도 프로젝트 열기(app.open)처럼 실행 전에 막아요.',
+      ],
+      en: [
+        'Depth Pass: Fixed Auto Focus reading 0 on layers with a parent, and blur drifting away from the footage on layers you moved or rotated. The map is now read in the layer\'s own picture space wherever the layer sits. Checked on Windows and macOS.',
+        'Depth Pass: Layers with Collapse Transformations or Continuously Rasterize on make the blur drift from the footage, so Depth Pass now refuses them and says why. Map only and the layer under Transition (Scan) still work. Checked on Windows.',
+        'Depth Pass: When you run it again over a rig made with an earlier version, the map precomp is now built without After Effects\' Precompose command. That command froze After Effects in macOS testing, so it was replaced; the result is the same. Checked on macOS with three repeat runs.',
+        'Chat: Chat can now run 17 After Effects menu commands and check the result: text to shapes or masks, center anchor point, trim, extract, or lift the work area, time-reverse keyframes, group and ungroup shapes, reveal properties, and other things scripts cannot do. It runs only in After Effects 27.0 for Windows; on other versions and on macOS it refuses and tells you where the menu item is. Checked on Windows.',
+        'Chat: A script from Chat that opens a template (app.openTemplate) is now blocked before it runs, the same as opening a project (app.open).',
+      ],
+    },
+  },
   /* 날짜 = 출고일 2026-12-05. 근거 = 플러그인 `git log v2.11.1..v2.11.2` 중 유저가 체감하는 것 + `donys/WORK_LOG.md` 2026-12-05 · `donys/usage/{ko,en}/depthPass.md`.
      ⑴⑵⑶ Depth Pass 컨트롤을 대상 레이어로 `1d237446` · 초점 노브 이름 `0a0fc10e` (윈도 라이브 42/0 · 부모 있는 대상의 Auto Focus 0 = 라이브 L3b · 이슈 #106) ⑷ 뎁스 실행 파일 반쪽 설치 `80ce381d` `022e8930`(#102 · 오프라인 시험)
      ⑸ 오류 알림 `5f915262` `5cce5e9f`(#105 · 윈도 라이브) ⑹ Chat 식 점검 `27f92ff3` `5cce5e9f`(#101 · 윈도 라이브 253 레이어) ⑺ 툴 설명 40개 `6141f850`.
