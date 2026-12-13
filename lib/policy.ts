@@ -27,17 +27,12 @@ export const PR_IN_FORCE: boolean = true;
 /* 네 번째 개정 = PR Plugin 편집·승인·AI 도구 설명을 제품 동작에 맞춤(약관 제9조의2 · 제9조의3 · 제13조, 방침 제2조 ③-2 · 제7조).
    초안·검토 = PR repo `gtm/legal/revision-2026-12-05.md` · `review-2026-12-06.md`(검토 메모는 비공개 — 이 repo 는 공개다).
    2026-12-06 오너 판정: 고객이 아직 없으므로 30일 + 이메일이 아니라 **7일 게시**(약관 제4조 ②·방침 제16조), 시행일 = 게시일 + 7일.
-   🔴 고지 단계(`PR2_IN_FORCE = false`): 약관·방침 현재 판 위에 띠, `/…/{terms,privacy}/upcoming` 이 개정본(noindex). 환불 정책은 이 개정에 안 걸린다.
-      시행일에 `PR2_IN_FORCE = true` 로 바꾸고 같은 커밋에서 띠·`upcoming` 페이지·옛 문장 갈래를 지운다 — deployCheck `[policy2]` 가 남은 것과 시행일 전 배포를 잡는다.
-      본문은 한 벌이다: 바뀌는 문장마다 `pr2Text(view)` 가 새 문장을 고른다(예정본 = 새 문장, 현재 판 = 시행 전까지 옛 문장). */
+   → **시행됨**(2026-12-13): PR2_IN_FORCE = true. 고지 띠(`components/RevisionNotice.tsx`)·예정본 4장(`/…/{terms,privacy}/upcoming`)·
+     법 본문의 옛 갈래(`n ? 새 : 옛`)와 `view` 를 이 시행 커밋에서 지웠다. 환불 정책은 이 개정에 안 걸렸다.
+     PR2_IN_FORCE 는 이제 deployCheck `[policy]` 만 읽는다: 현재 판이 개정 문장과 시행일을 말하는지 보고, 시행일(KST) 전 `--release` 배포를 막는다. */
 export const PR2_POSTED = '2026-12-06';
 export const PR2_EFFECTIVE = '2026-12-13';
-export const PR2_IN_FORCE: boolean = false;
-export const PR2_NOTICE = !PR2_IN_FORCE;
-
-export type PolicyView = 'current' | 'upcoming';
-/** 이 문장은 네 번째 개정의 새 문장을 보여야 하는가 — 시행 뒤에는 늘, 고지 단계에서는 예정본에서만. */
-export const pr2Text = (view: PolicyView) => PR2_IN_FORCE || view === 'upcoming';
+export const PR2_IN_FORCE: boolean = true;
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
