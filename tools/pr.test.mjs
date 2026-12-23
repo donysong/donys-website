@@ -31,9 +31,13 @@ test('the feature list has each id once, with a known tier/state', () => {
   }
 });
 
+/* Registry rows the page does not name yet: off in the release and not announced (a row here with `state: 'off'` would list it under "later").
+   Remove an id when the owner announces it, and give it a row in `PR_FEATURES`. */
+const UNANNOUNCED = new Set(['camswitch']);
+
 test('the list matches the PR repo registry (ids, order, tier)', { skip: !fs.existsSync(path.join(PR_REPO, 'src/features/registry.ts')) }, () => {
   const src = fs.readFileSync(path.join(PR_REPO, 'src/features/registry.ts'), 'utf8');
-  const reg = [...src.matchAll(/\bid: '([^']+)', tier: '(free|pro)'/g)].map((m) => [m[1], m[2]]);
+  const reg = [...src.matchAll(/\bid: '([^']+)', tier: '(free|pro)'/g)].map((m) => [m[1], m[2]]).filter(([id]) => !UNANNOUNCED.has(id));
   assert.deepEqual(PR_FEATURES.map((f) => [f.id, f.tier]), reg);
 });
 
@@ -247,7 +251,8 @@ test('notices: every fenced license block of the shipped copy reaches the reader
   const read = loadPrNotices().filter((b) => b.kind === 'code').map((b) => b.text);
   assert.ok(fenced.length >= 10, 'the copy carries its license texts');
   assert.deepEqual(read, fenced);
-  assert.ok(read.some((x) => x.includes('Apache License')) && read.some((x) => x.includes('SIL OPEN FONT LICENSE')) && read.some((x) => x.includes('MIT License')));
+  /* No Apache-2.0 text since 1.0.8: TensorFlow.js left the plugin with the old face detector. */
+  assert.ok(read.some((x) => x.includes('SIL OPEN FONT LICENSE')) && read.some((x) => x.includes('MIT License')));
 });
 
 test('notices: PR_LEGAL.notices names a page that exists in both locales', () => {

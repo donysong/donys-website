@@ -13,6 +13,39 @@ export type PrRelease = { version: string; date: string; sha256: string; items: 
 
 export const PR_RELEASES: readonly PrRelease[] = [
   {
+    version: '1.0.8',
+    date: '2026-12-23',
+    sha256: '45651d3e885621526c9948e203a52f0b9dd5a61715798a07936ad0b5646b872c',
+    items: {
+      en: [
+        'Face Track finds faces with a new detector. On the clips we have, it caught masked faces more often. The camera now holds still while a face is still, follows smoothly when it moves, and follows each shot separately across picture cuts. The trade-off is more keyframes than before (1.2 to 2.1 times per minute). Clips with "Scale to Frame Size" on are calculated at the size Premiere draws them.',
+        'Speed ramp now looks only at the clip you picked, so effects on other clips no longer stop it. The result is a new sequence holding only that clip (copy it back into your timeline; the report lists the steps).',
+        'Silence cut and Chat check each track\'s Sync Lock before they delete. If Premiere would refuse the combination, they stop before changing anything and say why and what to do. Checked on Windows and macOS.',
+        'The Silence cut XML fast path and speed ramp keep "Scale to Frame Size". Before, the setting was lost and a 4K clip in a 1080 sequence could come back at another size.',
+        'Captions: short-form cards are held like long-form ones (until the next caption, cut at a picture cut). You can keep the original next to a translation (long-form: two tracks; short-form: one translation line under the cards). Saved styles appear in every project\'s Track Style list (you still pick one there). Fixing a word keeps its timing when the word count is unchanged. A names-and-terms field is new (it adds 20% to the transcription price). A review survives closing the panel, and there are find and replace and a mark for words the recognition was unsure of.',
+        'Long-form captions can be translated into 11 languages, with one caption track per language. Your own Claude or Codex does the translation.',
+        'Transcription now reads every overlapping audio track. Before, only the upper track was transcribed and narration underneath could be missing. Transcription use can go up. Stretches with no speech are not sent.',
+        'Denoise has a strength slider. Assets can load more results, filter vertical videos and search in Korean. Anchor point moves clips with Position keyframes (Bezier keys can shift a few pixels and an undo may not restore them exactly). Skin smoothing filters only the area around the faces. Collect can gather only the chosen sequences (image sequences are skipped). Unnest carries the nested clips\' own effects. Tools remember their last values and Wiggle / Ease curve have presets.',
+        'Watch folder can watch several folders (up to 8). The single-folder setting from 1.0.7 is not carried over, so the folder has to be added once more.',
+        'AI Chat runs every editing feature and the project features (short-form captions, bin cleanup, watch folder, collect, assets). It can export a sequence to a video file (up to 5 seconds Premiere renders at once; longer goes to the Media Encoder queue and starts the whole queue; cancel it in Media Encoder). On Windows it reads caption tracks and saves them as SRT, and finds graphic clips by their words. It reads long sequences in smaller pages. When it cannot do something it says "Not done, nothing was changed: reason".',
+        'AI Chat no longer overwrites a graphic clip\'s text or removes its text layer.',
+      ],
+      ko: [
+        'Face Track이 얼굴을 새 방식으로 찾아요. 우리가 가진 영상에서는 마스크를 쓴 얼굴도 더 잘 잡았어요. 카메라는 얼굴이 가만히 있으면 멈추고, 움직일 때는 부드럽게 따라가고, 화면 컷에서는 끊어서 따라가요. 그 대신 키프레임이 전보다 많아질 수 있어요(분당 1.2~2.1배). "프레임 크기에 맞게 비율 조정"이 켜진 클립도 그려지는 크기에 맞춰 계산해요.',
+        '속도 램프가 고른 클립 하나만 살펴요. 다른 클립에 효과가 있어도 거부하지 않아요. 대신 결과는 그 클립 하나만 든 새 시퀀스예요(원래 타임라인에는 복사해서 붙여 넣어 쓰고, 순서는 보고서에 있어요).',
+        '무음 컷과 Chat이 지우기 전에 Sync Lock을 확인해요. Premiere가 지울 수 없는 조합이면 아무것도 바꾸기 전에 이유와 방법을 알려 드려요. Windows와 macOS에서 확인했어요.',
+        '무음 컷의 XML 빠른 경로와 속도 램프가 "프레임 크기에 맞게 비율 조정"을 유지해요. 전에는 이 설정이 꺼져서 4K 클립이 1080 시퀀스에서 다른 크기로 보일 수 있었어요.',
+        '자막: 숏폼 카드도 롱폼처럼 다음 자막까지 유지되고 화면 컷에서 끊겨요. 원문과 번역을 함께 넣을 수 있어요(롱폼은 트랙 두 개, 숏폼은 카드 아래 번역 한 줄). 저장한 스타일이 모든 프로젝트의 Track Style 목록에 들어가요(적용은 목록에서 한 번 골라요). 글자 수정은 단어 수가 같으면 다시 맞추지 않고 바로 바뀌어요. 이름 · 용어 칸이 생겼어요(받아쓰기 요금이 20% 더해져요). 검수를 닫아도 이어서 할 수 있고, 찾아 바꾸기와 확신이 낮은 단어 표시가 있어요.',
+        '롱폼 자막을 11개 언어로 번역할 수 있고, 여러 언어를 한 번에 고르면 언어마다 자막 트랙이 생겨요. 번역은 쓰고 계신 Claude나 Codex가 해요.',
+        '받아쓰기가 겹친 오디오 트랙을 모두 살펴요. 전에는 위 트랙만 받아써서 아래 내레이션이 빠질 수 있었어요. 받아쓰기 사용량이 늘 수 있어요. 말소리가 없는 구간은 보내지 않아요.',
+        '노이즈 제거에 강도 슬라이더가 생겼어요. 에셋은 더 보기 · 세로 영상 · 한국어 검색이 돼요. 앵커 포인트는 위치 키프레임이 있는 클립도 옮겨요(베지어 키는 몇 픽셀 어긋날 수 있고 되돌려도 완전히 같지 않을 수 있어요). 피부 보정은 얼굴 주변만 필터해요. 수집은 고른 시퀀스의 미디어만 모을 수 있어요(이미지 시퀀스는 건너뛰어요). Unnest가 안쪽 클립의 효과도 옮겨요. 툴이 마지막 값을 기억하고, Wiggle · Ease curve에 프리셋이 있어요.',
+        '감시 폴더를 여러 개(최대 8개) 둘 수 있어요. 1.0.7에서 쓰던 한 폴더 설정은 이어지지 않아서, 폴더를 한 번 다시 추가해야 해요.',
+        'AI Chat이 편집 기능 전부와 프로젝트 기능(숏폼 자막 · 빈 정리 · 감시 폴더 · 수집 · 에셋)을 실행해요. 시퀀스를 영상 파일로 내보낼 수도 있어요(5초 이하는 Premiere가 바로, 더 길면 Media Encoder 대기열에 넣고 대기열 전체를 시작해요. 취소는 Media Encoder에서 해요). Windows에서는 자막 트랙을 읽어 SRT로 저장하고, 그래픽 클립의 글자로 클립을 찾아요. 긴 시퀀스는 여러 쪽으로 나눠 가볍게 읽어요. 할 수 없었던 일은 "하지 않았습니다. 아무것도 바뀌지 않았습니다: 이유"로 알려 드려요.',
+        '그래픽 클립의 글자 레이어를 AI가 덮어쓰거나 지우지 않도록 막았어요.',
+      ],
+    },
+  },
+  {
     version: '1.0.7',
     date: '2026-12-07',
     sha256: 'dfb85aba5fc4e1e5608721875156739d21736798d2dd09e39a742cb72aa5f560',

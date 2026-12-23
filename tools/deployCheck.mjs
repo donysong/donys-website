@@ -109,7 +109,7 @@ const BANNED = [
 /* Published license text the notices pages must carry verbatim: a GitHub user name with "112" in it and an author's
    address in the `ws` MIT copyright line. Only these exact strings, only on those two pages, are taken out before
    [banned] and [pii] read the page; any other "112" or Gmail there still fails (owner, 2026-11-08). */
-const THIRD_PARTY_TEXT = ['muhwagwa0112', 'einaros@gmail.com'];
+const THIRD_PARTY_TEXT = ['muhwagwa0112', 'einaros@gmail.com', 'shiqi.yu@gmail.com'];
 const scrubNotices = (r, s) => (NOTICES_PAGES.includes(r) ? THIRD_PARTY_TEXT.reduce((o, w) => o.split(w).join(''), s) : s);
 
 for (const p of pages) {
