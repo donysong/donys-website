@@ -13,6 +13,21 @@ export type PrRelease = { version: string; date: string; sha256: string; items: 
 
 export const PR_RELEASES: readonly PrRelease[] = [
   {
+    version: '1.0.9',
+    date: '2026-12-23',
+    sha256: 'a233211abb5affb39e118ef98214c018985c1e05753a58e4ac3d98b9e3e52586',
+    items: {
+      en: [
+        'When Creative Cloud is not running, "Install now" in Settings ▸ Updates says so at once on Windows. Before, the notice could take about 5 minutes. This applies to updates made from 1.0.9 on: when you update to 1.0.9 itself, open Creative Cloud first.',
+        'In confirmation dialogs, Tab now stays on the two buttons, and Enter does nothing when neither button is selected. Before, pressing Tab and then Enter could confirm a delete.',
+      ],
+      ko: [
+        'Creative Cloud가 꺼져 있으면 설정 ▸ 업데이트의 "지금 설치"가 바로 알려 드려요(Windows). 전에는 안내가 나오기까지 5분쯤 걸릴 수 있었어요. 1.0.9에서 다음 버전으로 올릴 때부터 적용되니, 이번 1.0.9로 올릴 때는 Creative Cloud를 먼저 켜 주세요.',
+        '확인 창에서 Tab을 누르면 두 버튼 사이에서만 움직이고, 선택된 버튼이 없으면 Enter를 눌러도 아무 일도 일어나지 않아요. 전에는 Tab을 누른 뒤 Enter를 누르면 삭제가 확인될 수 있었어요.',
+      ],
+    },
+  },
+  {
     version: '1.0.8',
     date: '2026-12-23',
     sha256: '45651d3e885621526c9948e203a52f0b9dd5a61715798a07936ad0b5646b872c',
