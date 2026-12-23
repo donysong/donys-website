@@ -19,6 +19,58 @@
 export type Release = { version: string; date: string; card?: { ko: string; en: string }; items: { ko: string[]; en: string[] } };
 
 export const RELEASES: Release[] = [
+  /* 날짜 = 출고일. 근거 = 플러그인 `git log v2.11.3..v2.12.0` 중 유저가 체감하는 것 + `donys/WORK_LOG.md` 2026-12-16 ~ 12-23.
+     근거 커밋(항목 순서 = 배열 순서):
+     ⑴ Wash `985a633e` · `fa5c1439` · `f70716a1`(색 셋) — 윈도 라이브 · 패널 E2E(12-16 · 12-22 · 12-23) · 맥 = 이슈 #119(12-23 · M5 Max · AE 27.0x78 · 전부 통과 · 인텔 맥 미확인) ⑵ Scan 삭제 `8cf522ce` · 옛 Scan 프로젝트 렌더 Δ0(L15) · 거절 문구 `DW_OLD_SCAN`
+     ⑶ 맵 푸티지 정리 `3c11b7a1`(#110 ⑤ · 윈도) + 복제 컴프 맵 유실 `1c3016d4`(#115 · 윈도 · 맥) — 둘 다 v2.11.3 에 있던 결함(`depthPassImport` 가 옛 프리컴프를 무조건 지웠다)
+     ⑷ 모션 블러 토글 `1923be6d`(윈도) ⑸ 내 경로 `7e0df7ea`(윈도 · 선에서 0.5 px 안) + 미리보기 소실점 `77b1d7b8`(orbit-path 하나 · 헤드리스)
+     ⑹ 되돌리기 `cd3cfec7` · `64d53fa7` · `55d0c195` · `d03d16ae`(윈도 · 맥) ⑺ 백업 20개 `362ba39e` · `64d53fa7`(되돌리기 직전 백업은 따로 3개)
+     ⑻ 스킬 29개 삭제 `7cb6a24e`(motion 16) · `ada3b82a`(layout 5 · template 5 · effect 1) · `b64ed051`(writing 2) · 청소 규칙 `332b92bc` `ac495452`. 🔴 품질 · 속도가 좋아졌다고 쓰지 마라 — 측정하지 않았다(오너 12-16)
+     ⑼ 이미지 `68ca5e32` · `833745b7` · `77b1d7b8`(윈도 · 맥 46/46 대화 내용 동일) ⑽ 문장 중복 `b33e9e18`(실제 CLI 응답 재생 + 맥 패널 1턴: 중간 문장 4개가 한 번씩 · #119) + 답변 언어 `91d7e581`(#116 열림 — 굳은 대화 재생 6/6 → 0/6 · 새 대화 효과는 못 봤다)
+     ⑾ 오류 코드 · 입력 복원 `d1c49cca`(오프라인 시험만) ⑿ 인증 전환 `a7f22edd`(#113 · 맥 라이브) ⒀ 화면 글자 `070954f4` `cafed78d` `3b64e276` `2ed00528` `acb8385d` `f4ca8be4` · 문서 앵커 40/40 라이브 확인(ko · en) ⒁ 키 파일 `20cddb55` · `8179a000`(실패를 주입한 시험에서 재현 — 실제 사용자 보고는 없다)
+     ⚠️ 뺀 것(다음 사람이 "왜 빠졌지"로 되돌리지 않게):
+     ⑴ 쓰기 툴 시간 초과 = "결과 불확실" 문구 `231ac395` — 모델이 읽는 문장이고 모델 행동이 바뀌는지는 안 쟀다 ⑵ 입력창 밖 파일 드롭 가드(`d1c49cca`) — 원래 결함을 우리 패널에서 재현한 적이 없다
+     ⑶ 컨텍스트 메뉴 6 px 삐짐 · Round Corners 라벨 · 헤더 "툴 N개" 배지 삭제 — 체감이 작다 ⑷ 상주 프롬프트 · 디자인 애드엔덤 · `motionCatalogQuery` 삭제 — 내부 · 효과 미측정
+     ⑸ 캐러셀 catch 문자열(#111) — AE 오류를 보고하는 길의 수리라 평소엔 안 보인다 ⑹ 캐러셀 CR-FX — 되돌렸다(`03f8e840`) ⑺ 블롭 트랙(#118) — main 에 없다 ⑻ `native/aegpDev` · aeCtl · bench · 하네스 · 문서 · 서명 검사 — 출고본에 없거나 개발용. */
+  {
+    version: '2.12.0',
+    date: '2026-12-23',
+    card: { ko: 'Depth Pass에 깊이를 따라 색이 번지는 전환 Wash가 들어왔어요. Chat의 되돌리기는 이제 원본 프로젝트 파일을 되돌려요.', en: 'Depth Pass has a new transition, Wash, that floods the picture with color along its depth. Revert in Chat now restores your original project file.' },
+    items: {
+      ko: [
+        'Depth Pass: 새 전환 \'트랜지션 (Wash)\'이 들어왔어요. 컷으로 이어지는 레이어 2개를 고르면, 컷 앞 1초 동안 앞 장면이 가까운 곳부터 색에 잠기고 컷 뒤 1초 동안 뒤 장면의 색이 먼 곳부터 벗겨져요. 색 3개와 블러 세기는 Effect Controls에서 바꾸고, 맵을 다시 굽지 않아도 바로 반영돼요. 원본 레이어 2개는 바뀌지 않아요. 윈도와 맥(Apple Silicon)에서 확인했어요.',
+        'Depth Pass: \'트랜지션 (Scan)\'은 없어졌어요. 예전에 만든 Scan 전환은 화면과 렌더가 그대로예요. 그 레이어에 Wash를 쓰려면 Depth · Scan 레이어들과 와이프를 먼저 지워 주세요.',
+        'Depth Pass: 리그를 다시 실행할 때마다 프로젝트에 예전 맵 푸티지가 쌓이던 것을 고쳤어요. 리그가 있는 컴프를 복제한 뒤 원본에 다시 실행하면 복제본의 맵이 사라져 블러가 꺼지던 것도 고쳤어요.',
+        'Carousel: 창에서 모션 블러를 켜고 꺼요. 작업하는 동안 꺼 두면 미리보기가 가벼워져요. 꺼 둔 채 렌더하면 모션 블러가 없으니 최종 렌더 전에 다시 켜 주세요.',
+        'Carousel: 경로를 그린 셰이프 레이어 하나를 고르고 창을 연 뒤 Path Smile, Path Line, Orbit Path 중 하나로 만들면 카드가 그 경로를 따라가요. 전에는 프리셋의 경로로 돌고, 고른 셰이프는 카드 한 장으로 들어갔어요. 카드가 그린 선에서 어긋나던 것과, 창의 Orbit Path 미리보기가 실제 결과와 다른 높이에 그려지던 것도 고쳤어요.',
+        'Chat: 되돌리기가 원본 프로젝트 파일을 되돌려요. 전에는 백업 사본을 열어서, 이어서 저장하면 원본이 아니라 사본에 저장됐어요. 되돌리기에 실패하면 원본 파일을 되돌리기 전 상태로 돌려놓아요. 윈도와 맥에서 확인했어요.',
+        'Chat: 프로젝트 폴더의 00_DOC/.checkpoints에 쌓이는 자동 백업은 최근 20개만 남겨요. 업데이트한 뒤 새 백업이 생길 때 그보다 오래된 백업은 지워져요. 남겨 둘 백업이 있으면 다른 폴더로 옮겨 주세요.',
+        'Chat: 기본으로 들어 있던 스킬 31개 중 29개를 뺐어요. 모션, 레이아웃, 템플릿, 그림자 패턴 스킬과 2.10.0에 넣은 한국어 맞춤법 검사, 글 다듬기 스킬이에요. 직접 만들거나 고친 스킬은 지우지 않아요.',
+        'Chat: Claude가 작업을 확인하려고 만든 미리보기 그림이 대화창에 보여요. 대화 속 이미지는 따로 저장해서 대화 기록 파일이 작아져요. 업데이트한 뒤 Chat을 처음 열 때 예전 대화를 한 번 옮기고, 대화 내용은 그대로예요. 윈도와 맥에서 확인했어요.',
+        'Chat: 작업 중간에 쓰는 문장이 화면에 두 번 나오던 것을 고쳤어요. 한국어로 요청했는데 영어로 답하는 일도 줄였어요. 작업 중간의 짧은 메모는 아직 영어로 나올 때가 있어요.',
+        'Chat: 답이 시작되기 전에 요청이 실패하면 보낸 글과 첨부를 입력창에 돌려놓아요. 요청이 너무 많거나 서버가 붐벼서 실패하면 429, 529 같은 코드로 이유를 보여 줘요.',
+        'Chat: 설정에서 API 키를 구독으로 바꾼 직후에 보낸 메시지가 API 키로 나가던 것을 고쳤어요.',
+        'Toolbox, Library: 화면의 설명 글을 줄였어요. Toolbox 툴에 마우스를 올리면 그림과 이름만 보이고, 설명은 툴을 우클릭해 \'사용 안내\'를 고르면 브라우저에서 열려요. Effector, Carousel, Brush Stroke, Round Corners, Auto Marker 창은 설명 문장 대신 그림과 버튼으로 보여 주고, 자세한 설명은 창 위쪽 ⓘ에 있어요. Library의 이펙트 설명은 옵션 창의 ⓘ로 옮겼어요.',
+        'Library: 윈도에서 지운 무료 검색 키가 다시 나타나거나, 예전 키가 새 키를 덮을 수 있던 것을 고쳤어요.',
+      ],
+      en: [
+        'Depth Pass: There is a new transition, Transition (Wash). Select two layers that meet at a cut. During the second before the cut, color floods the outgoing shot from the nearest parts back; during the second after it, the color peels off the incoming shot from the farthest parts forward. Change the three colors and the blur amount in Effect Controls, with no need to bake the maps again. The two original layers are not changed. Checked on Windows and macOS (Apple silicon).',
+        'Depth Pass: Transition (Scan) is gone. Scan transitions you already made look and render the same. To use Wash on those layers, delete the Depth · Scan layers and the wipe first.',
+        'Depth Pass: Running the rig again no longer leaves the old map footage behind in the project. Also fixed a case where, after you duplicated a comp with a rig and ran Depth Pass again on the original, the copy lost its map and its blur turned off.',
+        'Carousel: You can turn motion blur on and off in the dialog. Turning it off while you work makes previews lighter. If you render with it off, there is no motion blur, so turn it back on before the final render.',
+        'Carousel: Select one shape layer with a path, open the dialog, and create with Path Smile, Path Line or Orbit Path: the cards now follow that path. Before, they ran along the preset\'s own path and the shape was added as a card. Also fixed cards sitting off the drawn line, and the Orbit Path preview in the dialog being drawn at a different height from the real result.',
+        'Chat: Revert now restores your original project file. Before, it opened the backup copy, so saving afterwards wrote to the copy instead of the original. If a revert fails, the original file is put back to how it was before the revert. Checked on Windows and macOS.',
+        'Chat: The automatic backups in 00_DOC/.checkpoints in the project folder are now limited to the latest 20. After you update, older ones are deleted the next time a backup is made. Move any backup you want to keep to another folder.',
+        'Chat: 29 of the 31 built-in skills were removed: the motion, layout, template and shadow pattern skills, and the Korean spelling and rewriting skills added in 2.10.0. Skills you made or edited yourself are not deleted.',
+        'Chat: The preview images Claude makes to check its work now show in the conversation. Images are stored separately, so conversation files are smaller. The first time you open Chat after updating, older conversations are moved over once and their content stays the same. Checked on Windows and macOS.',
+        'Chat: Sentences written between steps no longer appear twice. Chat also answers Korean requests in English less often; short notes between steps can still come out in English.',
+        'Chat: If a request fails before any answer starts, your text and attachments go back into the input box. If it failed because of too many requests or an overloaded server, the reason is shown as a code such as 429 or 529.',
+        'Chat: Fixed a message sent right after switching from API key to subscription in settings still going out on the API key.',
+        'Toolbox, Library: There is less explanatory text on screen. Hovering a Toolbox tool shows only its picture and name; right-click the tool and choose Docs to open the description in your browser. The Effector, Carousel, Brush Stroke, Round Corners and Auto Marker dialogs use pictures and buttons instead of sentences, with details behind the ⓘ at the top. Effect descriptions in Library moved to the ⓘ in the options window.',
+        'Library: Fixed deleted free-search keys coming back on Windows, or an old key overwriting a new one.',
+      ],
+    },
+  },
   /* 날짜 = 출고일(공개 때 확정 · 초안은 2026-12-08). 근거 = 플러그인 `git log v2.11.2..v2.11.3` 중 유저가 체감하는 것(`donys/src` · `donys/jsx` 를 건드린 커밋).
      ⑴ Depth Pass 맵 = 맵 소스 격자 `b534545d`(#106 · 윈도 라이브 64/0 · 부모 있는 대상 Auto Focus 0 · 이동 대상 블러 Δ23.9 → 0) ⑵ 접힌 대상 거절 `6e0b7b20`(#106 감사 MED · 레인 AE 21/0) · Scan 접힘 거절 순서 `2e8f2dca`(⑵ 의 회귀 수리 — 2.11.2 에 없던 것이라 따로 안 적는다)
      ⑶ 맵 프리컴프를 Precompose 명령 없이 `2c063e0b`(#112 · 맥 F1 변형 35/0 ×3 · `--only=P6` 6/0 · 윈도 F1 35/0) ⑷ Chat runMenuCommand `bb8df17a` `ad5f1331` `0e2bcf25` `61615703` `23a719a0`(윈도 라이브 13/13 · AE 27.0 윈도만) + 맥 거절 문구 Cmd `8bab667c` ⑸ runJsx openTemplate 거부 `50408332`.

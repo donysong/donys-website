@@ -1,6 +1,6 @@
 /* 🔴 **생성물이다. 손으로 고치지 마라.**
    고칠 곳은 `tools/build-docs-data.mjs` 이고, 고친 뒤에는  npm run build:docs  를 돌려라.
-   내용의 정본은 플러그인 repo 의 **출고 태그 v2.11.3** 다 — 툴은 `src/data/builtinScripts.ts`,
+   내용의 정본은 플러그인 repo 의 **출고 태그 v2.12.0** 다 — 툴은 `src/data/builtinScripts.ts`,
    설명은 `src/i18n/{ko,en}.ts`, 패널은 `CSXS/manifest.xml`, 이펙트는 `seed-presets/effects/`.
    (워킹트리가 아니다 — 사이트가 파는 건 구매자가 받는 zxp 다.)
    여기 숫자를 손으로 올리면 그 순간 사이트가 없는 걸 광고하기 시작한다(전례 둘 — 생성기 머리말).
@@ -8,7 +8,7 @@
    🔴 릴리스 노트는 여기 없다 — `lib/releases.ts` 가 정본이고 페이지가 직접 읽는다. */
 
 /** 이 파일을 찍은 플러그인 태그. `lib/product.ts` VERSION 과 같아야 한다. */
-export const DOCS_TAG = "v2.11.3";
+export const DOCS_TAG = "v2.12.0";
 
 export type DocsCat = "motion" | "layer" | "comp" | "shape" | "stylize" | "export";
 export type DocsPreview = 'sheet' | 'none';
@@ -47,7 +47,7 @@ export const DOCS_TOOLS: readonly DocsTool[] = [
   { id: "textExploder", name: "Text Exploder", cat: "layer", preview: "sheet", ko: "텍스트를 글자·단어·줄·자소 레이어로 분리", en: "Split text into layers by character, word, line or jamo" },
   { id: "duplicateWithPrecomps", name: "Duplicate with Precomps", cat: "layer", preview: "sheet", ko: "하위 프리컴프까지 통째 독립 복제", en: "Duplicate comp including all nested precomps" },
   { id: "faceTrack", name: "Face Track", cat: "layer", preview: "sheet", ko: "얼굴을 따라가는 트래킹 널, 원하면 모자이크·블러 가림", en: "Nulls that track faces, with optional mosaic or blur cover" },
-  { id: "depthPass", name: "Depth Pass", cat: "layer", preview: "sheet", ko: "뎁스 맵으로 만드는 피사계 심도 블러·시차·스캔 트랜지션", en: "Depth map that drives depth of field blur, parallax or a scan transition" },
+  { id: "depthPass", name: "Depth Pass", cat: "layer", preview: "sheet", ko: "뎁스 맵으로 만드는 피사계 심도 블러·시차·워시 트랜지션", en: "Depth map that drives depth of field blur, parallax or a wash transition" },
   { id: "randomFill", name: "Multi Fill", cat: "layer", preview: "sheet", ko: "선택 레이어에 무작위 또는 순서대로 입히는 팔레트 색", en: "Palette colors on the selected layers, random or in order" },
   { id: "addNull", name: "Parent to Null", cat: "layer", preview: "sheet", ko: "선택 레이어의 부모가 되는 새 널", en: "Parent the selected layers to a new null" },
   { id: "distributeValues", name: "Distribute Values", cat: "layer", preview: "sheet", ko: "선택 레이어에 값을 간격·범위·수식으로 분배", en: "Spread values across the selected layers by step, range or formula" },

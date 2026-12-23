@@ -23,6 +23,7 @@ export const PORTAL_URL = 'https://polar.sh/donys/portal';
    🔴 2026-11-29 v2.11.0 태그에서 다시 쟀다(v2.8.0 값으로 셈법을 먼저 검증 — tools 57 · skills 29 일치 · 셈법 = scripts 는 `builtinScripts.ts` 의 `{ id:` 줄,
       tools 는 `schemas.ts` 의 `    name: ` 줄, skills 는 `skillsBundle.ts` 의 `{ name:` 줄). 바뀐 것 = scripts 39→40(Brush Stroke · Pro) · tools 57→70 · skills 29→31.
       🔴 tools · skills 는 v2.10.0 에서 이미 69 · 31 이었는데 사이트에 안 옮겨졌다(그 두 회차가 이 표를 안 고쳤고, 생성기 게이트는 scripts · effects 만 본다) — 이번에 같이 바로잡는다.
+   🔴 2026-12-23 v2.12.0 출고 판에서 다시 쟀다(같은 셈법). 바뀐 것 = skills 31→2(오너 2026-12-16 정리 — 남은 것 = `ingest-from-video` · `typo-ref-to-library`)뿐 · scripts 40 · tools 70 그대로.
       나머지(motion · 텍스트 프리셋 · 그라디언트 · 커브 · 익스프레션)는 v2.8.0..v2.11.0 사이 `src/data` diff 가 `builtinScripts.ts` 하나뿐이라 그대로다.
    2026-09-07 실측(플러그인 repo):
      scripts        src/data/builtinScripts.ts        39  ← 🔴 **출고 태그 v2.7.1 에서 센 값이다, 플러그인
@@ -57,7 +58,7 @@ export const COUNTS = {
   curves: 19,
   expressions: 69,
   tools: 70,
-  skills: 31,
+  skills: 2,
   /* 출고 이펙트. 🔴 이력이 14 → 4 → 5 → 3 이다 — 2026-09-09 오너가 `riso-print` 를 더했고,
      2026-10-01 오너가 `riso-print`·`vox-original` 을 로컬 전용으로 돌렸다(앞으로만 출고 중단 · 회수 없음).
      은퇴한 10종은 그대로 은퇴다. 여기 숫자를 바꾸기 전에 CLAUDE.md 닫힌 표부터 봐라. */
@@ -73,7 +74,7 @@ export const TIERS = { proTools: PRO_TOOL_IDS.length, freeTools: 26 } as const;
    🔴 v2.5.0 을 컷한 뒤에도 이 페이지가 두 자리에서 v2.4.0 을 보여주던 전례가 있다.
    릴리스 노트 이력(RELEASES)은 항목마다 자기 version 을 갖지만, **"최신"의 정의는 여기 하나**다.
    둘이 갈라지면 app/update/page.tsx 최상단 단정이 빌드를 깬다. */
-export const VERSION = '2.11.3';
+export const VERSION = '2.12.0';
 
 /* 배포 채널 = Cloudflare R2 (2026-09-09 분리). 바이너리(zxp)와 업데이트 매니페스트는
    더 이상 이 repo 의 public/ 에 없다 — 5MB 가 git 히스토리에 쌓이지 않고,
