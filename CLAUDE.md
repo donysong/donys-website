@@ -109,7 +109,7 @@ lib/product.ts   # 🔴 가격 · 체크아웃 URL · 카탈로그 숫자
 lib/releases.ts  # 🔴 릴리스 노트 이력 — /update 가 읽는다
 lib/docsData.ts · lib/docsUsage.ts  # 🔴 생성물 — Docs 카탈로그(출고 태그)와 툴·패널·카탈로그별 사용법(플러그인 repo `donys/usage/{ko,en}/<id>.md`).
                  #    손으로 고치지 마라 — `npm run build:docs`. 사용법 문장은 플러그인 repo 에서 고친다. 파서 = `tools/usageMd.mjs`(`npm run test:docs`)
-public/riso/     # 종이·잉크·그레인 · stones/ (돌 7) · spots/ (제품 판 = 툴박스 호버 시트) · brand/ (브랜드 영상 **포스터만** — 영상 본체는 R2 `dl.younameit.works/brand/…mp4`, 주소 = `components/site4/ae/Film.tsx` `FILM_SRC` 한 줄. 🔴 영상 파일을 public/ 에 넣지 마라 — 공개 repo 이력에 영구히 남는다 · `deployCheck [film]`)
+public/riso/     # 종이·잉크·그레인 · stones/ (돌 7) · spots/ (제품 판 = 툴박스 호버 시트) · brand/ (브랜드 영상 **포스터만** — 영상 본체는 R2 `dl.younameit.works/brand/…mp4`, 주소 = `components/site4/home/Film.tsx` `FILM_SRC` 한 줄. 🔴 영상 파일을 public/ 에 넣지 마라 — 공개 repo 이력에 영구히 남는다 · `deployCheck [film]`)
 public/
   images/promo/ (og 카드 2장만) · logo-lockup.png
   donys.zxp · version.json   # 🔴 지우지 마라 — 출고본의 UPDATE_MANIFEST_URL 이

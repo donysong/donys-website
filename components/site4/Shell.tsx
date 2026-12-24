@@ -36,13 +36,13 @@ export type BuyCta = { href: string; label: string; big: string; small: string; 
    남았다 — 같은 제품 안에서 네비가 두 모양이었다. 절 링크는 `/ae` 의 앵커라 Docs 에선 `/ae#…` 로 간다(`navHref`). */
 const AE_NAV: { links: NavLink[]; cta: NavLink } = {
   links: [
-    { href: '#who', k: 'ae.nav.who' },
+    { href: '#show', k: 'ae.nav.show' },
     { href: '#what', k: 'ae.nav.what' },
     { href: '#price', k: 'ae.nav.price' },
     { href: '#faq', k: 'ae.nav.faq' },
     { href: '/ae/docs', k: 's.docs' },
   ],
-  cta: { href: CHECKOUT_URL, k: 's.buy.price' },
+  cta: { href: '#free', k: 's.free' },   // 첫 행동 = 무료(오너 2026-12-23 D2). 결제는 가격 판과 히어로 오른쪽 원
 };
 
 function Nav4({ page, plateTotal, links, cta, logo, product }: {
@@ -65,7 +65,7 @@ function Nav4({ page, plateTotal, links, cta, logo, product }: {
     return () => io.disconnect();
   }, []);
   const total = String(plateTotal).padStart(2, '0');
-  /* 제품 네비의 절 앵커는 `/ae` 에서만 앵커다 — Docs 에선 `/ae#who` 로 가야 산다. */
+  /* 제품 네비의 절 앵커는 `/ae` 에서만 앵커다 — Docs 에선 `/ae#show` 로 가야 산다. */
   const navHref = (h: string) => href(product && page !== 'ae' && h.startsWith('#') ? '/ae' + h : h);
   return (
     <nav data-nav={product ? 'ae' : undefined}>
@@ -82,7 +82,7 @@ function Nav4({ page, plateTotal, links, cta, logo, product }: {
             {t(l.k)}
           </a>
         ))}
-        {cta ? <a className="btn-line" href={cta.href ? href(cta.href) : undefined} data-pending={cta.href ? undefined : cta.pending ?? 'checkout'} data-cur>{t(cta.k)}</a> : null}
+        {cta ? <a className="btn-line" href={cta.href ? navHref(cta.href) : undefined} data-pending={cta.href ? undefined : cta.pending ?? 'checkout'} data-cur>{t(cta.k)}</a> : null}
         <LangSwitch />
       </div>
     </nav>

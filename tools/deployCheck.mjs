@@ -16,7 +16,7 @@
      [biz]      사업자 등록(2026-09-22) 뒤에도 전자상거래법 §10·§13 필수 표시(대표·사업자번호·신고번호·전화…)가 0 이었다
      [third-party] 폰트를 Google·jsDelivr 에서 받아 방문자 IP 가 두 회사로 갔다(자체 호스팅 2026-09-30)
      [usage]    사용법을 개발 우회(`DOCS_PLUGIN_REF`)로 읽은 채 배포하면 안 나간 문서가 출고본 Docs 에 실린다
-     [film]     브랜드 영상(14MB)이 공개 repo 의 public/ 에 커밋될 뻔했다(2026-10-05) — 영상은 R2, 히어로 <source> 는 dl.younameit.works
+     [clips]    툴 영상 6편이 다 서는지 · 영상이 공개 repo 가 아니라 R2(dl.younameit.works)에 있는지
      [anchors]  앵커 링크(`#tool-<id>` · `/ae/docs#install` …)가 가리키는 id 가 구운 페이지에 없다 — 툴 개명·이사가 외부 링크만 죽이는 게 아니라 내부 링크도 죽인다
      [pr]       PR 플러그인 면(`/pr`)은 결제 링크·기능 동결·PR 법 조항·제3자 고지가 갖춰지기 전엔 팔 수 없다 — 자리표시자 그대로 나가는 걸 막는다(2026-10-10)
      [assethost] 프로덕션 빌드에서 `public/` 그림·영상이 `younameit.works`(한국에서 LAX 경유, 요청마다 1~2초) 로 되돌아가 있었다 → 상대 경로가 남았나, 릴리스가 buildProd 의 `out/` 인가
@@ -216,23 +216,18 @@ for (const p of pages) {
   else if (prod && !fail.some((f) => f.startsWith('[assethost]'))) ok.push('[assethost] 프로덕션 빌드 — `_next/static` · `public/` 그림·영상이 자산 호스트에서 온다');
 }
 
-/* ── 브랜드 영상 ── `/ae` 히어로 가운데(`components/site4/ae/Film.tsx` `FILM_SRC`). 🔴 영상은 R2 `dl.younameit.works` 에 산다
-   (오너 2026-10-05 — 14MB 를 공개 repo·Pages 에 싣지 않는다). 여기선 **주소의 모양만** 본다 — 게이트가 네트워크를 타면 빌드가
-   바깥 사정에 묶인다. 주소가 살아 있는지(200 · video/mp4 · Range 206)는 R2 에 올릴 때 확인한다. */
+/* ── 툴 영상 ── `/ae` 첫 화면 3편 + 01 판 3편(`components/site4/ae/ToolClip.tsx`). 🔴 영상 파일은 R2 `dl.younameit.works` 에만 둔다(공개 repo).
+   정적 HTML 엔 포스터만 있어서(영상은 JS 가 붙은 뒤) 포스터 수와 소스의 `CLIP_SRC` 를 본다. 네트워크는 안 탄다. */
 {
-  const R2 = 'https://dl.younameit.works/';
   for (const r of ['/ae.html', '/ko/ae.html']) {
     const p = pages.find((x) => rel(x) === r);
     if (!p) continue;   // [routes]·[i18n] 이 이미 막는다
-    const fig = read(p).match(/<div class="bfilm">[\s\S]*?<\/div>/)?.[0] ?? '';
-    const src = fig.match(/<source src="([^"]+)"/)?.[1];
-    if (!src) fail.push(`[film] ${r} 히어로에 브랜드 영상(<source>)이 없다`);
-    else if (!src.startsWith(R2) || !src.endsWith('.mp4')) fail.push(`[film] ${r} 영상 주소 ${src} — ${R2}…mp4 여야 한다(R2 호스팅)`);
-    else ok.push(`[film] ${r} → ${src}`);
+    const n = (read(p).match(/<figure class="tclip">/g) ?? []).length;
+    (n === 6 ? ok : fail).push(`[clips] ${r} 툴 영상 ${n}편${n === 6 ? '' : ' — 6편이어야 한다'}`);
   }
-  const local = path.join(OUT, 'riso/brand');
-  const big = fs.existsSync(local) ? fs.readdirSync(local).filter((f) => /\.(mp4|webm|mov)$/i.test(f)) : [];
-  if (big.length) fail.push(`[film] public/riso/brand/ 에 영상 파일이 있다(${big.join(' · ')}) — 영상은 R2 에만 둔다. repo 는 공개라 커밋하면 이력에 영구히 남는다`);
+  const src = fs.readFileSync(new URL('../components/site4/ae/ToolClip.tsx', import.meta.url), 'utf8').match(/const CLIP_SRC = '([^']+)'/)?.[1] ?? '';
+  if (!src.startsWith('https://dl.younameit.works/'))
+    (process.argv.includes('--release') ? fail : warn).push(`[clips] CLIP_SRC = '${src}' — 배포 전에 R2 에 올리고 주소를 바꾼다`);
 }
 
 /* ── 무료 다운로드 페이지 ── 확인 메일의 링크가 여는 곳(`?confirm=`). 폼이 구워져 있고 색인되지 않는지 본다(토큰 주소). */

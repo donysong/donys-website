@@ -20,7 +20,7 @@ export default function NewsletterKoPage() {
       <header className="max-w-3xl">
         <p className="lab">You Name It</p>
         <InkTitle>소식 받기</InkTitle>
-        <p className="text-[17px] leading-relaxed">새 도구, 업데이트, 가끔 할인 소식. 할 말이 있을 때만 보내요.</p>
+        <p className="text-[17px] leading-relaxed">새 도구, 업데이트, 할인 소식을 메일로 보내 드려요.</p>
       </header>
       <div className="sheet mt-10 max-w-3xl [--m:1]">
         <NewsletterForm lang="ko" />

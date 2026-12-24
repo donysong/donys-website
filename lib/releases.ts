@@ -314,7 +314,7 @@ export const RELEASES: Release[] = [
   {
     version: '2.9.0',
     date: '2026-10-13',
-    card: { ko: '툴 9개의 조절 값이 이펙트 한 장에 모였어요. 슬라이더를 찾아다닐 일이 줄었어요.', en: 'Controls for nine tools now sit in one effect, so there’s less slider hunting.' },
+    card: { ko: '툴 9개의 조절 값을 이펙트 하나에 모았어요.', en: 'The controls for nine tools are now in one effect.' },
     items: {
       ko: [
         'Effector, Click React, Cursor Click, Round Corners, Master Shadow, Depth Pass, Overshoot, Edge Boil, Typewriter의 조절 값이 Effect Controls에서 이펙트 한 장으로 모였어요. 이제 슬라이더 여러 개를 찾아다니지 않아도 돼요.',
@@ -361,7 +361,7 @@ export const RELEASES: Release[] = [
   {
     version: '2.8.0',
     date: '2026-10-05',
-    card: { ko: 'Carousel을 새로 지었어요. 드롭다운 하나로 레이아웃 35가지를 바꿔요.', en: 'Carousel was rebuilt. One dropdown switches between 35 layouts.' },
+    card: { ko: 'Carousel을 새로 만들었어요. 드롭다운에서 레이아웃 35가지를 고를 수 있어요.', en: 'Carousel was rebuilt. One dropdown switches between 35 layouts.' },
     items: {
       ko: [
         'Carousel을 새로 지었어요. Carousel Controls 이펙트 맨 위의 Preset 드롭다운에서 레이아웃 35가지를 바로 바꿔요. 적용하면 캐러셀은 따로 만든 스테이지 컴프에 들어가고, 내 컴프에는 레이어 하나만 놓여요.',

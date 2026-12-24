@@ -22,7 +22,7 @@ export default function DownloadKoPage() {
         <p className="lab">You Name It AE Plugin</p>
         <InkTitle>무료 다운로드</InkTitle>
         <p className="text-[17px] leading-relaxed">
-          Library · Curves · Expressions · Support 패널과 Toolbox 툴 {TIERS.freeTools}개. 카드는 필요 없어요. 이메일만 넣으면 다운로드 링크를 보내 드려요.
+          Library · Curves · Expressions · Support 패널과 Toolbox 툴 {TIERS.freeTools}개. 카드는 필요 없어요. 이메일을 넣으면 다운로드 링크를 보내 드려요.
         </p>
         <p className="mt-2 text-[15px] leading-relaxed">
           무료와 Pro에 각각 뭐가 들어 있는지 궁금하면 <a href="/ko/ae#price" className="font-semibold underline underline-offset-4">비교해 보세요</a>.

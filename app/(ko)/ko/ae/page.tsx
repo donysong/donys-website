@@ -13,7 +13,7 @@ export const metadata = {
      🔴 국문 판본의 메타는 **국문이다** — 영문을 두면 국문 검색 결과·카톡 미리보기에 영어가 뜬다
      (2026-09-26 이전엔 설명·og:url 이 영문판 것이었다). */
   title: { absolute: 'You Name It AE Plugin — After Effects 패널' },
-  description: `누르거나 말로 설명한 것을 지금 연 컴프 안에 고칠 수 있는 레이어로 만드는 After Effects 패널. 원클릭 툴 ${COUNTS.scripts}개, 모션 프리셋 ${COUNTS.motion}개, 텍스트 프리셋 ${COUNTS.textPresets}개, 커브·익스프레션 에디터, 그리고 본인의 Claude 또는 ChatGPT 구독으로 도는 Chat. ${PRICE} 일회 구매, 컴퓨터 2대.`,
+  description: `패널 7개로 구성된 After Effects 플러그인. 원클릭 툴 ${COUNTS.scripts}개, 모션 프리셋 ${COUNTS.motion}개, 텍스트 프리셋 ${COUNTS.textPresets}개, 커브·익스프레션 에디터, 그리고 본인의 Claude 또는 ChatGPT 구독으로 실행하는 Chat. ${PRICE} 일회 구매, 컴퓨터 2대.`,
   alternates: {
     canonical: '/ko/ae',
     languages: { en: '/ae', ko: '/ko/ae', 'x-default': '/ae' },
@@ -21,7 +21,7 @@ export const metadata = {
   ...share({
     path: '/ko/ae',
     title: 'You Name It AE Plugin',
-    description: `반복 셋업은 버튼 하나로 끝납니다. 나머지는 말로 설명하면 당신 레이어 위에 고칠 수 있는 채로 앉습니다. ${PRICE} 일회 구매.`,
+    description: `After Effects 반복 작업용 플러그인. 결과는 수정할 수 있는 레이어와 키프레임으로 들어갑니다. ${PRICE} 일회 구매.`,
     lang: 'ko',
   }),
 };
@@ -34,7 +34,7 @@ const jsonLd = {
   operatingSystem: 'Windows, macOS',
   softwareVersion: VERSION,
   url: `${SITE}/ae`,
-  description: `누르거나 말로 설명한 것을 고칠 수 있는 실제 레이어로 만드는 After Effects 패널. 원클릭 툴 ${COUNTS.scripts}개, 모션 프리셋 ${COUNTS.motion}개, 그라디언트 ${COUNTS.gradients}개, 이징 커브 ${COUNTS.curves}개, 익스프레션 ${COUNTS.expressions}개, 그리고 본인의 Claude 또는 ChatGPT 구독으로 도는 Chat 패널(툴 ${COUNTS.tools}개 · 스킬 ${COUNTS.skills}개).`,
+  description: `패널 7개로 구성된 After Effects 플러그인. 원클릭 툴 ${COUNTS.scripts}개, 모션 프리셋 ${COUNTS.motion}개, 그라디언트 ${COUNTS.gradients}개, 이징 커브 ${COUNTS.curves}개, 익스프레션 ${COUNTS.expressions}개, 그리고 본인의 Claude 또는 ChatGPT 구독으로 실행하는 Chat 패널(툴 ${COUNTS.tools}개 · 스킬 ${COUNTS.skills}개).`,
   offers: {
     '@type': 'Offer',
     price: PRICE_USD,

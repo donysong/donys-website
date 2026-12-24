@@ -428,7 +428,7 @@
 /* 섹션 머리의 돌 — 34px 어두운 덩어리가 브랜드 마크가 아니라 얼룩으로 읽혔다 */
 .p3 .sec-head .no img {width:26px;height:26px;opacity:.72}
 
-/* ── 수정 2. 히어로 가운데 판 = **브랜드 영상** (2026-10-05 오너 — `ae/Film.tsx` · `ae/Film.css`) ──
+/* ── 수정 2. 히어로 가운데 판 = 툴 영상 (`ae/ToolClip.css`) — 브랜드 영상은 홈으로 옮겼다(`home/Film.tsx`) ──
    구 대체 자료(툴 시트 판 교대 → 시트 몽타주 루프 `.rotator`, §14.8.1·§16-8)는 영상이 나와서 걷었다. 판 폭(760)은 `.pstage` 가 그대로 쥔다. */
 
 /* ── 수정 4. Who — 🔴 내 CSS 를 쓰지 않는다.
@@ -1366,6 +1366,7 @@
 
 /* 홈 01 영상 — 02 플러그인 소개와 같은 판 구성(왼쪽 한 문단 + 행동 · 오른쪽 큰 그림). 큰 그림 = 인스타 릴 세 장 부채꼴(−7° · 0° · +6°), 가운데가 앞.
    판 = 흰 테 + 검정 밑판 어긋남(하우스 카드). 호버 = 바로 서며 떠오른다. */
+.p3.p4 .v5-film {max-width:1080px;margin:0 auto var(--sp-2xl)}   /* 브랜드 영상 — 01 판 맨 위 */
 .p3.p4 .v5-reels {list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;justify-self:center}
 .p3.p4 .v5-reels li {width:clamp(130px,13vw,230px);aspect-ratio:9/16;flex:none;position:relative;transition:rotate var(--t-press) var(--ease-slip),translate var(--t-press) var(--ease-slip),scale var(--t-press) var(--ease-slip)}
 .p3.p4 .v5-reels li:nth-child(1) {rotate:-7deg;translate:16% 6%;z-index:1}

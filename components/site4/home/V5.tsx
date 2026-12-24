@@ -14,6 +14,7 @@ import { rePress, StoneCard } from './Hero';
 import { IG_REELS, SOCIAL } from '@/lib/product';
 import { asset } from '@/lib/asset';
 import Stones from './Stones';
+import Film from './Film';
 
 /* 화면에 들어오면 `.in` — 한 번만. CSS 가 팝·지연을 쥔다(site4.css `.v5-*`). */
 export function useReveal<T extends HTMLElement>() {
@@ -235,6 +236,7 @@ export function Films() {
   return (
     <section id="films" className="onnote" data-plate="01" data-name="home.nav.films">
       <div className="sec v5-intro-sec">
+        <div className="v5-film"><Film /></div>
         <div className="lu-intro v5-intro v5-films">
           <div className="v5-intro-copy">
             <p className="v5-lead">{t('home.v5.films.lead')}</p>

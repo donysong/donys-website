@@ -45,7 +45,7 @@ const T = {
     otherLang: '한국어로 보기 →',
     otherHref: '/ko/update',
     current: 'Current version',
-    how: 'When a new version is out, the Support panel shows a notice and installs it right there. Restart After Effects to apply it, since a running extension can’t replace itself.',
+    how: 'When a new version is out, the Support panel shows a notice and installs it right there. Restart After Effects to apply it.',
     manualH: 'If the in-panel install doesn’t go through',
     steps: [
       'Download the file with the button below.',
@@ -60,7 +60,7 @@ const T = {
   ko: {
     brand: 'You Name It AE Plugin',
     h1: '업데이트 노트',
-    lead: '버전마다 뭐가 바뀌었는지, 패널 안 업데이트가 안 될 때 손으로 설치하는 법까지 모아 뒀어요.',
+    lead: '버전별로 바뀐 점과 수동 설치 방법이에요.',
     date: (iso: string) => {
       const [y, m, d] = iso.split('-');
       return `${y}년 ${Number(m)}월 ${Number(d)}일`;
@@ -68,7 +68,7 @@ const T = {
     otherLang: 'Read in English →',
     otherHref: '/update',
     current: '현재 버전',
-    how: '새 버전이 나오면 Support 패널에 알림이 뜨고, 그 자리에서 받아 설치해요. 설치한 뒤 After Effects를 다시 켜면 적용돼요. 켜져 있는 확장은 자기 자신을 바꿀 수 없거든요.',
+    how: '새 버전이 나오면 Support 패널에 알림이 뜨고, 그 자리에서 받아 설치해요. 설치한 뒤 After Effects를 다시 켜면 적용돼요.',
     manualH: '패널 안 설치가 안 될 때',
     steps: [
       '아래 버튼으로 파일을 내려받아요.',
@@ -78,7 +78,7 @@ const T = {
     ],
     dl: `v${VERSION} .zxp 내려받기`,
     more: <>설치 앱 없이 설치하는 법, 지우는 법, 패널이 빈 창으로 열릴 때: <a href="/ko/ae/docs#install">Docs — 설치</a>.</>,
-    v210: '아직 v2.1.0이라면 패널 안 설치가 실패해도 성공으로 뜰 수 있어요. 이번 한 번만 맨 위 순서대로 손으로 설치해 주세요. v2.2.0부터는 패널이 알아서 설치해요.',
+    v210: '아직 v2.1.0이라면 패널 안 설치가 실패해도 성공으로 뜰 수 있어요. 이번 한 번만 맨 위 순서대로 손으로 설치해 주세요. v2.2.0부터는 패널에서 설치하면 돼요.',
   },
 } as const;
 

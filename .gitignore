@@ -26,3 +26,6 @@ next-env.d.ts
 # 원스토어 ONE 모바일고딕 — 재배포 금지 라이선스, 공개 repo 에 올리지 않는다(tools/syncFonts.mjs 가 빌드 전에 복사)
 assets/fonts/one-mobile/
 
+
+# 툴 영상 — R2 에만 둔다. repo 가 공개라 커밋하면 이력에 영구히 남는다(ToolClip.tsx)
+public/riso/tool-clips/*.mp4

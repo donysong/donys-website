@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s — You Name It',
   },
   description:
-    'A studio that makes tools and content for people who create. We use what we sell, starting with an After Effects panel.',
+    'Content and tools for creators, including AE Plugin for After Effects and PR Plugin for Premiere Pro.',
   keywords: [
     'You Name It',
     'After Effects plugin',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   /* 🔴 url 없는 바닥 카드다 — 페이지마다 `share()` 가 url·카드를 선언한다(`lib/meta.ts` 🔴 참조). */
   ...share({
     title: 'You Name It — tools and content for people who create',
-    description: 'A studio that makes tools and content for people who create. We use what we sell.',
+    description: 'Content and tools for creators.',
     lang: 'en',
   }),
   /* 파비콘 = 브랜드 락업 원본(`public/logo-lockup.png`)을 정사각 판에 앉힌 것. 새로 그린 마크가 아니다. */
