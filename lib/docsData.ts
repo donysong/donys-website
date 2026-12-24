@@ -1,6 +1,6 @@
 /* 🔴 **생성물이다. 손으로 고치지 마라.**
    고칠 곳은 `tools/build-docs-data.mjs` 이고, 고친 뒤에는  npm run build:docs  를 돌려라.
-   내용의 정본은 플러그인 repo 의 **출고 태그 v2.12.0** 다 — 툴은 `src/data/builtinScripts.ts`,
+   내용의 정본은 플러그인 repo 의 **출고 태그 v2.13.0** 다 — 툴은 `src/data/builtinScripts.ts`,
    설명은 `src/i18n/{ko,en}.ts`, 패널은 `CSXS/manifest.xml`, 이펙트는 `seed-presets/effects/`.
    (워킹트리가 아니다 — 사이트가 파는 건 구매자가 받는 zxp 다.)
    여기 숫자를 손으로 올리면 그 순간 사이트가 없는 걸 광고하기 시작한다(전례 둘 — 생성기 머리말).
@@ -8,7 +8,7 @@
    🔴 릴리스 노트는 여기 없다 — `lib/releases.ts` 가 정본이고 페이지가 직접 읽는다. */
 
 /** 이 파일을 찍은 플러그인 태그. `lib/product.ts` VERSION 과 같아야 한다. */
-export const DOCS_TAG = "v2.12.0";
+export const DOCS_TAG = "v2.13.0";
 
 export type DocsCat = "motion" | "layer" | "comp" | "shape" | "stylize" | "export";
 export type DocsPreview = 'sheet' | 'none';
@@ -69,6 +69,7 @@ export const DOCS_TOOLS: readonly DocsTool[] = [
   { id: "rgbSplit", name: "RGB Split", cat: "stylize", preview: "sheet", ko: "R·G·B 채널을 레이어 3개로 나누는 글리치", en: "Split into R, G and B layers for a glitch look" },
   { id: "edgeBoil", name: "Edge Boil", cat: "stylize", preview: "sheet", ko: "손그림처럼 떨리는 레이어 가장자리", en: "Edges that boil like frames drawn by hand" },
   { id: "typewriterCursor", name: "Typewriter (Cursor)", cat: "stylize", preview: "sheet", ko: "선택 텍스트에 자소 단위 타이핑과 깜빡이는 커서", en: "Typing with a blinking cursor, Hangul built up jamo by jamo" },
+  { id: "blobTrack", name: "Blob Track", cat: "stylize", preview: "none", ko: "밝거나 움직이는 곳을 따라다니는 박스·마커·연결선·라벨", en: "Boxes, markers, links and labels that follow bright or moving areas" },
   { id: "createProxy", name: "Create Proxy", cat: "export", preview: "sheet", ko: "프록시 렌더용으로 컴프를 렌더 큐에 추가", en: "Add the comp to the Render Queue for a proxy render" },
   { id: "gifConverter", name: "GIF Converter", cat: "export", preview: "sheet", ko: "컴프를 GIF 로 변환", en: "Convert comp to GIF" },
   { id: "captureComp", name: "Capture Frame", cat: "export", preview: "sheet", ko: "현재 프레임 PNG 캡처", en: "Capture current frame as PNG" },

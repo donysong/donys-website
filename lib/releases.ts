@@ -19,6 +19,38 @@
 export type Release = { version: string; date: string; card?: { ko: string; en: string }; items: { ko: string[]; en: string[] } };
 
 export const RELEASES: Release[] = [
+  /* 날짜 = 출고일. 근거 = 플러그인 `git log v2.12.0..v2.13.0` 중 유저가 체감하는 것 + `donys/WORK_LOG.md` 2026-12-23 ~ 12-24.
+     ⑴~⑷ Blob Track `c50a7994` · `b312705c` · `92e9fa91` · `26b236f2`(이펙트 1.2.0) · 버튼과 설치 `ce93f366` — 윈도 · 맥 라이브(#122) · 설치 버튼 두 OS 통과. 인텔 맥 미지원 · Premiere 는 일부러 안 싣는다(#118)
+     ⑸ 캐러셀 `738ddce2`(#117 · 윈도 AE 2027 · Coverflow Focus 미디어 20 · 모션 블러 켬 · 프레임당 810 → 556 ms · 비율 중앙값 0.679 · 값 다름 0). 맥은 안 쟀다
+     ⑹ 화면 글자 2차 `75edfbe5` · `f12d5035` · `a02bbad9`(17창 — 헤드리스 확인) ⑺ Enter/Esc `98176762` ⑻ 받기 오류 문구 `ce93f366`(`DepthInstallError` 가 번역 키를 들고 다닌다)
+     ⚠️ 뺀 것: Pattern Lab "시드 섞기" 버튼 잘림 · Multi Fill 좁은 폭 겹침 · Bento 재적용 버튼 이름 — 체감이 작다 · bench · 하네스 · 문서 · 이미 나간 Depth Blur 이펙트(이번에 다시 안 올렸다). */
+  {
+    version: '2.13.0',
+    date: '2026-12-24',
+    card: { ko: '새 툴 Blob Track이 들어왔어요. 화면에서 밝거나 움직이는 곳을 찾아 박스, 좌표, 연결선을 그려요.', en: 'There is a new tool, Blob Track. It finds bright or moving areas in the picture and draws boxes, coordinates and connecting lines on them.' },
+    items: {
+      ko: [
+        'Blob Track: 새 Pro 툴이에요. 레이어를 고르고 누르면 화면에서 밝은 곳, 어두운 곳, 특정 색, 움직이는 곳을 프레임마다 찾아 박스, 마커, 연결선, 라벨을 그려요. 값은 Effect Controls에서 바꾸고 키프레임도 넣을 수 있어요. 윈도와 맥(Apple Silicon)에서 확인했어요.',
+        'Blob Track: 내장 룩 40종 중에서 골라 시작해요. 박스 안은 빗금, 반전, 글리치, 모자이크, 확대 같은 방식으로 채우고, 라벨 글꼴은 5종이에요. 라벨에는 영문 대문자와 숫자만 나와요.',
+        'Blob Track: Track Numbers를 켜면 레이어를 처음부터 끝까지 한 번 훑어서 같은 덩어리에 같은 번호를 붙여요. 그다음에는 박스의 떨림을 줄이거나 지나온 자리를 선으로 남길 수 있어요. 텍스트나 셰이프 레이어가 화면을 크게 가로지르면 끝부분에서 번호가 바뀔 수 있는데, 프리컴프로 감싸면 끝까지 이어져요.',
+        'Blob Track: 처음 누르면 이펙트 설치 창이 떠요. 관리자 승인을 한 번 하고 After Effects를 재시작한 뒤 다시 누르면 적용돼요. 인텔 맥과 Premiere Pro에서는 쓸 수 없어요.',
+        'Carousel: 재생과 렌더가 빨라졌어요. 윈도에서 카드 20장짜리 Coverflow Focus를 쟀더니 한 프레임을 그리는 시간이 810ms에서 556ms로 줄었어요. 맥에서는 재지 않았어요. 이미 만든 캐러셀은 다시 적용해야 빨라져요.',
+        'Toolbox: 창 17개에서 설명 문장을 더 줄이고 그림과 버튼으로 바꿨어요. 자세한 설명은 창 위쪽 ⓘ에 있어요. Vertex Grid, Master Shadow, Face Track, Points to Nulls, Multi Fill, Anchor Point, Organize Project, Depth Pass, Overshoot, GIF Converter, Distribute Values, Text Exploder, Fit Layer, Click React, Cursor Click, Bento Grid, Pattern Lab이에요.',
+        'Master Shadow, Effector: 창을 연 뒤 Enter와 Esc가 창이 아니라 After Effects로 가던 것과, 제거 버튼에서 Enter를 누르면 적용까지 되던 것을 고쳤어요.',
+        'Depth Pass: 처음 쓸 때 파일을 받다가 끊기면 영어 오류가 그대로 나오던 것을 고쳤어요. 이제 무엇이 안 됐고 어떻게 하면 되는지 알려 줘요.',
+      ],
+      en: [
+        'Blob Track: A new Pro tool. Select layers and click: on every frame it finds bright areas, dark areas, a color you pick, or movement, and draws boxes, markers, connecting lines and labels. Adjust and keyframe the values in Effect Controls. Checked on Windows and macOS (Apple silicon).',
+        'Blob Track: Start from one of 40 built-in looks. Fill the boxes with hatching, invert, glitch, mosaic, magnify and more, and choose from five label fonts. Labels show capital Latin letters and digits only.',
+        'Blob Track: Turn on Track Numbers and it scans the layer once from start to end, so the same blob keeps the same number. After that you can steady the boxes or leave a line where each blob has been. When a text or shape layer travels far across the frame, the numbers can change near the end; put the layer in a precomp and they hold to the end.',
+        'Blob Track: The first click opens an install window. Approve it once as administrator, restart After Effects, and click the tool again. It does not work on Intel Macs or in Premiere Pro.',
+        'Carousel: Playback and rendering are faster. On Windows, a Coverflow Focus carousel with 20 cards went from 810 ms to 556 ms per frame. We did not measure it on macOS. Carousels you already made need to be applied again to get faster.',
+        'Toolbox: 17 more dialogs use pictures and buttons instead of sentences, with details behind the ⓘ at the top: Vertex Grid, Master Shadow, Face Track, Points to Nulls, Multi Fill, Anchor Point, Organize Project, Depth Pass, Overshoot, GIF Converter, Distribute Values, Text Exploder, Fit Layer, Click React, Cursor Click, Bento Grid and Pattern Lab.',
+        'Master Shadow, Effector: Fixed Enter and Esc going to After Effects instead of the dialog, and Enter on the Remove button also applying.',
+        'Depth Pass: If the first-time download is interrupted, you no longer see a raw error in English only. The message now says what went wrong and what to do next.',
+      ],
+    },
+  },
   /* 날짜 = 출고일. 근거 = 플러그인 `git log v2.11.3..v2.12.0` 중 유저가 체감하는 것 + `donys/WORK_LOG.md` 2026-12-16 ~ 12-23.
      근거 커밋(항목 순서 = 배열 순서):
      ⑴ Wash `985a633e` · `fa5c1439` · `f70716a1`(색 셋) — 윈도 라이브 · 패널 E2E(12-16 · 12-22 · 12-23) · 맥 = 이슈 #119(12-23 · M5 Max · AE 27.0x78 · 전부 통과 · 인텔 맥 미확인) ⑵ Scan 삭제 `8cf522ce` · 옛 Scan 프로젝트 렌더 Δ0(L15) · 거절 문구 `DW_OLD_SCAN`

@@ -51,7 +51,7 @@ export const PORTAL_URL = 'https://polar.sh/donys/portal';
      MCP tools      src/chat/mcp/schemas.ts           57  ← v2.8.0 태그 실측: renameLayers 추가
      skills         src/chat/runtime/skillsBundle.ts  29 */
 export const COUNTS = {
-  scripts: 40,
+  scripts: 41,
   motion: 26,
   textPresets: 61,
   gradients: 62,
@@ -66,7 +66,7 @@ export const COUNTS = {
 } as const;
 
 /* Free / Pro 가르기 — 2026-10-15 오너 결정(v2.10.0 부터, 같은 빌드를 키로 연다).
-   Free = Library · Curves · Expressions · Support 패널 + Toolbox 툴 26개. Pro = Chat · Custom 패널 + Toolbox 툴 14개(`lib/proTools.ts` 가 id 목록 · v2.11.0 에서 Brush Stroke 가 더해져 13 → 14).
+   Free = Library · Curves · Expressions · Support 패널 + Toolbox 툴 26개. Pro = Chat · Custom 패널 + Toolbox 툴 15개(`lib/proTools.ts` 가 id 목록 · v2.11.0 Brush Stroke 13 → 14 · v2.13.0 Blob Track 14 → 15).
    🔴 `freeTools + proTools` 는 `COUNTS.scripts` 와 같아야 한다 — `npm run test:fn` 이 본다(툴이 늘면 어느 쪽에 넣을지 먼저 정한다). */
 export const TIERS = { proTools: PRO_TOOL_IDS.length, freeTools: 26 } as const;
 
@@ -74,7 +74,7 @@ export const TIERS = { proTools: PRO_TOOL_IDS.length, freeTools: 26 } as const;
    🔴 v2.5.0 을 컷한 뒤에도 이 페이지가 두 자리에서 v2.4.0 을 보여주던 전례가 있다.
    릴리스 노트 이력(RELEASES)은 항목마다 자기 version 을 갖지만, **"최신"의 정의는 여기 하나**다.
    둘이 갈라지면 app/update/page.tsx 최상단 단정이 빌드를 깬다. */
-export const VERSION = '2.12.0';
+export const VERSION = '2.13.0';
 
 /* 배포 채널 = Cloudflare R2 (2026-09-09 분리). 바이너리(zxp)와 업데이트 매니페스트는
    더 이상 이 repo 의 public/ 에 없다 — 5MB 가 git 히스토리에 쌓이지 않고,
