@@ -189,7 +189,7 @@ for (const p of pages) {
   }
 
   /* 로컬 자산 실존 — 깨진 이미지는 판이 비어 보인다. 로컬 영상(`<source src>` · 패널 클립)도 센다 — 없는 영상은 포스터만 남아 조용히 죽는다.
-     R2 에 있는 브랜드 영상(https://…)은 이 검사의 몫이 아니다 — 아래 `[film]`. */
+     R2 에 있는 브랜드 영상(https://…)은 이 검사의 몫이 아니다. */
   /* 프로덕션 빌드는 `_next/static` 과 `public/` 그림·영상을 `https://<자산 호스트>/…` 로 내보낸다(`next.config.ts` · `lib/asset.ts`) — 호스트를 떼고 `out/` 에서 찾는다. */
   const assetHost = html.match(/(https:\/\/[^"'\s/]+)\/_next\/static\//)?.[1] ?? '';
   const local = assetHost ? html.split(assetHost + '/').join('/') : html;
