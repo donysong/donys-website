@@ -70,6 +70,7 @@ export default function PenTimeline({ children }: { children: ReactNode }) {
       if (!e.isIntersecting) return;
       io.disconnect();
       const img = new Image();
+      img.crossOrigin = 'anonymous';   // 🔴 라이브에서 그림은 pages.dev 에서 온다(lib/asset.ts) — 없으면 WebGL 이 거부하고 페이지가 깨진다(2026-12-26 배포 직후 실제로 깨졌다)
       img.onload = () => setWash(img);
       img.src = asset('/riso/brush-wash.webp');
     }, { rootMargin: '100% 0px' });
