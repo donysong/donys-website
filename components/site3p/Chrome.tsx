@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { penify } from './pen';
 import { scrawl } from './scrawl';
 import { snapRules } from './ruleSnap';
+import { grainHoles } from './grainHoles';
 
 
 export function Defs() {
@@ -79,10 +80,12 @@ export function useChrome() {
     const stopScrawl = scrawl();
     /* 노트 판의 가로 괘선을 모눈 선에 얹는다(ruleSnap.ts). */
     const stopSnap = snapRules();
+    /* 영상 자리엔 종이 결을 안 얹는다(grainHoles.ts). */
+    const stopHoles = grainHoles();
     return () => {
       removeEventListener('pointermove', onMove); removeEventListener('pointerdown', down); removeEventListener('pointerup', up);
       document.removeEventListener('pointerover', over); document.removeEventListener('pointerout', out);
-      removeEventListener('scroll', scroll); sw.disconnect(); one.disconnect(); stopPen(); stopScrawl(); stopSnap();
+      removeEventListener('scroll', scroll); sw.disconnect(); one.disconnect(); stopPen(); stopScrawl(); stopSnap(); stopHoles();
     };
   }, []);
 }

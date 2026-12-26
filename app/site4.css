@@ -618,6 +618,20 @@
   .p3 .langs a {display:inline-flex;align-items:center;min-height:36px;padding:0 12px}
 }
 
+/* ── 네비 칸 (2026-12-26 오너 "네비 바 꽉 차서 튀어나오는 것") ──────────────────────────────
+   링크 묶음이 오른쪽 칸보다 길면 가운데 로고가 왼쪽으로 밀려 판 라벨·로고·링크가 한데 붙었다(국문 /ae 1180 이하 · 영문 1366 이하 · /pr 은 전 폭).
+   그 폭에선 판 라벨을 빼고 로고를 왼쪽 끝에 둔다 — 로고는 정확히 가운데거나 왼쪽 끝, 둘 중 하나다. */
+.p3[data-page="pr"] nav {grid-template-columns:auto 1fr}
+.p3[data-page="pr"] nav .label {display:none}
+@media (max-width:1439px){
+  .p3 nav {grid-template-columns:auto 1fr}
+  .p3 nav .label {display:none}
+}
+@media (min-width:961px) and (max-width:1439px){ .p3 nav .links {gap:22px} }
+/* 네비 버튼의 흰 어긋난 판은 뺀다 — 좁은 바에서 옆 링크와 바 위쪽으로 튀어나와 보였다. */
+.p3 nav .btn-line {box-shadow:none}
+.p3 nav .btn-line:hover {box-shadow:var(--rx) var(--ry) 0 var(--white)}
+
 /* ════ 2026-09-26 W2b — Docs: 설치 절 · 툴 앵커 · 대비 ══════════════════════════════
    전부 `/ae/docs` 전용 선택자다(`.steps` `.howto` `.menu-list` `.paths` `.spec-h` `.toolcard .note`).
    새 클래스를 만들기 전에 grep 했다 — 세 CSS 파일에 같은 이름 0. 글자색은 `--text`(4.88:1)·검정만 쓴다. */
@@ -1224,27 +1238,26 @@
 
 /* 줄기(PenTimeline.tsx) — 판 폭 22% 굵기의 빨간 띠가 03 기능 판을 S 로 휘감고, 크림 카드(폭 56%)가 그 위에 좌·우로 번갈아 앉는다.
    🔴 2026-10-26 오너 *"레퍼런스처럼 커다란 줄기 — 페이지의 중심, 레이아웃의 기준"*. 구 가운데 14px 펜 선(같은 날 시안)을 버렸다.
-   띠 = 밀린 흰 판 + 빨간 잉크(multiply) · `--p`(1/40 계단)만큼 그려진다 · 6fps 로 끓는다.
-   카드 = 홈 타일과 같은 판(흰 종이 · 1.5px 괘선 · 검정 밑판 어긋남). 1000px 미만 = 구 한 줄 배치 · 띠 숨김. */
+   띠 = 빨간 잉크 한 장 · `--p`(1/40 계단)만큼 그려진다 · 가장자리가 툴박스 Edge Boil 처럼 초당 4번 다시 그려진다(PenTimeline.tsx).
+   카드 = 흰 종이 + 1.5px 괘선. 🔴 띠 뒤 흰 판과 카드 뒤 검정 밑판은 뺐다(팀 피드백 2026-12-26 *"블랙 화이트 뒤에 있는 건 빼자"*). 1000px 미만 = 구 한 줄 배치 · 띠 숨김. */
 .p3.p4 .v5-line-wrap {position:relative}
 .p3.p4 .v5-line-wrap > .feat {position:relative;z-index:1}
 @media (min-width:1000px){
   .p3.p4 .v5-line-wrap {display:flex;flex-direction:column;gap:clamp(72px,7vw,128px);padding:clamp(80px,7vw,120px) 0 clamp(120px,10vw,180px)}
   .p3.p4 .v5-line-wrap > .feat {display:block;width:56%;padding:clamp(24px,2.4vw,40px);border:0;
-    background:var(--white);border-radius:var(--r-card);box-shadow:0 0 0 1.5px var(--black),var(--rx) var(--ry) 0 1.5px var(--black)}
+    background:var(--white);border-radius:var(--r-card);box-shadow:0 0 0 1.5px var(--black)}
   .p3.p4 .v5-line-wrap > .feat:nth-child(even of .feat) {align-self:flex-end}
   .p3.p4 .v5-line-wrap > .feat > div {margin-top:clamp(24px,2.2vw,36px)}
   .p3.p4 .v5-line-wrap > .feat p {max-width:52ch}
 }
 .p3.p4 .v5-pen {position:absolute;inset:0;pointer-events:none;z-index:0}
 .p3.p4 .v5-pen-svg {position:absolute;left:0;top:0;overflow:visible}   /* 알갱이 마스크 없음 — 구멍으로 파란 종이가 비쳐 분홍으로 떴다(하우스 레드 #e50437 이 안 나왔다). 결은 종이 위 공통 grain 이 준다 */
-.p3.p4 .v5-pen path {fill:none;stroke-width:var(--sw,240px);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p, 1))}
-.p3.p4 .v5-pen-plate {stroke:var(--white);transform:translate(-7px,-9px)}
-.p3.p4 .v5-pen-ink {stroke:var(--red)}   /* 하우스 레드 #e50437 그대로 — multiply 를 걸면 파란 종이와 곱해져 자주색으로 탁해졌다(2026-10-26 오너 *"하우스 레드 아님"*) */
+.p3.p4 .v5-pen-ink {fill:none;stroke-width:var(--sw,240px);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p, 1))}
+.p3.p4 .v5-pen-edge {fill:var(--red)}
+.p3.p4 .v5-pen-ink {stroke:var(--red)}   /* 빨강 그대로 — multiply 를 걸면 파란 종이와 곱해져 자주색으로 탁해졌다(2026-10-26 오너 *"하우스 레드 아님"*) */
 .p3.p4 .v5-pen-stone {position:absolute;width:clamp(120px,12vw,190px);height:auto;translate:-50% -50%;rotate:-8deg;z-index:2;
   scale:clamp(0, (var(--p, 1) - var(--at)) * 30, 1);transform-origin:50% 70%;filter:drop-shadow(var(--rx) var(--ry) 0 var(--black))}
 .p3.p4 .v5-pen-stone:nth-of-type(even) {rotate:7deg}
-@media (prefers-reduced-motion:no-preference){ .p3.p4 .v5-pen-svg {animation:p3-boil 1s steps(1,end) infinite} }
 @media (max-width:999px){ .p3.p4 .v5-pen {display:none} }
 
 /* 숫자 판은 2026-10-26 오너 *"숫자로 보면 파트 그냥 빼자"* 로 뺐다. */
@@ -1336,8 +1349,11 @@
 /* ── 빨간 판 예외 = /ae 표지 "AE PLUGIN" + 홈 표지 "You Name It." + 홈 제품 행 "AE Plugin" + 홈 무료 판 "카드 없이, 지금 바로." + 가격 숫자($0 · $49.99) (2026-10-26 오너 *"제일 위랑 여기 가격 이 두 개만 기존 레드로 — 화이트, 블랙 어긋남"*) ──
    나머지 표제는 검정 판(A안) 그대로. 이 둘은 옛 빨간 판 규칙(site3p.css `.pl` 블록)으로 되돌린다:
    빨간 잉크 + 좌상단 흰 판 + 종이에 곱해진 짙은 테(`.rim` = 그 판이 앉은 종이색 바닥, 오른쪽 아래로 검게 읽힌다). */
-.p3.p4 :is(.phero h1 .pl, .hero.p1 h1 .pl, #price .pl.big, .row .row-name .pl, .v5-free .pl) .ink {background:url(/riso/ink-roller.png) 0 0/300px,url(/riso/grain-mid.png) 0 0/256px,var(--red);
-  background-blend-mode:multiply,soft-light;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke-color:var(--red)}
+.p3.p4 :is(.phero h1 .pl, .hero.p1 h1 .pl, #price .pl.big, .row .row-name .pl, .v5-free .pl) .ink {background:var(--red);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke-color:var(--red);
+  -webkit-mask:none;mask:none}
+/* ↑ 🔴 빨간 판엔 롤러 얼룩 · 알갱이 구멍을 넣지 않는다 (팀 피드백 2026-12-26 *"체리색처럼 톤 다운되어 보인다 — LAYER 카드 정도로 쨍하게"*).
+   실측: 얼룩을 곱하고 구멍으로 흰 판이 비쳐 화면 색이 (223,46,88) 로 떴다. 기준 카드는 (236,2,17). 결은 화면 전체를 덮는 종이 결이 준다. */
+.p3.p4 :is(.phero h1 .pl, .hero.p1 h1 .pl, #price .pl.big, .row .row-name .pl, .v5-free .pl) .ko {color:#fff}   /* 곱하기 바닥 — 크림빛 흰색이면 빨강이 한 단 어두워진다 */
 .p3.p4 :is(.phero h1 .pl, .hero.p1 h1 .pl, #price .pl.big, .row .row-name .pl, .v5-free .pl) .rim {visibility:visible}
 
 /* 홈 01 라인업 — 제품 행(`ul.lineup`)은 `.sec` 밖, 판 맨 끝에 붙어 있다. 판 간격 규칙이 판 아래 여백을 0 으로 만들어서
@@ -1367,7 +1383,6 @@
 /* 홈 01 영상 — 02 플러그인 소개와 같은 판 구성(왼쪽 한 문단 + 행동 · 오른쪽 큰 그림). 큰 그림 = 인스타 릴 세 장 부채꼴(−7° · 0° · +6°), 가운데가 앞.
    판 = 흰 테 + 검정 밑판 어긋남(하우스 카드). 호버 = 바로 서며 떠오른다. */
 .p3.p4 .v5-film {max-width:1080px;margin:0 auto var(--sp-2xl)}   /* 브랜드 영상 — 홈 01 판 맨 위 */
-.p3.p4 .posi-film {max-width:1080px;margin:var(--sp-2xl) auto 0}   /* 브랜드 영상 — `/ae` 02 판 글 아래 */
 .p3.p4 .v5-reels {list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;justify-self:center}
 .p3.p4 .v5-reels li {width:clamp(130px,13vw,230px);aspect-ratio:9/16;flex:none;position:relative;transition:rotate var(--t-press) var(--ease-slip),translate var(--t-press) var(--ease-slip),scale var(--t-press) var(--ease-slip)}
 .p3.p4 .v5-reels li:nth-child(1) {rotate:-7deg;translate:16% 6%;z-index:1}

@@ -135,12 +135,12 @@ export const SOCIAL = [
 ] as const;
 
 /* 인스타 릴스 — 홈 01 소개 오른쪽 큰 그림 자리(구 돌 카드)에 세 장 부채꼴로 선다(오너 2026-10-26 *"인스타 영상 몇 개 넣을까? 브랜드 소개니까"*).
-   표지 = 인스타 그리드 표지(우리 게시물) 540×960 webp · 누르면 인스타 릴로 간다(영상은 인스타가 튼다 — 영화 클립이 섞인 편은 우리 서버에 안 올린다).
-   순서 = 화면 왼→오. 가운데(앞) = 제품(Pattern Lab). */
+   표지 = 인스타 그리드 표지(우리 게시물) 360×640 webp · 누르면 인스타 릴로 간다(영상은 인스타가 튼다 — 영화 클립이 섞인 편은 우리 서버에 안 올린다).
+   순서 = 화면 왼→오. 가운데(앞) = 창작자에게 도움 되는 편(복덕이 시리즈) — 왼쪽 문구의 증거라 한 편은 꼭 둔다(오너 2026-12-26). 양옆 = 지금 올리는 숏드라마 두 시리즈. */
 export const IG_REELS = [
+  { id: 'DhXZ_9iMcVW', url: 'https://www.instagram.com/willyounameit/reel/DhXZ_9iMcVW/', alt: { ko: '인스타 릴: 초능력 구독 사회 5화, 수상한 무료 검진', en: 'Instagram reel: Superpower Subscription EP05, Suspicious free checkup' } },
   { id: 'De1IZ37uy4X', url: 'https://www.instagram.com/willyounameit/reel/De1IZ37uy4X/', alt: { ko: '인스타 릴: 메멘토로 보는 구조 짜기', en: 'Instagram reel: building structure, with Memento' } },
-  { id: 'De6dKj8uy8U', url: 'https://www.instagram.com/willyounameit/reel/De6dKj8uy8U/', alt: { ko: '인스타 릴: Pattern Lab 소개', en: 'Instagram reel: Pattern Lab' } },
-  { id: 'DewOVCCOikZ', url: 'https://www.instagram.com/willyounameit/reel/DewOVCCOikZ/', alt: { ko: '인스타 릴: 긴장감 만드는 법', en: 'Instagram reel: how to build suspense' } },
+  { id: 'Dg4v0DWuGgF', url: 'https://www.instagram.com/willyounameit/reel/Dg4v0DWuGgF/', alt: { ko: '인스타 릴: 어느날 눈앞에 카드가 나타났다 6화, 퇴사할게요', en: 'Instagram reel: Either way EP06' } },
 ] as const;
 
 /* ════ You Name It PR Plugin (`/pr` · `/ko/pr`) — prices, dates, links and the feature list, in one place ════════════

@@ -15,7 +15,9 @@
   --disp:var(--font-gsf),system-ui,sans-serif;
   --disp-fvs:'ROND' 100,'wdth' 112,'wght' 800;
   --disp-w:800;
-  --paper:#1f9be3; --red:#e50437; --black:#0b0b0b; --white:#f6f4ee; --cream:#efe7d6; --typeink:#14226e;
+  --paper:#1f9be3; --red:#eb061c; --black:#0b0b0b; --white:#f6f4ee; --cream:#efe7d6; --typeink:#14226e;
+  /* --red = 화면용 빨강. 하우스 잉크 #e50437 은 파란 종이 옆에서 체리색으로 가라앉아 보여서, 툴 카드 그림(LAYER)의 화면 색에 맞췄다
+     (팀 피드백 2026-12-26 · 흰 글자 대비 4.6:1). 인쇄·영상의 하우스 잉크 값은 그대로다. */
   /* --typeink = 타자기 잉크. 구 #2447b5 는 파란 종이 위 2.59:1 → #14226e(4.62:1) — 오너 2026-09-30 polish 판정. */
   /* --muted = 파란 종이 위 작은 글자의 바닥. 구 #0e4a66 은 3.13:1 이었다(2026-09-30 polish 대비 감사) —
      globals `--text-secondary` 와 같은 값(4.64:1). 🔴 파란 종이 위 글자를 `opacity` 로 흐리게 하지 마라 — 흐림은 이 색 하나로. */

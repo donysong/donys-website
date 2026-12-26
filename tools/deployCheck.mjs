@@ -216,7 +216,7 @@ for (const p of pages) {
   else if (prod && !fail.some((f) => f.startsWith('[assethost]'))) ok.push('[assethost] 프로덕션 빌드 — `_next/static` · `public/` 그림·영상이 자산 호스트에서 온다');
 }
 
-/* ── 툴 영상 ── `/ae` 첫 화면 3편 + 01 판 3편(`components/site4/ae/ToolClip.tsx`). 🔴 영상 파일은 R2 `dl.younameit.works` 에만 둔다(공개 repo).
+/* ── 툴 영상 ── `/ae` 01 판 6편(`components/site4/ae/ToolClip.tsx`). 🔴 영상 파일은 R2 `dl.younameit.works` 에만 둔다(공개 repo).
    정적 HTML 엔 포스터만 있어서(영상은 JS 가 붙은 뒤) 포스터 수와 소스의 `CLIP_SRC` 를 본다. 네트워크는 안 탄다. */
 {
   for (const r of ['/ae.html', '/ko/ae.html']) {

@@ -60,10 +60,12 @@ const AE: Dict = {
     'ae.meta.chat': 'Chat needs your own AI plan',
 
     /* ── 01 결과 영상 ── */
-    'ae.show.h': 'See it in action',
-    'ae.show.fit-precomps': 'Matches precomps of different lengths to the current comp, all at once.',
-    'ae.show.depth-focus': 'Adds depth-of-field blur to your footage. Move the point and the focus follows.',
-    'ae.show.start-marker': 'Drag the marker and the precomp starts playing from there.',
+    'ae.show.sequence-layers': 'Offset layers by a set number of frames.',
+    'ae.show.depth-wash': 'Add a depth transition on a cut.',
+    'ae.show.pattern-lab': 'Turn footage into dot, hatch or ASCII patterns.',
+    'ae.show.fit-precomps': 'Match precomp lengths without opening them.',
+    'ae.show.depth-focus': 'Add depth of field and move the focus.',
+    'ae.show.start-marker': 'Drag a marker to set where a precomp starts.',
     'ae.clip.sequence-layers': 'Sequence Layers: three stacked layer bars line up one after another when you press Apply',
     'ae.clip.fit-precomps': 'Fit Precomps: three bars of different lengths stretch to the full timeline in one click',
     'ae.clip.start-marker': 'Start Marker: dragging the marker moves the point where the layers start',
@@ -87,8 +89,8 @@ const AE: Dict = {
     'ae.f1.cap': 'The Chat panel. Unless you turn on trust mode, it asks before every change to your comp.',
     /* 🔴 쉼표 뒤에서 끊는다(2026-09-28 재인) — 쉼표 앞뒤가 한 줄에 섞여 접히면 `SAY IT, IT LANDS ON / LAYERS` 가 된다.
        국문 표제는 쉼표가 없어 그대로 둔다. */
-    'ae.f1.h': 'Just ask Chat',
-    'ae.f1.p1': 'Type “stagger the title letters by two frames, soft overshoot” and the keyframes go into your comp. Don’t like it? Go back to a checkpoint. Install Claude Code or Codex on your computer and sign in with your own account.',
+    'ae.f1.h': 'Describe it, get keyframes',
+    'ae.f1.p1': 'Type “offset the title letters by 2 frames, soft overshoot” and the keyframes go into your comp. Don’t like it? Go back to a checkpoint. Install Claude Code or Codex on your computer and sign in with your own account.',
     'ae.f1.p2': 'It runs on <b>Claude Code</b> or <b>Codex</b>, installed on your computer and signed in with <b>your own plan</b>. The panel walks you through installing and signing in. We don’t sell tokens.',
     'ae.f1.li': [
       '<b>Reads</b> the comp you are in before it changes anything',
@@ -100,7 +102,7 @@ const AE: Dict = {
     /* 판 = 실제 Toolbox 클립(v2.7.1 · 16:9) — 버튼 셋에 차례로 올린다. 툴 이름은 패널 정본이라 국문에서도 영문. */
     'ae.f2.alt': 'Toolbox panel, with a preview playing on the hovered button',
     'ae.f2.cap': 'The Toolbox panel. Overshoot and Sequence Layers are playing here.',
-    'ae.f2.h': '{scripts} tools, on buttons',
+    'ae.f2.h': '{scripts} tools for keyframes, layers, precomps and shapes',
     'ae.f2.p1': 'Press a button to center an anchor or clean up keyframes. Not sure what a tool does? Hover over it and a preview plays on the button.',
     'ae.f2.p2': 'The preview on each button is <b>16 frames rendered in real AE</b>, so you see what comes out <b>before you press</b>. Settings you have dialed in freeze into <b>your own button</b>.',
     'ae.f2.li': [
@@ -114,7 +116,7 @@ const AE: Dict = {
     'ae.hook3.p': 'Pick a layout and each cell gets a shape or precomp layer, with its own entrance animation.',
     'ae.hook4.p': 'Adds markers to match your audio, at onsets (like bass hits) or on the tempo. No more tapping them in by hand.',
     'ae.hook5.p': 'Types Korean in order, ㅎ → 하 → 한, with a blinking cursor. Typing presets made for Latin text can’t do this.',
-    'ae.hook6.p': 'Dots, hatch, checker, halftone, truchet, concentric, ASCII and grain: eight in all. Shape them with sliders and bake to vector or PNG. Feed in a layer and the pattern density follows its brightness.',
+    'ae.hook6.p': '12 patterns, from dots, hatch, halftone and ASCII to brush styles like watercolor and crayon. Shape them with sliders and bake to vector or PNG. Feed in a layer and the pattern density follows its brightness.',
     'ae.docs.txt': 'See how to use the other {rest} tools in the Docs.',
     'ae.docs.btn': 'See all {scripts} tools',
 
@@ -133,8 +135,8 @@ const AE: Dict = {
 
     'ae.f4.alt': 'Curves panel, the bezier easing editor',
     'ae.f4.cap': 'The Curves panel. Read gets the easing from AE, Apply puts it on your keyframes.',
-    'ae.f4.h': 'Copy and paste easing',
-    'ae.f4.p1': 'Read the easing from a keyframe you like and paste it onto others. To shape your own, drag the handles or type numbers. Expressions have their own panel, and edits there apply after 0.6 seconds.',
+    'ae.f4.h': 'Copy and paste keyframe easing',
+    'ae.f4.p1': 'Read the easing from one keyframe and apply it to others. To shape your own, drag the handles or type numbers. Expressions have their own panel, and edits there apply after 0.6 seconds.',
     'ae.f4.p2': 'Edit an expression and it <b>applies itself 0.6 seconds later</b>, so there is no toggling back and forth to check.',
     'ae.f4.li': [
       '<b>{curves}</b> easing curves · save your own',
@@ -297,10 +299,12 @@ const AE: Dict = {
     'ae.meta.chat': 'Chat은 본인 AI 구독 필요',
 
     /* ── 01 결과 영상 ── */
-    'ae.show.h': '영상으로 먼저 보세요',
-    'ae.show.fit-precomps': '길이가 제각각인 프리컴프를 지금 컴프 길이에 한 번에 맞춰요.',
-    'ae.show.depth-focus': '영상에 심도 블러를 넣어요. 포인트를 옮기면 초점도 따라가요.',
-    'ae.show.start-marker': '마커를 옮기면 프리컴프가 그 지점부터 재생돼요.',
+    'ae.show.sequence-layers': '레이어를 몇 프레임씩 밀어 배치하세요.',
+    'ae.show.depth-wash': '컷에 뎁스 트랜지션을 넣으세요.',
+    'ae.show.pattern-lab': '영상을 도트, 해치, 아스키 패턴으로 바꾸세요.',
+    'ae.show.fit-precomps': '프리컴프를 열지 않고 길이를 맞추세요.',
+    'ae.show.depth-focus': '영상에 아웃포커싱을 넣고 초점을 옮기세요.',
+    'ae.show.start-marker': '마커를 끌어 프리컴프 시작점을 옮기세요.',
     'ae.clip.sequence-layers': 'Sequence Layers 영상. 적용을 누르면 겹쳐 있던 레이어 막대 셋이 차례로 늘어서요',
     'ae.clip.fit-precomps': 'Fit Precomps 영상. 길이가 다른 막대 셋이 클릭 한 번에 타임라인 끝까지 맞춰져요',
     'ae.clip.start-marker': 'Start Marker 영상. 마커를 끌면 레이어가 시작하는 지점이 따라 움직여요',
@@ -322,8 +326,8 @@ const AE: Dict = {
 
     'ae.f1.alt': 'Chat 패널 화면. 모델 선택, 신뢰 모드, 검사 버튼이 보여요',
     'ae.f1.cap': 'Chat 패널. 신뢰 모드를 켜지 않으면 컴프를 바꾸기 전에 매번 물어봐요.',
-    'ae.f1.h': 'Chat에 말로 시키세요',
-    'ae.f1.p1': '“타이틀 글자 두 프레임씩 엇갈리게, 오버슈트 살짝”이라고 쓰면 컴프에 키프레임이 들어가요. 마음에 안 들면 체크포인트로 되돌릴 수 있어요. 내 컴퓨터에 Claude Code나 Codex를 설치하고 본인 계정으로 로그인해서 써요.',
+    'ae.f1.h': '말로 설명하면 키프레임으로',
+    'ae.f1.p1': '“타이틀 글자 2프레임씩 밀고, 오버슈트 살짝”이라고 쓰면 컴프에 키프레임이 들어가요. 마음에 안 들면 체크포인트로 되돌릴 수 있어요. 내 컴퓨터에 Claude Code나 Codex를 설치하고 본인 계정으로 로그인해서 써요.',
     'ae.f1.p2': '내 컴퓨터에 설치하고 <b>본인 구독</b>으로 로그인한 <b>Claude Code</b>나 <b>Codex</b>로 돌아가요. 설치와 로그인은 패널이 차근차근 알려 줘요. 우리는 토큰을 팔지 않아요.',
     'ae.f1.li': [
       '바꾸기 전에 지금 컴프부터 <b>읽어요</b>',
@@ -334,7 +338,7 @@ const AE: Dict = {
     /* 판 = 실제 Toolbox 클립(v2.7.1 · 16:9) — 버튼 셋에 차례로 올린다. 툴 이름은 패널 정본이라 국문에서도 영문. */
     'ae.f2.alt': 'Toolbox 패널 화면. 버튼에 올리면 그 위에서 미리보기가 돌아요',
     'ae.f2.cap': 'Toolbox 패널. 지금 재생되는 건 Overshoot와 Sequence Layers예요.',
-    'ae.f2.h': '버튼으로 쓰는 툴 {scripts}개',
+    'ae.f2.h': '키프레임, 레이어, 프리컴프, 셰이프 툴 {scripts}개',
     'ae.f2.p1': '앵커를 가운데로 옮기거나 키프레임을 정리할 때 버튼만 누르세요. 뭐 하는 툴인지 모르겠으면 마우스를 올려 보세요. 버튼에서 미리보기가 재생돼요.',
     'ae.f2.p2': '버튼 위 미리보기는 <b>실제 AE에서 렌더한 16프레임</b>이라, <b>누르기 전에</b> 뭐가 나올지 보여요. 한 번 맞춘 설정은 굳혀서 <b>내 버튼</b>으로 만들어요.',
     'ae.f2.li': [
@@ -348,7 +352,7 @@ const AE: Dict = {
     'ae.hook3.p': '배치 패턴을 고르면 칸마다 셰이프나 프리컴프 레이어가 깔려요. 등장 애니메이션은 칸마다 따로 붙어요.',
     'ae.hook4.p': '오디오에 맞춰 마커를 찍어요. 베이스가 치는 지점(온셋)이나 템포에 맞출 수 있어요. 파형 보면서 손으로 안 찍어도 돼요.',
     'ae.hook5.p': '한글을 ㅎ → 하 → 한 순서로 쳐요. 깜빡이는 커서도 같이 들어가요. 영문용 타이핑 프리셋으로는 이게 안 돼요.',
-    'ae.hook6.p': '도트, 해치, 체커, 하프톤, 트뤼셰, 동심원, 아스키, 그레인까지 8종이에요. 슬라이더로 모양을 잡고 벡터나 PNG로 구워요. 레이어를 넣으면 그 밝기에 맞춰 패턴 농도가 바뀌어요.',
+    'ae.hook6.p': '도트, 해치, 하프톤, 아스키부터 수채, 크레용 같은 붓 패턴까지 12종이에요. 슬라이더로 모양을 잡고 벡터나 PNG로 구워요. 레이어를 넣으면 그 밝기에 맞춰 패턴 농도가 바뀌어요.',
     'ae.docs.txt': '나머지 {rest}개 툴의 사용법은 Docs에 있어요.',
     'ae.docs.btn': '툴 {scripts}종 전부 보기',
 
@@ -367,8 +371,8 @@ const AE: Dict = {
     'ae.f4.alt': 'Curves 패널의 베지어 이징 에디터',
     /* v2.7.1 부터 국문 Curves 버튼이 한글이다(`읽기`·`적용` — 구 v2.6.0 컷은 영문이었다). 판과 같은 말을 쓴다. */
     'ae.f4.cap': 'Curves 패널. ‘읽기’로 AE에서 이징을 가져오고 ‘적용’으로 넣어요.',
-    'ae.f4.h': '이징 복사해서 붙이기',
-    'ae.f4.p1': '마음에 드는 키프레임에서 이징을 읽어 다른 키프레임에 붙일 수 있어요. 직접 잡을 때는 핸들을 끌거나 숫자를 넣어요. 익스프레션은 Expressions 패널에서 고치면 0.6초 뒤에 적용돼요.',
+    'ae.f4.h': '키프레임 이징 복사·붙여넣기',
+    'ae.f4.p1': '키프레임에서 이징을 읽어 다른 키프레임에 적용하세요. 직접 잡을 때는 핸들을 끌거나 숫자를 넣어요. 익스프레션은 Expressions 패널에서 고치면 0.6초 뒤에 적용돼요.',
     'ae.f4.p2': '익스프레션은 고치면 <b>0.6초 뒤에 알아서 적용</b>돼요. 껐다 켜며 확인할 필요가 없어요.',
     'ae.f4.li': [
       '이징 커브 <b>{curves}</b> · 내 커브 저장',

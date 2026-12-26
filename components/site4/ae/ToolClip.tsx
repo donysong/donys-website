@@ -1,6 +1,6 @@
 'use client';
-/* 툴 영상 — 팀이 만든 세로 영상 6편(2026-12-24 · 원본 2160×3840)을 한 바퀴만 잘라 720×1280 으로 줄인 것. 첫 화면 3편 + 01 판 3편, 한 편은 한 번만 쓴다.
-   🔴 툴마다 `무료`/`Pro` 를 붙인다 — 첫 화면의 버튼이 "무료로 받기" 라서, 딱지가 없으면 Pro 툴도 무료로 읽힌다. 등급은 `PRO_TOOLS` 가 정한다(손으로 안 쓴다).
+/* 툴 영상 — 팀이 만든 세로 영상 6편(2026-12-24 · 원본 2160×3840)을 한 바퀴만 잘라 720×1280 으로 줄인 것. 전부 `/ae` 01 판에 있고 한 편은 한 번만 쓴다.
+   🔴 툴마다 `무료`/`Pro` 를 붙인다 — 바로 위 첫 화면의 버튼이 "무료로 받기" 라서, 딱지가 없으면 Pro 툴도 무료로 읽힌다. 등급은 `PRO_TOOLS` 가 정한다(손으로 안 쓴다).
    재생 = 화면에 들어올 때만(`PanelClip` 과 같은 계약) · 모션 줄이기 = 첫 프레임 그림만. */
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '@/components/site3p/lang';
@@ -21,7 +21,7 @@ export type ToolClipId = keyof typeof TOOL_CLIPS;
 /** 🔴 영상 자리 = R2. repo 가 공개라 영상을 커밋하지 않는다(`deployCheck [clips]`). 영상을 바꾸면 새 폴더 이름으로 올린다 — 같은 이름은 1년 캐시된다. */
 const CLIP_SRC = 'https://dl.younameit.works/site/tool-clips-2026-12';
 
-export default function ToolClip({ id, text }: { id: ToolClipId; text?: string }) {
+export default function ToolClip({ id, text }: { id: ToolClipId; text: string }) {
   const { t } = useT();
   const { tool, name } = TOOL_CLIPS[id];
   const pro = PRO_TOOLS.some((p) => p.id === tool);
@@ -51,7 +51,7 @@ export default function ToolClip({ id, text }: { id: ToolClipId; text?: string }
       </div>
       <figcaption>
         <span className="tclip-n"><b lang="en">{name}</b><i className={pro ? 'pro' : undefined}>{t(pro ? 'ae.price.pro.l' : 'ae.price.free.l')}</i></span>
-        {text ? <span className="tclip-t">{text}</span> : null}
+        <span className="tclip-t">{text}</span>
       </figcaption>
     </figure>
   );

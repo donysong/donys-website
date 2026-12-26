@@ -1,13 +1,13 @@
 'use client';
-/* 제품 히어로 — 워드마크 → 약속문 → 호스트·버전 → 툴 영상 3편 + 양옆 원 2개.
+/* 제품 히어로 — 워드마크 → 약속문 → 호스트·버전 → 브랜드 영상 + 양옆 원 2개.
    빨간 원 = **무료로 받기** → 이메일 폼(`#free`) · 오른쪽 원 = Pro 결제(오너 2026-12-23 D2 — 첫 버튼은 무료). 이미 산 사람은 그 밑 링크로 Docs 설치 안내에 간다.
-   가운데 = 팀이 만든 툴 영상(오너 2026-12-24). 무료 툴이 맨 앞이다 — 빨간 원과 같은 말을 해야 한다. 브랜드 영상(`home/Film.tsx`)은 홈 01 판과 이 페이지 02 판에 있다.
+   가운데 = 브랜드 영상(`home/Film.tsx`, 팀 피드백 2026-12-26 — 첫 화면은 브랜드 영상, 툴 영상 6편은 전부 아래 01 판).
    🔴 약속문은 락업 **아래**다(2026-09-26). */
 import { useT } from '@/components/site3p/lang';
 import { Plate3 } from '@/components/site3p/Plate3';
 import { useHref } from '@/components/site4/Shell';
 import { CHECKOUT_URL, PRICE } from '@/lib/product';
-import ToolClip from './ToolClip';
+import Film from '../home/Film';
 
 export default function Hero() {
   const { t } = useT();
@@ -30,11 +30,7 @@ export default function Hero() {
           <a className="undercirc" href="#specs" data-cur>{t('ae.hero.specs')}</a>
         </div>
 
-        <div className="demo tclips">
-          <ToolClip id="sequence-layers" />
-          <ToolClip id="depth-wash" />
-          <ToolClip id="pattern-lab" />
-        </div>
+        <div className="demo"><Film /></div>
 
         <div className="side">
           <a className="circ line" href={CHECKOUT_URL} data-cur>

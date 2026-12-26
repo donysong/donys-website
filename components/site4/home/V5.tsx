@@ -248,7 +248,7 @@ export function Films() {
             {IG_REELS.map((r) => (
               <li key={r.id}>
                 <a href={r.url} target="_blank" rel="noopener noreferrer" data-cur>
-                  <img src={asset(`/riso/ig/${r.id}.webp`)} alt={r.alt[lang]} width={540} height={960} loading="lazy" decoding="async" />
+                  <img src={asset(`/riso/ig/${r.id}.webp`)} alt={r.alt[lang]} width={360} height={640} loading="lazy" decoding="async" />
                   <span className="v5-reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 5v14l11-7z" /></svg></span>
                 </a>
               </li>
