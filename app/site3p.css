@@ -152,9 +152,9 @@
 .p3 .sweep>*:nth-child(2) {transition-delay:var(--t-nudge)} .sweep>*:nth-child(3){transition-delay:calc(var(--t-nudge)*2)} .sweep>*:nth-child(4){transition-delay:calc(var(--t-nudge)*3)} .sweep>*:nth-child(5){transition-delay:calc(var(--t-nudge)*4)} .sweep>*:nth-child(6){transition-delay:calc(var(--t-nudge)*5)}
 
 /* ═══ 월에서 뽑은 컴포넌트 ═══════════════════════════════════ */
-/* 크림 종이 */
-.p3 .sheet {position:relative;background:var(--cream);color:var(--black);isolation:isolate;box-shadow:calc(var(--rx)*var(--m,1)) calc(var(--ry)*var(--m,1)) 0 var(--black);rotate:var(--r,0deg)}
-.p3 .sheet::after {content:'';position:absolute;inset:0;background:url(/riso/paper-field.webp) center/620px repeat;opacity:.2;mix-blend-mode:multiply;filter:invert(1) contrast(1.05);pointer-events:none;z-index:-1}
+/* 읽는 상자 — `/ae` 새로 들어온 것 카드(`.v5-rel-card`)와 같은 흰 종이 · 괘선 · 결 없음(재인 2026-12-26 "누르기 전후 박스 컬러가 다른데 통일하면") */
+.p3 .sheet {position:relative;background:var(--white);color:var(--black);border:1.5px solid var(--black);border-radius:var(--r-card);isolation:isolate;box-shadow:calc(var(--rx)*var(--m,1)) calc(var(--ry)*var(--m,1)) 0 var(--black);rotate:var(--r,0deg)}
+.p3 .sheet::after {content:none}
 /* 모눈 종이 */
 .p3 .gridp {background-color:var(--cream);background-image:repeating-linear-gradient(0deg,rgba(31,155,227,.32) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(31,155,227,.32) 0 1px,transparent 1px 22px);background-position:0 0}
 /* 파란 테이프 — 모서리에 붙는다 */

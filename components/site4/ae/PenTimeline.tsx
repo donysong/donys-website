@@ -4,7 +4,7 @@
    - 레이아웃: 블록(`.feat`) = 크림 카드(폭 56%)가 좌·우로 번갈아 앉는다(site4.css). 빈 반대쪽 = 줄기가 지나는 자리.
    - 줄기 = 판 위 점들(맨 위 가운데 → 각 카드의 빈 쪽 한가운데 → 맨 아래 가운데)을 잇는 Catmull-Rom 곡선. 굵기 = 판 폭의 22%.
      카드와 카드 사이에서 대각선으로 카드 밑을 건너간다. 밀린 흰 판은 2026-12-26 에 뺐다.
-   - 띠 = 플러그인 Brush Stroke 수채로 구운 그림을 이 길을 따라 휘어 붙인 캔버스(`washBand.ts`). 가장자리는 초당 4번 흔들린다.
+   - 띠 = 플러그인 Brush Stroke 크레용으로 구운 그림을 이 길을 따라 휘어 붙인 캔버스(`brushBand.ts`). 가장자리는 초당 4번 흔들린다.
      화면에 보일 때만 돈다. 줄인 모션 = 멈춰 있다.
    - 그 빈 쪽 한가운데에 돌이 앉는다(Rive 캐릭터 자리 · 레퍼런스는 여기 캐릭터).
    - 그리는 양 = 스크롤 진행도 1/40 계단(포스터라이즈 — 하우스 모션). 1000px 미만 = 카드 한 줄 · 줄기 숨김. 줄인 모션 = 다 그려진 상태. */
@@ -12,7 +12,7 @@ import { asset } from '@/lib/asset';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BOIL_FPS, washBand } from './washBand';
+import { BOIL_FPS, brushBand } from './brushBand';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,7 +62,7 @@ export default function PenTimeline({ children }: { children: ReactNode }) {
   }, []);
 
   /* 그림은 판이 가까워질 때 한 번 받는다. 띠를 숨기는 폭(site4.css)에서는 받지 않는다 */
-  const [wash, setWash] = useState<HTMLImageElement | null>(null);
+  const [strip, setStrip] = useState<HTMLImageElement | null>(null);
   const wide = !!geo && geo.w > 0 && typeof window !== 'undefined' && !matchMedia('(max-width:999px)').matches;
   useEffect(() => {
     if (!wide || !wrap.current) return;
@@ -71,18 +71,18 @@ export default function PenTimeline({ children }: { children: ReactNode }) {
       io.disconnect();
       const img = new Image();
       img.crossOrigin = 'anonymous';   // 🔴 라이브에서 그림은 pages.dev 에서 온다(lib/asset.ts) — 없으면 WebGL 이 거부하고 페이지가 깨진다(2026-12-26 배포 직후 실제로 깨졌다)
-      img.onload = () => setWash(img);
-      img.src = asset('/riso/brush-wash.webp');
+      img.onload = () => setStrip(img);
+      img.src = asset('/riso/brush-crayon.webp');
     }, { rootMargin: '100% 0px' });
     io.observe(wrap.current);
     return () => io.disconnect();
   }, [wide]);
 
-  const band = useRef<ReturnType<typeof washBand>>(null);
+  const band = useRef<ReturnType<typeof brushBand>>(null);
   useEffect(() => {
     const el = wrap.current;
     if (!el || !geo || !wide) return;
-    if (wash && canvas.current && !band.current) band.current = washBand(canvas.current, wash);
+    if (strip && canvas.current && !band.current) band.current = brushBand(canvas.current, strip);
     band.current?.shape(geo.d, geo.w, geo.h, geo.sw);
     let seed = 0, p = -1;
     const draw = () => band.current?.draw(seed, p);
@@ -103,13 +103,13 @@ export default function PenTimeline({ children }: { children: ReactNode }) {
     });
     io.observe(el);
     return () => { st.kill(); io.disconnect(); clearInterval(timer); };
-  }, [geo, wide, wash]);
+  }, [geo, wide, strip]);
 
   return (
     <div className="v5-line-wrap" ref={wrap}>
       {geo ? (
         <div className="v5-pen" aria-hidden="true">
-          <canvas className="v5-pen-wash" ref={canvas} />
+          <canvas className="v5-pen-band" ref={canvas} />
           {geo.stations.map((p, i) => (
             <img key={i} className="v5-pen-stone" src={asset(`/riso/stones/${STONES[i % STONES.length]}.webp`)} alt=""
               style={{ left: p.x, top: p.y, ['--at' as string]: (p.y / geo.h).toFixed(3) }} />

@@ -1,8 +1,8 @@
-/* 빨간 띠 = 플러그인 **Brush Stroke 수채** 로 칠한 띠 (오너 2026-12-26 *"브러시 스트로크 수채화 로직대로 다시"*).
-   `public/riso/brush-wash.webp` = 플러그인의 수채 코드(`brushRibbon.ribbonWashPolygon` → `brushStroke` 의 wash 획 → 패치한 p5.brush)로 곧은 띠 네 장을 굽고
-   (반지름 200 · 스며들기 22/35 · 씨앗 2·6·7·4) 이음매 없이 이은 그림. 젖은 테두리 · 안료 고임 · 번짐이 전부 엔진이 낸 화소다.
+/* 빨간 띠 = 플러그인 **Brush Stroke 크레용** 으로 길게 칠한 띠 (오너 2026-12-26 — 수채를 하루 썼다가 *"크레용 길게로 가자"*. 후보 = 크레용 지그재그 · 목탄 · 마커).
+   `public/riso/brush-crayon.webp` = 플러그인의 붓 코드(`brushStroke.paintStrokeOps` → 패치한 p5.brush)로 크레용 획 17줄을 한 줄씩 구워 겹치고,
+   겹친 만큼 짙은 빨강으로 바꾼 뒤 이음매 없이 이은 그림. 알갱이와 농담이 전부 엔진이 낸 화소다.
    🔴 안료만 얹으면 파란 종이가 비쳐 자주색이 된다(오너 *"하우스 레드 아님"*) — 그래서 옅은 자리는 투명이 아니라 옅은 빨강으로 구웠다.
-   여기서는 그 그림을 줄기 길을 따라 휘어 붙인다. 그려진 데까지(`p`)만 보이고, 앞머리도 그림의 테두리로 둥글게 닫힌다.
+   여기서는 그 그림을 줄기 길을 따라 휘어 붙인다. 그려진 데까지(`p`)만 보이고, 앞머리도 그림의 가장자리로 둥글게 닫힌다.
    가장자리는 툴박스 Edge Boil 처럼 초당 4번 흔들린다(팀 피드백 2026-12-26).
    한계: 캔버스가 판 전체 높이다(최대 600만 화소로 줄인다), 판이 8000px 를 넘게 길어지면 화면 크기 캔버스를 옮겨 그리는 방식으로 바꾼다. */
 export const BOIL_FPS = 4;
@@ -21,7 +21,7 @@ void main(){ at = pos; S = seg; R = run; T = tan; gl_Position = vec4(pos.x / siz
 const FRAG = `#version 300 es
 precision highp float;
 in vec2 at; flat in vec4 S; flat in vec4 R; flat in vec4 T; out vec4 ink;
-uniform sampler2D wash; uniform float r, front, seed;
+uniform sampler2D strip; uniform float r, front, seed;
 uniform vec4 tip;           // 붓이 지금 있는 자리 xy · 나아가는 방향 xy
 float h(vec2 p){ p = fract(p * vec2(.1031, .1030) + seed * .137); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13) * 2. - 1.; }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -40,11 +40,10 @@ void main(){
   d += rough * smoothstep(.55, .95, d);
   if (d > ${REACH.toFixed(2)}) discard;
   float u = s / (r * ${LOOP.toFixed(1)}), side = smoothstep(-.1, .1, v / r), k = ${(1 / (REACH * 2)).toFixed(4)};
-  vec4 c = mix(texture(wash, vec2(u, .5 - wide * k)), texture(wash, vec2(u, .5 + wide * k)), side);
-  float a = mix(texture(wash, vec2(u, .5 - d * k)).a, texture(wash, vec2(u, .5 + d * k)).a, side);
+  vec4 c = mix(texture(strip, vec2(u, .5 - wide * k)), texture(strip, vec2(u, .5 + wide * k)), side);
+  float a = mix(texture(strip, vec2(u, .5 - d * k)).a, texture(strip, vec2(u, .5 + d * k)).a, side);
   if (a < .01) discard;
   vec3 rgb = c.rgb / max(c.a, .01);
-  rgb = mix(rgb, vec3(.667, 0., .07), smoothstep(0., .12, d - wide) * smoothstep(.9, 1., d) * .6);   // 둥근 끝에도 젖은 테두리
   ink = vec4(rgb * a, a);
   gl_FragDepth = d / ${REACH.toFixed(2)};
 }`;
@@ -72,7 +71,7 @@ function mesh(d: string, r: number) {
 }
 
 /** WebGL2 가 없으면 `null` — 띠는 장식이라 그때는 그냥 비운다 */
-export function washBand(canvas: HTMLCanvasElement, img: HTMLImageElement) {
+export function brushBand(canvas: HTMLCanvasElement, img: HTMLImageElement) {
   const gl = canvas.getContext('webgl2', { depth: true, antialias: false });
   if (!gl) return null;
   const prog = gl.createProgram()!;
