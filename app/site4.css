@@ -278,7 +278,7 @@
 
 /* ═══ Docs 페이지 ═══════════════════════════════════════════ */
 .p3 .toc {position:sticky;top:78px;z-index:30;display:flex;gap:6px;flex-wrap:wrap;padding:12px var(--pad) 14px;
-  background:var(--paper);border-bottom:1.5px solid var(--black)}
+  background:var(--paper-bg);border-bottom:1.5px solid var(--black)}
 /* ↑ 네비(sticky 0) + 목차 칩(sticky 78) = 한 머리 — 둘 다 불투명이다. 구판 칩 판은 .9 알파라 뒤로 본문(패널 목업 · 툴 카드)이
    비쳤다(2026-09-30 오너). 네비 쪽 처방은 site3p.css `.p3 nav` 주석. */
 .p3 .toc a {padding:7px 13px;border:1.5px solid var(--black);border-radius:6px;font-size:13px;font-weight:700;
@@ -1035,7 +1035,7 @@
   margin-top:calc(var(--r-panel) * -1);padding-top:var(--r-panel);
   border-radius:var(--r-panel) var(--r-panel) 0 0;
   box-shadow:var(--rx) var(--ry) 0 var(--white)}
-.p3.p4:is([data-page="home"],[data-page="ae"],[data-page="docs"],[data-page="pr"]) > section:not(.onnote) {background:var(--paper)}
+.p3.p4:is([data-page="home"],[data-page="ae"],[data-page="docs"],[data-page="pr"]) > section:not(.onnote) {background:var(--paper-bg)}
 /* 푸터 = 마지막 판(검정). 결(`::before`)이 둥근 모서리 밖으로 새지 않게 자르고, 위 여백은 안 더한다 — 줄무늬 띠(`.band`)가
    판 윗변에 붙어 있어야 한다(더하면 둥근 검정 띠 밑으로 줄무늬가 50px 밀려 두 겹으로 읽혔다). P7(전체 화면 판)은 뒤 단계. */
 .p3.p4:is([data-page="home"],[data-page="ae"],[data-page="docs"],[data-page="pr"]) > footer {overflow:clip;margin-top:calc(var(--r-panel) * -1);padding-top:0}
@@ -1238,7 +1238,7 @@
 
 /* 줄기(PenTimeline.tsx) — 판 폭 22% 굵기의 빨간 띠가 03 기능 판을 S 로 휘감고, 크림 카드(폭 56%)가 그 위에 좌·우로 번갈아 앉는다.
    🔴 2026-10-26 오너 *"레퍼런스처럼 커다란 줄기 — 페이지의 중심, 레이아웃의 기준"*. 구 가운데 14px 펜 선(같은 날 시안)을 버렸다.
-   띠 = 빨간 잉크 한 장 · `--p`(1/40 계단)만큼 그려진다 · 가장자리가 툴박스 Edge Boil 처럼 초당 4번 다시 그려진다(PenTimeline.tsx).
+   띠 = 플러그인 Brush Stroke 수채로 구운 그림(washBand.ts) · `--p`(1/40 계단)만큼 그려진다 · 가장자리가 초당 4번 흔들린다.
    카드 = 흰 종이 + 1.5px 괘선. 🔴 띠 뒤 흰 판과 카드 뒤 검정 밑판은 뺐다(팀 피드백 2026-12-26 *"블랙 화이트 뒤에 있는 건 빼자"*). 1000px 미만 = 구 한 줄 배치 · 띠 숨김. */
 .p3.p4 .v5-line-wrap {position:relative}
 .p3.p4 .v5-line-wrap > .feat {position:relative;z-index:1}
@@ -1251,10 +1251,7 @@
   .p3.p4 .v5-line-wrap > .feat p {max-width:52ch}
 }
 .p3.p4 .v5-pen {position:absolute;inset:0;pointer-events:none;z-index:0}
-.p3.p4 .v5-pen-svg {position:absolute;left:0;top:0;overflow:visible}   /* 알갱이 마스크 없음 — 구멍으로 파란 종이가 비쳐 분홍으로 떴다(하우스 레드 #e50437 이 안 나왔다). 결은 종이 위 공통 grain 이 준다 */
-.p3.p4 .v5-pen-ink {fill:none;stroke-width:var(--sw,240px);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p, 1))}
-.p3.p4 .v5-pen-edge {fill:var(--red)}
-.p3.p4 .v5-pen-ink {stroke:var(--red)}   /* 빨강 그대로 — multiply 를 걸면 파란 종이와 곱해져 자주색으로 탁해졌다(2026-10-26 오너 *"하우스 레드 아님"*) */
+.p3.p4 .v5-pen-wash {position:absolute;inset:0;width:100%;height:100%}
 .p3.p4 .v5-pen-stone {position:absolute;width:clamp(120px,12vw,190px);height:auto;translate:-50% -50%;rotate:-8deg;z-index:2;
   scale:clamp(0, (var(--p, 1) - var(--at)) * 30, 1);transform-origin:50% 70%;filter:drop-shadow(var(--rx) var(--ry) 0 var(--black))}
 .p3.p4 .v5-pen-stone:nth-of-type(even) {rotate:7deg}
@@ -1295,10 +1292,9 @@
 .p3[data-lang="ko"] .pl:not(:lang(en))>span {-webkit-text-stroke:0}
 
 /* ── 검정 표제 판 (2026-10-26 오너 *"헤드라인을 레드 말고 블랙으로 — 배경 틀어짐은 흰색이랑 붉은색 섞어서 유지"*) ──
-   잉크 = 검정(결·알갱이 마스크 그대로). 판 세 장의 역할을 바꾼다: `.ko` = 좌상단으로 밀린 흰 판(그대로) · `.rim` = 종이 바닥 →
+   잉크 = 민무늬 검정. 판 세 장의 역할을 바꾼다: `.ko` = 좌상단으로 밀린 흰 판(그대로) · `.rim` = 종이 바닥 →
    우하단 빨간 판(시안) → A/B 비교 뒤 **뺐다**. 남은 어긋남 = 흰 판 하나. */
-.p3.p4 .pl .ink {background:url(/riso/ink-roller.png) 0 0/300px,url(/riso/grain-mid.png) 0 0/256px,var(--black);
-  background-blend-mode:multiply,soft-light;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke-color:var(--black)}
+.p3.p4 .pl .ink {color:var(--black)}
 .p3.p4 .pl .rim {visibility:hidden}   /* A안 확정(2026-10-26 오너 *"A로 일단 가고"*) — 빨간 판 뺌 · 검정 잉크 + 좌상단 흰 판만. 검정은 곱할 바닥이 필요 없다 */
 
 /* ── 판(시트) 간격 = 한 규칙 (2026-10-26 오너 *"섹션 간격이 좁아 답답 · 파랑/모눈 교차 시점이 좁았다 넓었다 규칙이 없다"*) ──
@@ -1349,10 +1345,7 @@
 /* ── 빨간 판 예외 = /ae 표지 "AE PLUGIN" + 홈 표지 "You Name It." + 홈 제품 행 "AE Plugin" + 홈 무료 판 "카드 없이, 지금 바로." + 가격 숫자($0 · $49.99) (2026-10-26 오너 *"제일 위랑 여기 가격 이 두 개만 기존 레드로 — 화이트, 블랙 어긋남"*) ──
    나머지 표제는 검정 판(A안) 그대로. 이 둘은 옛 빨간 판 규칙(site3p.css `.pl` 블록)으로 되돌린다:
    빨간 잉크 + 좌상단 흰 판 + 종이에 곱해진 짙은 테(`.rim` = 그 판이 앉은 종이색 바닥, 오른쪽 아래로 검게 읽힌다). */
-.p3.p4 :is(.phero h1 .pl, .hero.p1 h1 .pl, #price .pl.big, .row .row-name .pl, .v5-free .pl) .ink {background:var(--red);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke-color:var(--red);
-  -webkit-mask:none;mask:none}
-/* ↑ 🔴 빨간 판엔 롤러 얼룩 · 알갱이 구멍을 넣지 않는다 (팀 피드백 2026-12-26 *"체리색처럼 톤 다운되어 보인다 — LAYER 카드 정도로 쨍하게"*).
-   실측: 얼룩을 곱하고 구멍으로 흰 판이 비쳐 화면 색이 (223,46,88) 로 떴다. 기준 카드는 (236,2,17). 결은 화면 전체를 덮는 종이 결이 준다. */
+.p3.p4 :is(.phero h1 .pl, .hero.p1 h1 .pl, #price .pl.big, .row .row-name .pl, .v5-free .pl) .ink {color:var(--red)}
 .p3.p4 :is(.phero h1 .pl, .hero.p1 h1 .pl, #price .pl.big, .row .row-name .pl, .v5-free .pl) .ko {color:#fff}   /* 곱하기 바닥 — 크림빛 흰색이면 빨강이 한 단 어두워진다 */
 .p3.p4 :is(.phero h1 .pl, .hero.p1 h1 .pl, #price .pl.big, .row .row-name .pl, .v5-free .pl) .rim {visibility:visible}
 

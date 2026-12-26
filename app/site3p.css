@@ -15,6 +15,7 @@
   --disp:var(--font-gsf),system-ui,sans-serif;
   --disp-fvs:'ROND' 100,'wdth' 112,'wght' 800;
   --disp-w:800;
+  --paper-bg:url(/riso/paper-grain.png) 0 0/256px repeat #1f9be3;
   --paper:#1f9be3; --red:#eb061c; --black:#0b0b0b; --white:#f6f4ee; --cream:#efe7d6; --typeink:#14226e;
   /* --red = 화면용 빨강. 하우스 잉크 #e50437 은 파란 종이 옆에서 체리색으로 가라앉아 보여서, 툴 카드 그림(LAYER)의 화면 색에 맞췄다
      (팀 피드백 2026-12-26 · 흰 글자 대비 4.6:1). 인쇄·영상의 하우스 잉크 값은 그대로다. */
@@ -77,7 +78,7 @@
 }
 .p3 * {box-sizing:border-box}
 .p3 {scroll-behavior:smooth}
-.p3, .p3 {background:var(--paper)}
+.p3 {background:var(--paper-bg)}
 .p3 {margin:0;color:var(--text);font-family:var(--font);font-variation-settings:'ROND' 100,'wdth' 100;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;cursor:none}
 /* 🔴 `overflow-x` 는 `clip` 이다, `hidden` 이 아니라 (2026-09-26). `hidden` 은 `overflow-y` 를 `auto` 로 끌어올려
    `.p3` 를 스크롤 컨테이너로 만든다 — 그러면 안쪽 `position:sticky`(네비·Docs 목차 칩)가 **스크롤하지 않는 `.p3`**
@@ -98,12 +99,9 @@
 .p3[data-lang="ko"] .pl:not(:lang(en))>span {-webkit-text-stroke:.55px currentColor}
 
 /* ── 종이 · 그레인 ─────────────────────────────────────────── */
-/* 파란 종이 = `.p3` 단색 배경(`--paper`) + 아래 고정 그레인 두 장. 그게 전부다.
-   🔴 구 고정 종이 레이어(`.p3 .paper` = 결 + 롤러, z−3)는 2026-10-10 에 지웠다 — `.p3` 가 쌓임 맥락이 아니라서 `.p3` 단색 배경에
-   덮여 **한 번도 화면에 안 나왔다**(실측: 꺼도 같다). 켜 보니 너무 얼룩덜룩해서 오너가 기각했다(*"지금 너무 얼룩덜룩함. 꺼봐"* → *"지워"*).
-   되살리지 마라 — 결을 원하면 그건 새 판정이다(플러그인 repo WEBSITE_RENEWAL_PLAN §17.8). */
-.p3 .grain {position:fixed;inset:0;z-index:60;pointer-events:none;background:url(/riso/grain-fine.png) 0 0/256px repeat;mix-blend-mode:overlay;opacity:.30}
-.p3 .grain.tooth {background:url(/riso/grain-mid.png) 0 0/256px repeat;mix-blend-mode:soft-light;opacity:.16;z-index:59}
+/* 파란 종이 = 단색(`--paper`) + 아주 옅은 결 타일(`--paper-bg`). 종이가 칠해지는 자리(`.p3` · 네비 · 목차 · 파란 판)만 이 변수를 쓴다.
+   🔴 결을 화면 맨 위 고정 레이어(구 `.grain` 두 장, overlay · soft-light)로 되돌리지 마라 — 글자 · 빨간 띠 · 영상 · 패널 그림까지 덮었다
+   (팀 피드백 2026-12-26 *"타이포들에 텍스처가 들어갔네"* · *"텍스처 훨씬 약하게"*). 세기는 타일에 구워 있다(파랑 위 편차 8.5 → 2 안팎). */
 
 /* ── 잉크 판 ─────────────────────────────────────────────── */
 .p3 .pl {position:relative;display:inline-block;max-width:100%;font-family:var(--disp);font-variation-settings:var(--disp-fvs);font-weight:var(--disp-w)}
@@ -117,13 +115,7 @@
 .p3 .pl {--pl-bleed:.3em}
 .p3 .pl .rim {position:absolute;inset:0 0 calc(var(--pl-bleed)*-1);color:var(--white);translate:var(--pl-rx) var(--pl-ry);pointer-events:none;user-select:none}
 .p3 .pl .ko {position:absolute;inset:0 0 calc(var(--pl-bleed)*-1);color:var(--white);opacity:.9;pointer-events:none;user-select:none}
-.p3 .pl .ink {position:relative;padding-bottom:var(--pl-bleed);margin-bottom:calc(var(--pl-bleed)*-1);color:var(--red);mix-blend-mode:multiply;
-  -webkit-mask:url(/riso/ink-grain-mask.png) 0 0/192px repeat,url(/riso/ink-roller-mask.png) 0 0/640px repeat;mask:url(/riso/ink-grain-mask.png) 0 0/192px repeat,url(/riso/ink-roller-mask.png) 0 0/640px repeat;
-  -webkit-mask-composite:source-in;mask-composite:intersect}
-/* 🔴 마스크는 **알파 PNG** 다, 휘도(`mask-mode:luminance`)가 아니라 (2026-09-30 오너 *"사파리에서 붉은색·검정색이 사라진다"*).
-   WebKit 은 휘도 마스크 두 장을 `intersect` 로 합치면 **덮개 0** 을 낸다 — 잉크가 통째로 빠지고 흰 판만 남았다
-   (WebKit 26 실측: 한 장씩은 멀쩡 · 휘도+add 도 멀쩡 · 휘도+intersect 만 0). `*-mask.png` 는 같은 파일의 회색 값을
-   알파 채널로 옮긴 것이다(알파 평면 md5 = 원본 R 평면) — 크롬 결과는 바이트 수준으로 같다. 휘도 모드로 되돌리지 마라. */
+.p3 .pl .ink {position:relative;padding-bottom:var(--pl-bleed);margin-bottom:calc(var(--pl-bleed)*-1);color:var(--red);mix-blend-mode:multiply}
 /* ── §16 B1: 번짐 여백이 다음 줄을 먹지 않게 (2026-09-28) ──
    🔴 위 `--pl-bleed` 상자는 **클릭도 받았다** — 잉크가 positioned 라 밑 줄(흐름 안 요소)보다 위에서 맞고, 판이 block 이면
    잉크의 음수 margin 이 `.pl` 를 뚫고 접혀서 `.pl` 상자까지 번짐만큼 내려온다. `/ae` 약속문 윗줄 12px 가 제목 잉크였다
@@ -147,14 +139,9 @@
       (구 검정 판 `.onblack` 은 2026-09-29 에 걷었다 — 노트 판 `.onnote` 가 그 자리를 이었다.)
       🔴 다른 바닥(크림 `.sheet` 등)에 빨간 판을 올리면 그 바닥에서 `--pl-paper` 를 다시 선언해라 — 안 하면 글자 모양의 파란 테가 깔린다.
          예외 = 노트 판(`.onnote`, site4.css) — 흰 종이 위 파란 테(= 짙은 자주 그림자)를 **일부러** 남긴다(2026-09-29 3값 대조).
-   ③ 잉크 안의 결 — 마스크(알갱이 ∩ 롤러, 위 `.pl .ink`)는 구멍만 낸다. 롤러 얼룩(곱하기) + 알갱이(soft-light)를 깐 빨강을
-      글자 모양으로 잘라 농담을 준다. 결은 px 고정이다(종이 결처럼 활자 크기를 안 따라간다).
-      🔴 `background` 단축형은 `background-clip` 을 되돌린다 — clip 은 반드시 그 **뒤에** 둔다(앞에 두면 판 상자 전체가 빨강, 실측). */
+   ③ 잉크 안은 민무늬다 — 구멍 마스크 · 롤러 얼룩 · 알갱이는 전부 뺐다(팀 피드백 2026-12-26 *"타이포들에 텍스처가 들어갔네"*). 되살리지 마라. */
 .p3 .pl .rim {color:var(--pl-paper);translate:none}
 .p3 .pl .ko {translate:min(-.02em,max(var(--pl-rx),-.04em)) min(-.026em,max(var(--pl-ry),-.052em));opacity:1}
-.p3 .pl .ink {background:url(/riso/ink-roller.png) 0 0/300px,url(/riso/grain-mid.png) 0 0/256px,var(--red);
-  background-blend-mode:multiply,soft-light;-webkit-background-clip:text;background-clip:text;
-  color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke-color:var(--red)}
 @media (prefers-reduced-motion:no-preference){
   .p3 .pl.boil .ink {animation:p3-boil 1s steps(1,end) infinite}
   .p3 .pl.boil .rim {animation:p3-boil 1s steps(1,end) infinite}   /* 잉크와 같은 박자 — 따로 끓으면 종이판이 글자 모양으로 샌다 */
@@ -174,8 +161,7 @@
 .p3 .tape::before {content:'';position:absolute;top:-11px;left:var(--tx,50%);width:118px;height:26px;translate:-50% 0;rotate:var(--tr,-2deg);background:rgba(31,155,227,.62);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;z-index:3;pointer-events:none;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 /* 스티키 — 모서리가 말린다 */
 /* 고무 스탬프 — 찍힌다 */
-.p3 .stamp {display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:2.5px solid var(--sc,var(--paper));color:var(--sc,var(--paper));border-radius:6px;rotate:var(--sr,-2deg);font-family:var(--font);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1;position:relative;
-  -webkit-mask:url(/riso/ink-grain.png) 0 0/160px repeat;mask:url(/riso/ink-grain.png) 0 0/160px repeat;-webkit-mask-mode:luminance;mask-mode:luminance}
+.p3 .stamp {display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:2.5px solid var(--sc,var(--paper));color:var(--sc,var(--paper));border-radius:6px;rotate:var(--sr,-2deg);font-family:var(--font);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1;position:relative}
 .p3[data-lang="ko"] .stamp {letter-spacing:.02em;text-transform:none;font-weight:700;font-size:12.5px}
 /* 빨강 도장 = 글자까지 빨강. 파란 종이 위 1.56:1 이지만 오너 판정으로 유지(2026-09-30 — 검정 글자안을 보고 원복). 다시 바꾸지 마라 */
 .p3 .stamp.red {--sc:var(--red)} .stamp.black{--sc:var(--black)}
@@ -279,7 +265,7 @@
 /* ── 네비 ─────────────────────────────────────────────────── */
 /* 네비 바탕 = 불투명 종이 파랑. 🔴 페이드(구 .92 → 0 그라디언트)로 되돌리지 마라 — 아래 30% 로 본문이 반쯤 비쳐
    표제 윗부분·약관 글줄이 네비 밑에서 잘린 채 읽혔고, 노트 판이 지나가면 파랑+크림 탁한 띠가 생겼다(2026-09-30 오너 *"가운데가 뚫려 있어서 이상함"* · *"다른 부분들 통일"*). */
-.p3 nav {position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 64px 14px;background:var(--paper)}
+.p3 nav {position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 64px 14px;background:var(--paper-bg)}
 .p3 nav .label {color:var(--muted)} nav .label b{color:var(--text);font-weight:700}
 .p3 nav .logo img {height:54px}
 .p3 nav .links {display:flex;gap:22px;align-items:center;justify-content:flex-end;font-size:14px;font-weight:600}
@@ -304,7 +290,6 @@
 .p3[data-lang="ko"] .sub {font-size:17px;line-height:1.65}
 .p3 .ctas {display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .p3 .buy {position:relative;display:inline-block;padding:15px 26px;border-radius:8px;color:#fff;font-weight:700;font-size:15px;background:var(--red);box-shadow:var(--rx) var(--ry) 0 var(--white);transition:box-shadow var(--t-press) var(--ease-press),translate var(--t-press) var(--ease-press);isolation:isolate}
-.p3 .buy::after {content:'';position:absolute;inset:0;border-radius:inherit;background:url(/riso/ink-grain.png) 0 0/192px repeat;mix-blend-mode:multiply;opacity:.35;pointer-events:none}
 .p3 .buy:hover {box-shadow:calc(var(--rx)*2.2) calc(var(--ry)*2.2) 0 var(--white)}
 .p3 .buy:active {translate:var(--rx) var(--ry);box-shadow:0 0 0 var(--white)}
 .p3 .watch {display:inline-block;padding:14px 22px;border-radius:8px;border:1.5px solid var(--black);color:var(--black);font-weight:700;font-size:15px;box-shadow:0 0 0 var(--white);transition:box-shadow var(--t-press) var(--ease-press)}

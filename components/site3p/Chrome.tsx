@@ -7,7 +7,6 @@ import { useEffect } from 'react';
 import { penify } from './pen';
 import { scrawl } from './scrawl';
 import { snapRules } from './ruleSnap';
-import { grainHoles } from './grainHoles';
 
 
 export function Defs() {
@@ -28,9 +27,6 @@ export function Defs() {
 export function Surface() {
   return (
     <>
-      {/* 구 고정 종이 레이어(`.paper` 결 + 롤러)는 2026-10-10 에 지웠다 — 한 번도 안 보였고 켜 보니 기각됐다(site3p.css 종이 절). */}
-      <div className="grain tooth" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
       <div className="reg-mark tl" aria-hidden="true" /><div className="reg-mark tr" aria-hidden="true" />
       <div className="reg-mark bl" aria-hidden="true" /><div className="reg-mark br" aria-hidden="true" />
     </>
@@ -80,12 +76,10 @@ export function useChrome() {
     const stopScrawl = scrawl();
     /* 노트 판의 가로 괘선을 모눈 선에 얹는다(ruleSnap.ts). */
     const stopSnap = snapRules();
-    /* 영상 자리엔 종이 결을 안 얹는다(grainHoles.ts). */
-    const stopHoles = grainHoles();
     return () => {
       removeEventListener('pointermove', onMove); removeEventListener('pointerdown', down); removeEventListener('pointerup', up);
       document.removeEventListener('pointerover', over); document.removeEventListener('pointerout', out);
-      removeEventListener('scroll', scroll); sw.disconnect(); one.disconnect(); stopPen(); stopScrawl(); stopSnap(); stopHoles();
+      removeEventListener('scroll', scroll); sw.disconnect(); one.disconnect(); stopPen(); stopScrawl(); stopSnap();
     };
   }, []);
 }

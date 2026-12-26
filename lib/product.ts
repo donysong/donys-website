@@ -172,7 +172,7 @@ export const PR = {
      `deployCheck [pr]` and `npm run test:pr` fail when it is earlier. (Not imported: policy → analytics → product is a cycle.) */
   checkoutOpensOn: '2026-11-16' as string,   // same day as launchOn (18:00 KST deploy; Polar P2 · P3 are published at the same moment)
   openEarlyDays: 14,              // 🔴 not used by the page (the launch price ended). Only the unused Terms 14-2 (pre-order) reads it — delete it together with `earlyPrice` and that article
-  bundlePrice: '$79.99',          // AE + PR Pro bundle — one key opens both (4 activations)
+  bundlePrice: '$69.99',          // (owner 2026-12-26, was $79.99) AE + PR Pro bundle — one key opens both (4 activations)
   preorderDeadline: '2026-12-15', // 🔴 not used by the page (regular purchase). Only the pre-order articles of the Terms 14-2 and Refund 1-3 read it, and they stay unused — delete it together with them
   aeCouponPct: 30,                // PR Pro discount code for AE buyers
   aeCouponEnd: '2026-12-31',      // KST, inclusive — after this the page drops the code offer by itself (`lib/pr.ts`)
